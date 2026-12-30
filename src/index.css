@@ -1,0 +1,200 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/jetbrains-mono/700.css";
+
+@import "tailwindcss";
+
+:root {
+  /* VYRA Brand Tokens v1.0 */
+  --vyra-primary: #6557E8;
+  --vyra-primary-hover: #5144CB;
+  --vyra-primary-soft: #F5F3FF;
+  --vyra-violet-100: #EDE9FE;
+  --vyra-violet-300: #B7ACFF;
+  --vyra-violet-500: #7667F8;
+  --vyra-ink: #171923;
+  --vyra-text-secondary: #515466;
+  --vyra-text-muted: #818597;
+  --vyra-background: #FFFFFF;
+  --vyra-surface: #F7F8FC;
+  --vyra-surface-raised: #FFFFFF;
+  --vyra-border: #E6E8EF;
+  --vyra-success: #17865B;
+  --vyra-warning: #A96812;
+  --vyra-danger: #C33D4D;
+  --vyra-radius-sm: 6px;
+  --vyra-radius-md: 8px;
+  --vyra-radius-button: 9px;
+  --vyra-radius-lg: 12px;
+  --vyra-radius-xl: 16px;
+  --vyra-radius-2xl: 20px;
+  --vyra-radius-app: 24px;
+  --vyra-space-1: 4px;
+  --vyra-space-2: 8px;
+  --vyra-space-3: 12px;
+  --vyra-space-4: 16px;
+  --vyra-space-6: 24px;
+  --vyra-space-8: 32px;
+  --vyra-space-12: 48px;
+  --vyra-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vyra-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --vyra-transition-fast: 150ms ease;
+  --vyra-transition-normal: 220ms ease;
+
+  /* Studio aliases mapped to VYRA tokens */
+  --studio-bg: var(--vyra-surface);
+  --studio-surface: var(--vyra-background);
+  --studio-surface-subtle: var(--vyra-surface);
+  --studio-border: var(--vyra-border);
+  --studio-border-strong: rgba(23, 25, 35, 0.14);
+  --studio-text: var(--vyra-ink);
+  --studio-text-secondary: var(--vyra-text-secondary);
+  --studio-text-muted: var(--vyra-text-muted);
+  --studio-accent: var(--vyra-primary);
+  --studio-accent-hover: var(--vyra-primary-hover);
+  --studio-accent-soft: var(--vyra-primary-soft);
+  --studio-font-sans: var(--vyra-font-sans);
+  --studio-font-mono: var(--vyra-font-mono);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--studio-font-sans);
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #6557E8;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.studio-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.studio-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.12);
+  outline: none;
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1.5px solid #6557E8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.studio-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1.5px solid #6557E8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+/* Scoped preview surface reset so studio styles never leak poorly into user previews */
+.vp-preview-scope {
+  font-family: var(--vp-font-body, "Inter", sans-serif);
+  color: var(--vp-text, #171923);
+  background-color: var(--vp-bg, #FFFFFF);
+}
+
+.vp-preview-scope h1,
+.vp-preview-scope h2,
+.vp-preview-scope h3,
+.vp-preview-scope h4 {
+  font-family: var(--vp-font-heading, var(--vp-font-body, "Inter", sans-serif));
+}
+
+.vp-tabular {
+  font-variant-numeric: tabular-nums;
+}
