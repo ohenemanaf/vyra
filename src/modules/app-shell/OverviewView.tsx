@@ -91,6 +91,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
       hciGrade: compiled.hciReport.grade,
       checklistDone: checklist.effectiveCompletedCount,
       checklistTotal: checklist.total,
+      checklistDotStates: checklist.items.map((item) => {
+        const ov = activeProject.checklistOverrides ?? {};
+        return item.id in ov ? ov[item.id] : item.completed;
+      }),
       hasIdentity: Boolean(activeProject.designIdentity.personalityId),
       hasNav: Boolean(activeProject.selectedNavigation),
       hasCoreComponents:
@@ -111,16 +115,16 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
   };
 
   return (
-    <div className="h-full overflow-y-auto studio-scrollbar">
-      <div className="max-w-[1180px] mx-auto px-6 py-7 flex flex-col gap-7">
+    <div className="h-full overflow-y-auto studio-scrollbar bg-[#F9F9F8]">
+      <div className="max-w-[1060px] mx-auto px-7 py-9 flex flex-col gap-8">
         {/* Header Band */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[#171923]">
+            <h1 className="text-[28px] font-semibold tracking-[-0.03em] text-[#1A1C1E]">
               VYRA Overview
             </h1>
-            <p className="text-[13.5px] text-[#515466] mt-1">
-              Turn your vision into something buildable. Design interfaces, define software systems, and prepare AI-ready specifications locally.
+            <p className="text-[14px] text-[#5A5E63] mt-1">
+              Space to think. Clarity to build — design systems, verify compliance, and prepare AI specifications locally.
             </p>
           </div>
           <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
@@ -134,7 +138,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[#171923] text-[12.5px] font-medium transition-colors"
+              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full border border-[#EAEAE6] bg-white hover:border-[#D4D4CE] text-[#1A1C1E] text-[12.5px] font-medium transition-colors"
             >
               <Upload size={13.5} />
               Import JSON
@@ -142,7 +146,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
             <button
               type="button"
               onClick={onOpenNewProject}
-              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-lg bg-[#171923] hover:bg-[#333336] text-white text-[12.5px] font-medium shadow-xs transition-colors"
+              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#1A1C1E] hover:bg-[#2C2F34] text-white text-[12.5px] font-medium shadow-xs transition-colors"
             >
               <Plus size={14} />
               New Project
@@ -150,73 +154,97 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
           </div>
         </div>
 
-        {/* Studio Readiness & HCI Health Strip (Visibility of System Status) */}
+        {/* Clearspace Calm Readiness & 40-Dot Focus Matrix */}
         {activeProject && activeStats && (
-          <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              {[
-                { label: 'Design Identity', done: activeStats.hasIdentity, target: 'identity' as const },
-                { label: 'Navigation', done: activeStats.hasNav, target: 'navigation' as const },
-                { label: `Components (${activeStats.compTotal})`, done: activeStats.hasCoreComponents, target: 'components' as const },
-                { label: 'Prompt Ready', done: activeStats.promptReady, target: 'prompt' as const },
-              ].map((step, i) => (
-                <button
-                  key={step.label}
-                  type="button"
-                  onClick={() => setActiveSection(step.target)}
-                  className="inline-flex items-center gap-2 text-[12px] hover:text-[#6557E8] transition-colors"
-                >
-                  <span
-                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold ${
-                      step.done
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-black/[0.08] text-[#515466]'
-                    }`}
+          <div className="rounded-[22px] bg-white border border-[#EAEAE6] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                {[
+                  { label: 'Design Identity', done: activeStats.hasIdentity, target: 'identity' as const },
+                  { label: 'Navigation', done: activeStats.hasNav, target: 'navigation' as const },
+                  { label: `Components (${activeStats.compTotal})`, done: activeStats.hasCoreComponents, target: 'components' as const },
+                  { label: 'Prompt Ready', done: activeStats.promptReady, target: 'prompt' as const },
+                ].map((step, i) => (
+                  <button
+                    key={step.label}
+                    type="button"
+                    onClick={() => setActiveSection(step.target)}
+                    className="inline-flex items-center gap-2 text-[12px] hover:text-[#6557E8] transition-colors"
                   >
-                    {step.done ? <Check size={11} /> : i + 1}
-                  </span>
-                  <span className={step.done ? 'font-medium text-[#171923]' : 'text-[#515466]'}>
-                    {step.label}
-                  </span>
-                  {i < 3 && <span className="text-black/15 ml-1">→</span>}
-                </button>
-              ))}
-            </div>
+                    <span
+                      className={`w-4.5 h-4.5 rounded-full flex items-center justify-center text-[10px] font-semibold ${
+                        step.done
+                          ? 'bg-[#2F7A5D] text-white'
+                          : 'bg-[#F2F2F0] text-[#5A5E63]'
+                      }`}
+                    >
+                      {step.done ? <Check size={10} strokeWidth={2.8} /> : i + 1}
+                    </span>
+                    <span className={step.done ? 'font-medium text-[#1A1C1E]' : 'text-[#5A5E63]'}>
+                      {step.label}
+                    </span>
+                    {i < 3 && <span className="text-[#D4D4CE] ml-0.5">·</span>}
+                  </button>
+                ))}
+              </div>
 
-            <div className="flex items-center gap-2 self-start lg:self-auto">
               <button
                 type="button"
                 onClick={() => setShowChecklist(true)}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F7F8FC] hover:bg-[#ECECF0] transition-colors text-[12px] font-medium text-[#171923] vp-tabular"
+                className="group inline-flex items-center gap-3 self-start text-left"
+                title="Open 40-Point Specification Readiness Checklist"
               >
-                <CheckSquare size={14} className="text-[#6557E8]" />
+                <div className="grid grid-cols-20 gap-1" aria-hidden="true">
+                  {activeStats.checklistDotStates.map((done, idx) => (
+                    <span
+                      key={idx}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        done ? 'bg-[#2F7A5D]' : 'bg-[#EAEAE6] group-hover:bg-[#D4D4CE]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11.5px] font-mono text-[#5A5E63] group-hover:text-[#1A1C1E] vp-tabular">
+                  {activeStats.checklistDone}/{activeStats.checklistTotal}
+                </span>
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2.5 self-start lg:self-auto">
+              <button
+                type="button"
+                onClick={() => setShowChecklist(true)}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F9F9F8] border border-[#EAEAE6] hover:border-[#D4D4CE] transition-colors text-[12px] font-medium text-[#1A1C1E] vp-tabular"
+              >
+                <CheckSquare size={13.5} className="text-[#2F7A5D]" />
                 {activeStats.checklistDone}/{activeStats.checklistTotal} Checklist
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveSection('prompt')}
-                className="inline-flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#F7F8FC] hover:bg-[#ECECF0] transition-colors"
+                className="inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-full bg-[#F9F9F8] border border-[#EAEAE6] hover:border-[#D4D4CE] transition-colors"
               >
+                <svg viewBox="0 0 36 36" className="w-8 h-8 -rotate-90 shrink-0" aria-hidden="true">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="#EAEAE6" strokeWidth="3.5" />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="14"
+                    fill="none"
+                    stroke={activeStats.hciScore >= 85 ? '#2F7A5D' : activeStats.hciScore >= 65 ? '#A96812' : '#C33D4D'}
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeDasharray={`${Math.round((activeStats.hciScore / 100) * 88)} 88`}
+                  />
+                </svg>
                 <div className="text-left">
-                  <div className="text-[10px] uppercase tracking-[0.06em] font-semibold text-[#818597]">
+                  <div className="text-[9.5px] uppercase tracking-[0.06em] font-semibold text-[#8B8F96] leading-tight">
                     HCI Score
                   </div>
-                  <div className="text-[12px] font-semibold text-[#171923] vp-tabular">
+                  <div className="text-[12px] font-semibold text-[#1A1C1E] vp-tabular leading-tight">
                     {activeStats.hciScore}/100 · {activeStats.hciGrade}
                   </div>
-                </div>
-                <div className="w-16 h-2 rounded-full bg-black/[0.09] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${
-                      activeStats.hciScore >= 85
-                        ? 'bg-emerald-600'
-                        : activeStats.hciScore >= 65
-                          ? 'bg-amber-500'
-                          : 'bg-red-600'
-                    }`}
-                    style={{ width: `${activeStats.hciScore}%` }}
-                  />
                 </div>
               </button>
             </div>
@@ -241,13 +269,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                 className="group text-left p-3.5 rounded-xl bg-white border border-black/[0.08] hover:border-black/[0.16] hover:shadow-xs transition-all disabled:opacity-45"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="w-7 h-7 rounded-lg bg-[#F7F8FC] group-hover:bg-[#6557E8]/[0.1] group-hover:text-[#6557E8] text-[#515466] flex items-center justify-center transition-colors">
+                  <span className="w-7 h-7 rounded-lg bg-[#F9F9F8] group-hover:bg-[#6557E8]/[0.1] group-hover:text-[#6557E8] text-[#5A5E63] flex items-center justify-center transition-colors">
                     <Icon size={14} />
                   </span>
-                  <ArrowRight size={13} className="text-[#818597] group-hover:translate-x-0.5 group-hover:text-[#171923] transition-all" />
+                  <ArrowRight size={13} className="text-[#8B8F96] group-hover:translate-x-0.5 group-hover:text-[#1A1C1E] transition-all" />
                 </div>
-                <div className="text-[12.5px] font-semibold text-[#171923]">{item.label}</div>
-                <div className="text-[11px] text-[#818597] mt-0.5">{item.sub}</div>
+                <div className="text-[12.5px] font-semibold text-[#1A1C1E]">{item.label}</div>
+                <div className="text-[11px] text-[#8B8F96] mt-0.5">{item.sub}</div>
               </button>
             );
           })}
@@ -256,14 +284,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
         {/* Recent Projects */}
         <section>
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-[14px] font-semibold text-[#171923] tracking-[-0.01em]">
+            <h2 className="text-[14px] font-semibold text-[#1A1C1E] tracking-[-0.01em]">
               Recent Projects ({projects.length})
             </h2>
           </div>
 
           {projects.length === 0 ? (
             <div className="p-8 rounded-2xl bg-white border border-dashed border-black/[0.14] text-center">
-              <p className="text-[13px] text-[#515466]">No projects yet.</p>
+              <p className="text-[13px] text-[#5A5E63]">No projects yet.</p>
               <button
                 type="button"
                 onClick={onOpenNewProject}
@@ -294,7 +322,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h3 className="text-[13.5px] font-semibold text-[#171923] truncate">
+                          <h3 className="text-[13.5px] font-semibold text-[#1A1C1E] truncate">
                             {project.name}
                           </h3>
                           {isActive && (
@@ -303,7 +331,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                             </span>
                           )}
                         </div>
-                        <p className="text-[11.5px] text-[#818597] mt-0.5 line-clamp-2 min-h-[30px]">
+                        <p className="text-[11.5px] text-[#8B8F96] mt-0.5 line-clamp-2 min-h-[30px]">
                           {project.description || 'No description added yet.'}
                         </p>
                       </div>
@@ -318,7 +346,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#818597] vp-tabular">
+                    <div className="flex items-center justify-between text-[11px] text-[#8B8F96] vp-tabular">
                       <span>
                         {project.designIdentity.personalityName} · {componentCount} components
                       </span>
@@ -329,7 +357,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       <button
                         type="button"
                         onClick={() => openProject(project.id, 'identity')}
-                        className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[#F7F8FC] hover:bg-[#6557E8] hover:text-white text-[11.5px] font-medium text-[#171923] transition-colors"
+                        className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[#F9F9F8] hover:bg-[#6557E8] hover:text-white text-[11.5px] font-medium text-[#1A1C1E] transition-colors"
                       >
                         <FolderOpen size={12} />
                         Open Studio
@@ -343,7 +371,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                           }}
                           title="Export project JSON"
                           aria-label={`Export ${project.name} as JSON`}
-                          className="w-7 h-7 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#515466]"
+                          className="w-7 h-7 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#5A5E63]"
                         >
                           <Download size={12.5} />
                         </button>
@@ -351,7 +379,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                           type="button"
                           onClick={() => duplicateProject(project.id)}
                           title="Duplicate project"
-                          className="w-7 h-7 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#515466]"
+                          className="w-7 h-7 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#5A5E63]"
                         >
                           <Copy size={12.5} />
                         </button>
@@ -366,7 +394,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                           }
                           title="Delete project"
                           aria-label={`Delete ${project.name}`}
-                          className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#515466]"
+                          className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#5A5E63]"
                         >
                           <Trash2 size={12.5} />
                         </button>
@@ -386,7 +414,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Bookmark size={14} className="text-[#6557E8]" />
-                <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                   Saved Configurations
                 </h2>
               </div>
@@ -407,7 +435,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                   value={configName}
                   onChange={(e) => setConfigName(e.target.value)}
                   placeholder="Preset name (e.g., Warm Docs System)"
-                  className="flex-1 h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
+                  className="flex-1 h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
                 />
                 <button
                   type="submit"
@@ -430,11 +458,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                         className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
                         style={{ backgroundColor: cfg.designIdentity.palette.accent }}
                       />
-                      <span className="text-[12.5px] font-medium text-[#171923] truncate">
+                      <span className="text-[12.5px] font-medium text-[#1A1C1E] truncate">
                         {cfg.name}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#818597] mt-0.5 truncate">
+                    <p className="text-[11px] text-[#8B8F96] mt-0.5 truncate">
                       {cfg.description}
                     </p>
                   </div>
@@ -443,7 +471,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       <button
                         type="button"
                         onClick={() => applyConfigurationToActiveProject(cfg.id)}
-                        className="h-7 px-2.5 rounded-lg bg-white border border-black/[0.1] hover:border-[#6557E8] text-[11px] font-medium text-[#171923]"
+                        className="h-7 px-2.5 rounded-lg bg-white border border-black/[0.1] hover:border-[#6557E8] text-[11px] font-medium text-[#1A1C1E]"
                       >
                         Apply
                       </button>
@@ -459,7 +487,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       }
                       title="Delete configuration"
                       aria-label={`Delete ${cfg.name}`}
-                      className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#818597]"
+                      className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#8B8F96]"
                     >
                       <Trash2 size={12} />
                     </button>
@@ -467,7 +495,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                 </div>
               ))}
               {savedConfigurations.length === 0 && (
-                <p className="text-[12px] text-[#818597] py-4 text-center">
+                <p className="text-[12px] text-[#8B8F96] py-4 text-center">
                   No saved configurations yet.
                 </p>
               )}
@@ -478,7 +506,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
           <section className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <FileCode2 size={14} className="text-[#6557E8]" />
-              <h2 className="text-[13.5px] font-semibold text-[#171923]">
+              <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                 Recently Generated Prompts
               </h2>
             </div>
@@ -490,10 +518,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                   className="p-3 rounded-xl bg-[#FAFAFC] border border-black/[0.06] flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-[12.5px] font-medium text-[#171923] truncate">
+                    <div className="text-[12.5px] font-medium text-[#1A1C1E] truncate">
                       {item.title}
                     </div>
-                    <div className="text-[11px] text-[#818597] mt-0.5 vp-tabular">
+                    <div className="text-[11px] text-[#8B8F96] mt-0.5 vp-tabular">
                       {item.wordCount} words · ~{item.estimatedTokens} tokens · {formatRelative(item.createdAt)}
                     </div>
                   </div>
@@ -505,7 +533,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                         const ok = await copyToClipboard(item.markdownContent);
                         showToast(ok ? 'Copied snapshot to clipboard' : 'Copy failed');
                       }}
-                      className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+                      className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
                     >
                       <Copy size={12} />
                     </button>
@@ -513,7 +541,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       type="button"
                       title="Download Markdown"
                       onClick={() => downloadMarkdown(item.title, item.markdownContent)}
-                      className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+                      className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
                     >
                       <Download size={12} />
                     </button>
@@ -521,7 +549,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                       type="button"
                       title="Download TXT"
                       onClick={() => downloadPlainText(item.title, item.plainTextContent)}
-                      className="h-7 px-1.5 rounded-lg hover:bg-black/[0.06] text-[10px] font-mono text-[#515466]"
+                      className="h-7 px-1.5 rounded-lg hover:bg-black/[0.06] text-[10px] font-mono text-[#5A5E63]"
                     >
                       TXT
                     </button>
@@ -536,7 +564,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                           label: item.title,
                         })
                       }
-                      className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#818597]"
+                      className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#8B8F96]"
                     >
                       <Trash2 size={12} />
                     </button>
@@ -544,7 +572,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
                 </div>
               ))}
               {promptHistory.length === 0 && (
-                <p className="text-[12px] text-[#818597] py-4 text-center">
+                <p className="text-[12px] text-[#8B8F96] py-4 text-center">
                   Save a snapshot from the top bar or Prompt Output screen.
                 </p>
               )}

@@ -56,10 +56,10 @@ export const InitializeCliView: React.FC = () => {
     return (
       <div className="h-full flex flex-col items-center justify-center p-8 text-center">
         <VyraLogo variant="mark" size={40} className="mb-3" />
-        <h1 className="text-[18px] font-semibold text-[#171923]">
+        <h1 className="text-[18px] font-semibold text-[#1A1C1E]">
           Start with an idea. Build its foundation.
         </h1>
-        <p className="text-[13px] text-[#515466] mt-1 max-w-md">
+        <p className="text-[13px] text-[#5A5E63] mt-1 max-w-md">
           Create or select a project to export <code className="font-mono">vyra.json</code> and initialize it with VYRA CLI.
         </p>
       </div>
@@ -170,21 +170,21 @@ export const InitializeCliView: React.FC = () => {
   );
 
   return (
-    <div className="h-full overflow-y-auto studio-scrollbar bg-[#F7F8FC]">
+    <div className="h-full overflow-y-auto studio-scrollbar bg-[#F9F9F8]">
       <div className="max-w-[1060px] mx-auto px-6 py-7 flex flex-col gap-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-xl bg-white border border-[#E6E8EF] shadow-xs flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-white border border-[#EAEAE6] shadow-xs flex items-center justify-center shrink-0">
               <VyraLogo variant="mark" size={28} />
             </div>
             <div>
-              <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-[#171923]">
+              <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-[#1A1C1E]">
                 Initialize &amp; VYRA CLI
               </h1>
-              <p className="text-[13px] text-[#515466] mt-0.5">
+              <p className="text-[13px] text-[#5A5E63] mt-0.5">
                 Prepare your local development workspace and AI handoff files for{' '}
-                <span className="font-medium text-[#171923]">{project.name}</span>.
+                <span className="font-medium text-[#1A1C1E]">{project.name}</span>.
               </p>
             </div>
           </div>
@@ -206,7 +206,7 @@ export const InitializeCliView: React.FC = () => {
               onClick={handleExportVyraJson}
               className={`h-9 px-4 inline-flex items-center gap-2 rounded-[9px] text-[12.5px] font-medium shadow-xs transition-colors ${
                 desktop?.isDesktop
-                  ? 'bg-white border border-[#E6E8EF] hover:bg-[#F7F8FC] text-[#171923]'
+                  ? 'bg-white border border-[#EAEAE6] hover:bg-[#F9F9F8] text-[#1A1C1E]'
                   : 'bg-[#6557E8] hover:bg-[#5144CB] text-white'
               }`}
             >
@@ -234,7 +234,7 @@ export const InitializeCliView: React.FC = () => {
         )}
 
         {!desktop?.isDesktop && (
-          <div className="rounded-xl bg-[#F5F3FF] border border-[#EDE9FE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#171923]">
+          <div className="rounded-xl bg-[#F5F3FF] border border-[#EDE9FE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#1A1C1E]">
             <div className="flex items-center gap-2.5">
               <Monitor size={15} className="text-[#6557E8] shrink-0" />
               <span>
@@ -245,7 +245,7 @@ export const InitializeCliView: React.FC = () => {
             <button
               type="button"
               onClick={() => copyText('desktop-dev', 'npm run desktop:dev', 'desktop dev command')}
-              className="h-7 px-2.5 rounded-lg bg-white border border-[#EDE9FE] hover:border-[#6557E8] text-[11px] font-medium text-[#171923]"
+              className="h-7 px-2.5 rounded-lg bg-white border border-[#EDE9FE] hover:border-[#6557E8] text-[11px] font-medium text-[#1A1C1E]"
             >
               {copiedKey === 'desktop-dev' ? 'Copied!' : 'Copy command'}
             </button>
@@ -253,7 +253,7 @@ export const InitializeCliView: React.FC = () => {
         )}
 
         {/* Live Terminal Preview Card */}
-        <div className="rounded-2xl bg-[#171923] border border-[#26293A] p-5 text-white shadow-lg overflow-hidden">
+        <div className="rounded-2xl bg-[#1A1C1E] border border-[#26293A] p-5 text-white shadow-lg overflow-hidden">
           <div className="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-white/[0.08]">
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -292,24 +292,24 @@ export const InitializeCliView: React.FC = () => {
         {/* 3-Step Handoff Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Step 1 */}
-          <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3">
+          <section className="rounded-xl bg-white border border-[#EAEAE6] p-5 flex flex-col gap-3">
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
                 1
               </span>
-              <h2 className="text-[13.5px] font-semibold text-[#171923]">
+              <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                 Export Project Config
               </h2>
             </div>
-            <p className="text-[12px] text-[#515466] leading-relaxed">
+            <p className="text-[12px] text-[#5A5E63] leading-relaxed">
               Save your complete design identity, components, HCI policies, schema, and API contracts as a portable{' '}
-              <code className="font-mono text-[#171923]">vyra.json</code> file.
+              <code className="font-mono text-[#1A1C1E]">vyra.json</code> file.
             </p>
             <div className="mt-auto pt-2 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={handleExportVyraJson}
-                className="w-full h-9 inline-flex items-center justify-center gap-2 rounded-[9px] bg-[#171923] hover:bg-[#26293A] text-white text-[12px] font-medium transition-colors"
+                className="w-full h-9 inline-flex items-center justify-center gap-2 rounded-[9px] bg-[#1A1C1E] hover:bg-[#26293A] text-white text-[12px] font-medium transition-colors"
               >
                 <Download size={13} />
                 Download vyra.json
@@ -319,26 +319,26 @@ export const InitializeCliView: React.FC = () => {
                 onClick={() =>
                   copyText('vyra-json', JSON.stringify(project, null, 2), 'vyra.json')
                 }
-                className="w-full h-8 inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[#E6E8EF] hover:bg-[#F7F8FC] text-[#171923] text-[11.5px] font-medium transition-colors"
+                className="w-full h-8 inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[#EAEAE6] hover:bg-[#F9F9F8] text-[#1A1C1E] text-[11.5px] font-medium transition-colors"
               >
-                {copiedKey === 'vyra-json' ? <Check size={12} className="text-[#17865B]" /> : <Copy size={12} />}
+                {copiedKey === 'vyra-json' ? <Check size={12} className="text-[#2F7A5D]" /> : <Copy size={12} />}
                 Copy JSON
               </button>
             </div>
           </section>
 
           {/* Step 2 */}
-          <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3 lg:col-span-2">
+          <section className="rounded-xl bg-white border border-[#EAEAE6] p-5 flex flex-col gap-3 lg:col-span-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
                   2
                 </span>
-                <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                   Run VYRA CLI Commands
                 </h2>
               </div>
-              <span className="inline-flex items-center gap-1 text-[10.5px] font-mono text-[#818597]">
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-mono text-[#8B8F96]">
                 <Terminal size={11} /> Local repo: npm run vyra -- &lt;cmd&gt;
               </span>
             </div>
@@ -347,13 +347,13 @@ export const InitializeCliView: React.FC = () => {
               {commands.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF] flex items-center justify-between gap-3"
+                  className="p-3 rounded-lg bg-[#F9F9F8] border border-[#EAEAE6] flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-[11px] font-medium text-[#515466]">
+                    <div className="text-[11px] font-medium text-[#5A5E63]">
                       {item.label}
                     </div>
-                    <code className="block font-mono text-[11.5px] text-[#171923] truncate mt-0.5">
+                    <code className="block font-mono text-[11.5px] text-[#1A1C1E] truncate mt-0.5">
                       {item.cmd}
                     </code>
                   </div>
@@ -361,11 +361,11 @@ export const InitializeCliView: React.FC = () => {
                     type="button"
                     onClick={() => copyText(item.id, item.cmd, item.label)}
                     aria-label={`Copy ${item.label} command`}
-                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[11px] font-medium text-[#171923] shrink-0 transition-colors"
+                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[7px] bg-white border border-[#EAEAE6] hover:border-[#6557E8] text-[11px] font-medium text-[#1A1C1E] shrink-0 transition-colors"
                   >
                     {copiedKey === item.id ? (
                       <>
-                        <Check size={11} className="text-[#17865B]" /> Copied
+                        <Check size={11} className="text-[#2F7A5D]" /> Copied
                       </>
                     ) : (
                       <>
@@ -380,15 +380,15 @@ export const InitializeCliView: React.FC = () => {
         </div>
 
         {/* Step 3: Direct Downloads (No Terminal Required) */}
-        <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3.5">
+        <section className="rounded-xl bg-white border border-[#EAEAE6] p-5 flex flex-col gap-3.5">
           <div className="flex items-center gap-2">
             <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
               3
             </span>
-            <h2 className="text-[13.5px] font-semibold text-[#171923]">
+            <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
               Direct Workspace Downloads
             </h2>
-            <span className="text-[11px] text-[#818597]">
+            <span className="text-[11px] text-[#8B8F96]">
               No terminal required
             </span>
           </div>
@@ -440,22 +440,22 @@ export const InitializeCliView: React.FC = () => {
               return (
                 <div
                   key={item.key}
-                  className="p-3 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF] flex flex-col gap-2.5"
+                  className="p-3 rounded-lg bg-[#F9F9F8] border border-[#EAEAE6] flex flex-col gap-2.5"
                 >
                   <div className="flex items-start gap-2">
                     <Icon size={14} className="text-[#6557E8] shrink-0 mt-0.5" />
                     <div className="min-w-0">
-                      <div className="font-mono text-[11.5px] font-semibold text-[#171923] truncate">
+                      <div className="font-mono text-[11.5px] font-semibold text-[#1A1C1E] truncate">
                         {item.file}
                       </div>
-                      <div className="text-[10.5px] text-[#818597]">{item.desc}</div>
+                      <div className="text-[10.5px] text-[#8B8F96]">{item.desc}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 mt-auto">
                     <button
                       type="button"
                       onClick={item.onDownload}
-                      className="flex-1 h-7 inline-flex items-center justify-center gap-1 rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[10.5px] font-medium text-[#171923] transition-colors"
+                      className="flex-1 h-7 inline-flex items-center justify-center gap-1 rounded-[7px] bg-white border border-[#EAEAE6] hover:border-[#6557E8] text-[10.5px] font-medium text-[#1A1C1E] transition-colors"
                     >
                       <Download size={10.5} /> Save
                     </button>
@@ -463,10 +463,10 @@ export const InitializeCliView: React.FC = () => {
                       type="button"
                       onClick={item.onCopy}
                       aria-label={`Copy ${item.file}`}
-                      className="w-7 h-7 inline-flex items-center justify-center rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[#515466] transition-colors"
+                      className="w-7 h-7 inline-flex items-center justify-center rounded-[7px] bg-white border border-[#EAEAE6] hover:border-[#6557E8] text-[#5A5E63] transition-colors"
                     >
                       {copiedKey === item.key ? (
-                        <Check size={11} className="text-[#17865B]" />
+                        <Check size={11} className="text-[#2F7A5D]" />
                       ) : (
                         <Copy size={11} />
                       )}
@@ -478,8 +478,8 @@ export const InitializeCliView: React.FC = () => {
           </div>
 
           {playbookStages.length > 0 && (
-            <div className="pt-3 border-t border-[#E6E8EF] flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11.5px] font-medium text-[#515466]">
+            <div className="pt-3 border-t border-[#EAEAE6] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11.5px] font-medium text-[#5A5E63]">
                 3-Stage Sequential Prompt Playbook:
               </span>
               <div className="flex flex-wrap items-center gap-1.5">

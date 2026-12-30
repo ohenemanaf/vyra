@@ -63,7 +63,7 @@ export const MotionLabPanel: React.FC = () => {
           initial={{ x: -24, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: dur, ease }}
-          className="h-7 w-20 rounded-lg bg-[#171923]"
+          className="h-7 w-20 rounded-lg bg-[#1A1C1E]"
         />
       );
     }
@@ -138,8 +138,8 @@ export const MotionLabPanel: React.FC = () => {
           transition={{ duration: dur, ease }}
           className="absolute left-1 w-14 h-5 rounded-full bg-white shadow-xs"
         />
-        <span className="relative z-10 w-14 text-center text-[9.5px] font-medium text-[#515466]">A</span>
-        <span className="relative z-10 w-14 text-center text-[9.5px] font-medium text-[#171923]">B</span>
+        <span className="relative z-10 w-14 text-center text-[9.5px] font-medium text-[#5A5E63]">A</span>
+        <span className="relative z-10 w-14 text-center text-[9.5px] font-medium text-[#1A1C1E]">B</span>
       </div>
     );
   };
@@ -149,7 +149,7 @@ export const MotionLabPanel: React.FC = () => {
       {/* Global Motion Timing */}
       <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <div className="text-[12.5px] font-semibold text-[#171923]">Motion Timing Preset</div>
+          <div className="text-[12.5px] font-semibold text-[#1A1C1E]">Motion Timing Preset</div>
           <div className="inline-flex p-0.5 rounded-lg bg-black/[0.05] text-[11.5px]">
             {MOTION_PRESETS.map((p) => (
               <button
@@ -167,8 +167,8 @@ export const MotionLabPanel: React.FC = () => {
                 }
                 className={`px-3 py-1 rounded-md transition-all ${
                   motionConfig.preset === p.id
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 {p.label}
@@ -179,8 +179,8 @@ export const MotionLabPanel: React.FC = () => {
 
         <div className="w-60">
           <div className="flex justify-between text-[11.5px] mb-1">
-            <span className="text-[#515466] font-medium">Base Duration</span>
-            <span className="font-mono vp-tabular text-[#171923]">{motionConfig.durationMs}ms</span>
+            <span className="text-[#5A5E63] font-medium">Base Duration</span>
+            <span className="font-mono vp-tabular text-[#1A1C1E]">{motionConfig.durationMs}ms</span>
           </div>
           <input
             type="range"
@@ -195,7 +195,7 @@ export const MotionLabPanel: React.FC = () => {
             }
             className="studio-range w-full"
           />
-          <div className="text-[10px] font-mono text-[#818597] mt-1 truncate">
+          <div className="text-[10px] font-mono text-[#8B8F96] mt-1 truncate">
             {motionConfig.easingCurve}
           </div>
         </div>
@@ -212,21 +212,21 @@ export const MotionLabPanel: React.FC = () => {
                 enabled ? 'border-[#6557E8]/45' : 'border-black/[0.08] opacity-80'
               }`}
             >
-              <div className="h-[74px] bg-[#F7F8FC] border-b border-black/[0.06] flex items-center justify-center relative">
+              <div className="h-[74px] bg-[#F9F9F8] border-b border-black/[0.06] flex items-center justify-center relative">
                 {renderPreview(pat.id, replayKeys[pat.id] ?? 0)}
                 <button
                   type="button"
                   onClick={() => replay(pat.id)}
                   title={`Replay ${pat.name}`}
                   aria-label={`Replay ${pat.name}`}
-                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white border border-black/[0.1] flex items-center justify-center text-[#515466] hover:text-[#6557E8]"
+                  className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white border border-black/[0.1] flex items-center justify-center text-[#5A5E63] hover:text-[#6557E8]"
                 >
                   <Play size={10} fill="currentColor" />
                 </button>
               </div>
               <div className="p-3 flex flex-col gap-1.5 flex-1">
                 <label className="flex items-center justify-between gap-2 cursor-pointer">
-                  <span className="text-[12.5px] font-semibold text-[#171923]">{pat.name}</span>
+                  <span className="text-[12.5px] font-semibold text-[#1A1C1E]">{pat.name}</span>
                   <input
                     type="checkbox"
                     checked={enabled}
@@ -234,8 +234,8 @@ export const MotionLabPanel: React.FC = () => {
                     className="accent-[#6557E8] w-3.5 h-3.5"
                   />
                 </label>
-                <p className="text-[11px] text-[#515466] leading-snug">{pat.description}</p>
-                <span className="text-[10px] text-[#818597] mt-auto">{pat.useCase}</span>
+                <p className="text-[11px] text-[#5A5E63] leading-snug">{pat.description}</p>
+                <span className="text-[10px] text-[#8B8F96] mt-auto">{pat.useCase}</span>
               </div>
             </div>
           );
@@ -249,10 +249,10 @@ export const MotionLabPanel: React.FC = () => {
       <div className="rounded-2xl bg-white border border-black/[0.08] p-5 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-5 items-center">
         <div className="flex flex-col gap-4">
           <div>
-            <h2 className="text-[13.5px] font-semibold text-[#171923]">
+            <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
               Apple-Inspired Materials &amp; Depth
             </h2>
-            <p className="text-[11.5px] text-[#818597] mt-0.5">
+            <p className="text-[11.5px] text-[#8B8F96] mt-0.5">
               Restrained surface layering and translucency tokens compiled into Design Direction.
             </p>
           </div>
@@ -274,8 +274,8 @@ export const MotionLabPanel: React.FC = () => {
                 }
                 className={`py-1.5 rounded-md ${
                   materialTreatment.surfaceMaterial === id
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 {label}
@@ -285,7 +285,7 @@ export const MotionLabPanel: React.FC = () => {
           <div className="flex flex-wrap items-center gap-5">
             <div className="w-48">
               <div className="flex justify-between text-[11px] mb-1">
-                <span className="text-[#515466]">Backdrop Blur</span>
+                <span className="text-[#5A5E63]">Backdrop Blur</span>
                 <span className="font-mono vp-tabular">{materialTreatment.backdropBlurPx}px</span>
               </div>
               <input
@@ -305,7 +305,7 @@ export const MotionLabPanel: React.FC = () => {
                 className="studio-range w-full"
               />
             </div>
-            <label className="inline-flex items-center gap-2 text-[12px] text-[#171923] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-[12px] text-[#1A1C1E] cursor-pointer">
               <input
                 type="checkbox"
                 checked={materialTreatment.hairlineBorders}
@@ -321,7 +321,7 @@ export const MotionLabPanel: React.FC = () => {
               />
               Hairline Borders
             </label>
-            <label className="inline-flex items-center gap-2 text-[12px] text-[#171923] cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-[12px] text-[#1A1C1E] cursor-pointer">
               <input
                 type="checkbox"
                 checked={materialTreatment.depthAwareModals}
@@ -343,7 +343,7 @@ export const MotionLabPanel: React.FC = () => {
         {/* Live Material Swatch */}
         <div className="relative h-32 rounded-2xl overflow-hidden border border-black/[0.08] bg-[#E8ECF2] flex items-center justify-center p-4">
           <div className="w-16 h-16 rounded-full bg-[#6557E8]/45 absolute left-6 top-3" />
-          <div className="w-20 h-20 rounded-full bg-[#171923]/18 absolute right-8 bottom-2" />
+          <div className="w-20 h-20 rounded-full bg-[#1A1C1E]/18 absolute right-8 bottom-2" />
           <div
             className="relative z-10 w-full h-full rounded-xl p-3 flex flex-col justify-between"
             style={{
@@ -365,10 +365,10 @@ export const MotionLabPanel: React.FC = () => {
                 : 'none',
             }}
           >
-            <span className="text-[11px] font-semibold text-[#171923] capitalize">
+            <span className="text-[11px] font-semibold text-[#1A1C1E] capitalize">
               {materialTreatment.surfaceMaterial.replace('-', ' ')}
             </span>
-            <span className="text-[10.5px] font-mono text-[#515466]">
+            <span className="text-[10.5px] font-mono text-[#5A5E63]">
               blur({materialTreatment.backdropBlurPx}px) · {materialTreatment.hairlineBorders ? '1px hairline' : 'borderless'}
             </span>
           </div>

@@ -85,10 +85,10 @@ export const ComponentStudioView: React.FC = () => {
         <div className="px-6 pt-4 pb-3 border-b border-black/[0.07] bg-white/80 shrink-0 flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#171923]">
+              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#1A1C1E]">
                 Component Studio
               </h1>
-              <p className="text-[12px] text-[#818597]">
+              <p className="text-[12px] text-[#8B8F96]">
                 {catMeta.description} ({catMeta.selectionMode === 'single' ? 'Single select' : 'Multi-select'})
               </p>
             </div>
@@ -100,7 +100,7 @@ export const ComponentStudioView: React.FC = () => {
                     type="button"
                     onClick={() => setViewport('desktop')}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-md ${
-                      viewport === 'desktop' ? 'bg-white font-medium shadow-xs' : 'text-[#515466]'
+                      viewport === 'desktop' ? 'bg-white font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     <Monitor size={11.5} /> Desktop
@@ -109,7 +109,7 @@ export const ComponentStudioView: React.FC = () => {
                     type="button"
                     onClick={() => setViewport('mobile')}
                     className={`inline-flex items-center gap-1 px-2 py-1 rounded-md ${
-                      viewport === 'mobile' ? 'bg-white font-medium shadow-xs' : 'text-[#515466]'
+                      viewport === 'mobile' ? 'bg-white font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     <Smartphone size={11.5} /> Mobile
@@ -123,19 +123,19 @@ export const ComponentStudioView: React.FC = () => {
                 className={`h-7 px-2.5 rounded-lg text-[11px] font-medium border transition-colors ${
                   selectedOnly
                     ? 'bg-[#6557E8] text-white border-[#6557E8]'
-                    : 'bg-[#F7F8FC] text-[#515466] border-black/[0.08] hover:text-[#171923]'
+                    : 'bg-[#F9F9F8] text-[#5A5E63] border-black/[0.08] hover:text-[#1A1C1E]'
                 }`}
               >
                 Selected only
               </button>
 
               <div className="relative w-44">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#818597]" />
+                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8B8F96]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={`Search ${catMeta.shortLabel.toLowerCase()}…`}
-                  className="w-full h-7 pl-7 pr-2.5 text-[11.5px] bg-[#F7F8FC] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
+                  className="w-full h-7 pl-7 pr-2.5 text-[11.5px] bg-[#F9F9F8] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
                 />
               </div>
             </div>
@@ -155,15 +155,15 @@ export const ComponentStudioView: React.FC = () => {
                   }}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] whitespace-nowrap transition-colors shrink-0 ${
                     active
-                      ? 'bg-[#171923] text-white font-medium'
-                      : 'text-[#515466] bg-black/[0.04] hover:bg-black/[0.08]'
+                      ? 'bg-[#1A1C1E] text-white font-medium'
+                      : 'text-[#5A5E63] bg-black/[0.04] hover:bg-black/[0.08]'
                   }`}
                 >
                   <span>{cat.shortLabel}</span>
                   {count > 0 && (
                     <span
                       className={`text-[10px] vp-tabular px-1.5 py-0.2 rounded-full ${
-                        active ? 'bg-white/20 text-white' : 'bg-white text-[#171923]'
+                        active ? 'bg-white/20 text-white' : 'bg-white text-[#1A1C1E]'
                       }`}
                     >
                       {count}
@@ -246,7 +246,7 @@ export const ComponentStudioView: React.FC = () => {
                   <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                     <div>
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-[13.5px] font-semibold text-[#171923]">
+                        <h3 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                           {variant.name}
                         </h3>
                         <button
@@ -259,7 +259,7 @@ export const ComponentStudioView: React.FC = () => {
                           className={`h-7 px-2.5 inline-flex items-center gap-1 rounded-lg text-[11px] font-medium transition-colors shrink-0 ${
                             isSelected
                               ? 'bg-[#6557E8] text-white hover:bg-[#5144CB]'
-                              : 'bg-[#F7F8FC] text-[#171923] hover:bg-black/[0.09]'
+                              : 'bg-[#F9F9F8] text-[#1A1C1E] hover:bg-black/[0.09]'
                           }`}
                         >
                           {isSelected ? (
@@ -273,7 +273,7 @@ export const ComponentStudioView: React.FC = () => {
                           )}
                         </button>
                       </div>
-                      <p className="text-[11.5px] text-[#515466] mt-1 leading-relaxed">
+                      <p className="text-[11.5px] text-[#5A5E63] mt-1 leading-relaxed">
                         {variant.description}
                       </p>
                     </div>
@@ -282,7 +282,7 @@ export const ComponentStudioView: React.FC = () => {
                       {variant.bestFor.map((b) => (
                         <span
                           key={b}
-                          className="text-[10.5px] px-2 py-0.5 rounded-full bg-[#F7F8FC] text-[#515466]"
+                          className="text-[10.5px] px-2 py-0.5 rounded-full bg-[#F9F9F8] text-[#5A5E63]"
                         >
                           {b}
                         </span>
@@ -294,7 +294,7 @@ export const ComponentStudioView: React.FC = () => {
             })}
           </div>
           {filteredVariants.length === 0 && (
-            <div className="py-16 text-center text-[12.5px] text-[#818597]">
+            <div className="py-16 text-center text-[12.5px] text-[#8B8F96]">
               No variants match your current filter.
             </div>
           )}
@@ -310,8 +310,8 @@ export const ComponentStudioView: React.FC = () => {
               onClick={() => setInspectorTab('props')}
               className={`py-1 rounded-md transition-all ${
                 inspectorTab === 'props'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Properties
@@ -321,8 +321,8 @@ export const ComponentStudioView: React.FC = () => {
               onClick={() => setInspectorTab('spec')}
               className={`py-1 rounded-md transition-all ${
                 inspectorTab === 'spec'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Prompt Spec

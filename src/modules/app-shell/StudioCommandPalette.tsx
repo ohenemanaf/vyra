@@ -300,28 +300,28 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
             className="w-full max-w-[560px] bg-white rounded-2xl border border-black/[0.12] shadow-2xl overflow-hidden flex flex-col"
           >
             <div className="px-4 h-12 border-b border-black/[0.07] flex items-center gap-2.5">
-              <Search size={15} className="text-[#818597] shrink-0" />
+              <Search size={15} className="text-[#8B8F96] shrink-0" />
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to studio view, component library, personality, or action…"
-                className="flex-1 text-[13px] text-[#171923] placeholder:text-[#818597] bg-transparent focus:outline-none"
+                className="flex-1 text-[13px] text-[#1A1C1E] placeholder:text-[#8B8F96] bg-transparent focus:outline-none"
               />
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F7F8FC] border border-black/[0.08] text-[#818597]">
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F9F9F8] border border-black/[0.08] text-[#8B8F96]">
                 ESC
               </kbd>
             </div>
 
             <div className="max-h-[360px] overflow-y-auto studio-scrollbar p-2">
               {grouped.length === 0 ? (
-                <div className="py-10 text-center text-[12.5px] text-[#818597]">
+                <div className="py-10 text-center text-[12.5px] text-[#8B8F96]">
                   No commands match “{query}”.
                 </div>
               ) : (
                 grouped.map(([group, entries]) => (
                   <div key={group} className="mb-2 last:mb-0">
-                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                       {group}
                     </div>
                     {entries.map(({ item, flatIndex }) => {
@@ -336,7 +336,7 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
                             onClose();
                           }}
                           className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between gap-3 text-left transition-colors ${
-                            active ? 'bg-[#6557E8]/[0.09] text-[#6557E8]' : 'text-[#171923]'
+                            active ? 'bg-[#6557E8]/[0.09] text-[#6557E8]' : 'text-[#1A1C1E]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -344,7 +344,7 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
                               className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${
                                 active
                                   ? 'bg-[#6557E8]/15 text-[#6557E8]'
-                                  : 'bg-[#F7F8FC] text-[#515466]'
+                                  : 'bg-[#F9F9F8] text-[#5A5E63]'
                               }`}
                             >
                               {item.accent ? (
@@ -361,7 +361,7 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
                                 {item.label}
                               </div>
                               {item.sublabel && (
-                                <div className="text-[11px] text-[#818597] truncate">
+                                <div className="text-[11px] text-[#8B8F96] truncate">
                                   {item.sublabel}
                                 </div>
                               )}
@@ -380,7 +380,7 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
               )}
             </div>
 
-            <div className="px-4 py-2 border-t border-black/[0.06] bg-[#FAFAFC] flex items-center justify-between text-[10.5px] text-[#818597]">
+            <div className="px-4 py-2 border-t border-black/[0.06] bg-[#FAFAFC] flex items-center justify-between text-[10.5px] text-[#8B8F96]">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Open</span>

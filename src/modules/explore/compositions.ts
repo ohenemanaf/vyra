@@ -194,6 +194,35 @@ export const VISUAL_COMPOSITIONS: VisualCompositionPreset[] = [
       { variantId: 'footer-multi-column', props: { brandName: 'Northstar' } },
     ],
   },
+  {
+    id: 'comp-clearspace-sanctuary',
+    name: 'Clearspace Mindful Workspace',
+    category: 'Organic',
+    tagline: 'Serene alabaster paper, generous rhythm, and dot-matrix focus',
+    description:
+      'Ultra-calm digital minimalism system uniting warm neutral surfaces, restrained organic sage accents, dot-grid habit visualizations, and airy spacing.',
+    tags: ['minimal', 'calm', 'wellness', 'focus'],
+    personalityId: 'clearspace-calm',
+    navigationId: 'nav-minimal-top',
+    navigationProps: {
+      brandName: 'Clearspace',
+      linkCount: 4,
+      ctaLabel: 'Begin',
+    },
+    componentSelections: [
+      { variantId: 'hero-editorial-type', props: { headline: 'Space to think. Clarity to build.' } },
+      { variantId: 'btn-solid-primary', props: { label: 'Begin Session' } },
+      { variantId: 'btn-ghost-subtle', props: { label: 'Learn more' } },
+      { variantId: 'chart-activity-heatmap', props: { title: 'Daily Focus Streak', weeks: 12 } },
+      { variantId: 'chart-donut-gauge', props: { title: 'Focus Budget', centerMetric: '82%' } },
+      { variantId: 'card-feature-metric' },
+      { variantId: 'form-clean-stacked' },
+      { variantId: 'badge-status-dot', props: { label: 'Protected' } },
+      { variantId: 'icon-minimal-stroke' },
+      { variantId: 'notif-toast-stack' },
+      { variantId: 'footer-minimal-row', props: { brandName: 'Clearspace' } },
+    ],
+  },
 ];
 
 export function getCompositionById(id: string): VisualCompositionPreset | undefined {

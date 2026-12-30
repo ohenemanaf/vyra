@@ -192,8 +192,8 @@ export const PromptOutputView: React.FC = () => {
               onClick={() => setSidebarTab('hci')}
               className={`py-1 rounded-md transition-all vp-tabular ${
                 sidebarTab === 'hci'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               HCI {compiled.hciReport.overallScore}
@@ -203,8 +203,8 @@ export const PromptOutputView: React.FC = () => {
               onClick={() => setSidebarTab('sections')}
               className={`py-1 rounded-md transition-all ${
                 sidebarTab === 'sections'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Parts ({compiled.sections.length})
@@ -214,8 +214,8 @@ export const PromptOutputView: React.FC = () => {
               onClick={() => setSidebarTab('validation')}
               className={`py-1 rounded-md transition-all ${
                 sidebarTab === 'validation'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Audit ({errorCount + warningCount})
@@ -225,8 +225,8 @@ export const PromptOutputView: React.FC = () => {
               onClick={() => setSidebarTab('deps')}
               className={`py-1 rounded-md transition-all ${
                 sidebarTab === 'deps'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Deps ({missingDepsCount})
@@ -239,18 +239,18 @@ export const PromptOutputView: React.FC = () => {
             <div className="flex flex-col gap-2.5">
               <div className="p-3.5 rounded-xl bg-[#FAFAFC] border border-black/[0.08]">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                     HCI Score
                   </span>
-                  <span className="text-[11px] font-semibold text-[#171923]">
+                  <span className="text-[11px] font-semibold text-[#1A1C1E]">
                     {compiled.hciReport.grade}
                   </span>
                 </div>
                 <div className="flex items-baseline gap-1 mt-1">
-                  <span className="text-[24px] font-semibold tracking-[-0.02em] text-[#171923] vp-tabular">
+                  <span className="text-[24px] font-semibold tracking-[-0.02em] text-[#1A1C1E] vp-tabular">
                     {compiled.hciReport.overallScore}
                   </span>
-                  <span className="text-[12px] text-[#818597]">/ 100</span>
+                  <span className="text-[12px] text-[#8B8F96]">/ 100</span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-black/[0.08] mt-2 overflow-hidden">
                   <div
@@ -279,15 +279,15 @@ export const PromptOutputView: React.FC = () => {
                     className="p-3 rounded-xl bg-white border border-black/[0.07] text-[11.5px]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-[#171923]">{crit.lawName}</span>
+                      <span className="font-semibold text-[#1A1C1E]">{crit.lawName}</span>
                       <span className={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-full vp-tabular ${badgeCls}`}>
                         {crit.score}
                       </span>
                     </div>
-                    <div className="text-[10.5px] font-mono text-[#818597] mt-0.5">
+                    <div className="text-[10.5px] font-mono text-[#8B8F96] mt-0.5">
                       {crit.metricLabel}
                     </div>
-                    <p className="text-[#515466] mt-1 leading-snug">{crit.summary}</p>
+                    <p className="text-[#5A5E63] mt-1 leading-snug">{crit.summary}</p>
                     {crit.status !== 'pass' && (
                       <button
                         type="button"
@@ -304,7 +304,7 @@ export const PromptOutputView: React.FC = () => {
                             quickFixVariantId: crit.quickFixVariantId,
                           })
                         }
-                        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F7F8FC] hover:bg-black/[0.08] text-[10.5px] font-medium text-[#171923]"
+                        className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F9F9F8] hover:bg-black/[0.08] text-[10.5px] font-medium text-[#1A1C1E]"
                       >
                         <Wrench size={10} />
                         {crit.quickFixVariantId ? 'Auto-fix' : 'Review in Studio'}
@@ -322,9 +322,9 @@ export const PromptOutputView: React.FC = () => {
                   key={sec.id}
                   type="button"
                   onClick={() => scrollToSection(sec.id)}
-                  className="text-left px-2.5 py-2 rounded-lg hover:bg-black/[0.04] flex items-center gap-2.5 text-[12px] text-[#171923] transition-colors"
+                  className="text-left px-2.5 py-2 rounded-lg hover:bg-black/[0.04] flex items-center gap-2.5 text-[12px] text-[#1A1C1E] transition-colors"
                 >
-                  <span className="w-5 h-5 rounded-md bg-[#F7F8FC] text-[10.5px] font-mono text-[#515466] flex items-center justify-center shrink-0">
+                  <span className="w-5 h-5 rounded-md bg-[#F9F9F8] text-[10.5px] font-mono text-[#5A5E63] flex items-center justify-center shrink-0">
                     {sec.number}
                   </span>
                   <span className="truncate">{sec.title}</span>
@@ -358,7 +358,7 @@ export const PromptOutputView: React.FC = () => {
                       ? 'bg-red-500/[0.06] border-red-600/20 text-red-900'
                       : issue.severity === 'warning'
                         ? 'bg-amber-500/[0.08] border-amber-600/25 text-amber-950'
-                        : 'bg-[#F7F8FC] border-black/[0.08] text-[#171923]';
+                        : 'bg-[#F9F9F8] border-black/[0.08] text-[#1A1C1E]';
 
                   return (
                     <div key={issue.id} className={`p-3 rounded-xl border text-[11.5px] ${toneClasses}`}>
@@ -374,7 +374,7 @@ export const PromptOutputView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => applyQuickFix(issue)}
-                              className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/90 hover:bg-white border border-black/[0.1] text-[10.5px] font-medium text-[#171923]"
+                              className="mt-2 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/90 hover:bg-white border border-black/[0.1] text-[10.5px] font-medium text-[#1A1C1E]"
                             >
                               <Wrench size={10} />
                               {issue.quickFixVariantId ? 'Auto-add component' : 'Open section'}
@@ -392,7 +392,7 @@ export const PromptOutputView: React.FC = () => {
           {sidebarTab === 'deps' && (
             <div className="flex flex-col gap-2">
               {compiled.dependencies.length === 0 ? (
-                <p className="text-[12px] text-[#818597] p-2 text-center">
+                <p className="text-[12px] text-[#8B8F96] p-2 text-center">
                   No inter-component dependencies declared.
                 </p>
               ) : (
@@ -401,7 +401,7 @@ export const PromptOutputView: React.FC = () => {
                     key={`${dep.sourceVariantId}-${dep.targetCategory}-${i}`}
                     className="p-2.5 rounded-xl border border-black/[0.07] bg-[#FAFAFC] text-[11px]"
                   >
-                    <div className="flex items-center justify-between gap-2 font-medium text-[#171923]">
+                    <div className="flex items-center justify-between gap-2 font-medium text-[#1A1C1E]">
                       <span className="truncate">{dep.sourceName}</span>
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${
@@ -413,10 +413,10 @@ export const PromptOutputView: React.FC = () => {
                         {dep.status}
                       </span>
                     </div>
-                    <div className="text-[#515466] mt-0.5">
+                    <div className="text-[#5A5E63] mt-0.5">
                       Requires <span className="font-medium capitalize">{dep.targetCategory}</span>
                     </div>
-                    <div className="text-[#818597] mt-0.5 leading-snug">{dep.reason}</div>
+                    <div className="text-[#8B8F96] mt-0.5 leading-snug">{dep.reason}</div>
                   </div>
                 ))
               )}
@@ -433,7 +433,7 @@ export const PromptOutputView: React.FC = () => {
               aria-label="Prompt output format"
               value={format}
               onChange={(e) => setFormat(e.target.value as PromptOutputFormat)}
-              className="h-8 px-2.5 rounded-lg border border-black/[0.1] bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923] focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
+              className="h-8 px-2.5 rounded-lg border border-black/[0.1] bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E] focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
             >
               {FORMAT_GROUPS.map((grp) => (
                 <optgroup key={grp.label} label={grp.label}>
@@ -452,8 +452,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('structured')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'structured'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 Structured
@@ -463,8 +463,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('context')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'context'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 Context
@@ -474,8 +474,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('playbook')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'playbook'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 Playbook
@@ -485,8 +485,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('tasks')}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
                   viewMode === 'tasks'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 <ListChecks size={11} /> Tasks
@@ -496,8 +496,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('markdown')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'markdown'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 Raw MD
@@ -507,8 +507,8 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('edit')}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
                   viewMode === 'edit'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 <Edit3 size={11} /> Edit
@@ -518,14 +518,14 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setViewMode('diff')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'diff'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 Diff
               </button>
             </div>
-            <span className="text-[11px] font-mono text-[#818597] vp-tabular">
+            <span className="text-[11px] font-mono text-[#8B8F96] vp-tabular">
               {compiled.wordCount} words · ~{compiled.estimatedTokens} tokens
             </span>
             {isManuallyEdited && (
@@ -551,7 +551,7 @@ export const PromptOutputView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowChecklist(true)}
-                className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923] vp-tabular"
+                className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E] vp-tabular"
               >
                 <CheckSquare size={12.5} className="text-[#6557E8]" /> Checklist ({checklist.effectiveCompletedCount}/{checklist.total})
               </button>
@@ -563,16 +563,16 @@ export const PromptOutputView: React.FC = () => {
                 onClick={() => setShowBundleMenu((v) => !v)}
                 aria-expanded={showBundleMenu}
                 aria-haspopup="menu"
-                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+                className="h-8 px-2.5 inline-flex items-center gap-1 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
               >
-                <FileCode2 size={12.5} className="text-[#515466]" /> AI Bundle <ChevronDown size={11.5} />
+                <FileCode2 size={12.5} className="text-[#5A5E63]" /> AI Bundle <ChevronDown size={11.5} />
               </button>
               {showBundleMenu && (
                 <div
                   role="menu"
                   className="absolute right-0 mt-1.5 w-[270px] rounded-xl bg-white border border-black/[0.1] shadow-xl p-1.5 z-40"
                 >
-                  <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                  <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                     Assistant-Ready Bundles
                   </div>
                   {(
@@ -584,13 +584,13 @@ export const PromptOutputView: React.FC = () => {
                   ).map(([target, fname, desc]) => (
                     <div
                       key={target}
-                      className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[#F7F8FC]"
+                      className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg hover:bg-[#F9F9F8]"
                     >
                       <div className="min-w-0">
-                        <div className="text-[12px] font-mono font-semibold text-[#171923] truncate">
+                        <div className="text-[12px] font-mono font-semibold text-[#1A1C1E] truncate">
                           {fname}
                         </div>
-                        <div className="text-[10.5px] text-[#818597]">{desc}</div>
+                        <div className="text-[10.5px] text-[#8B8F96]">{desc}</div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <button
@@ -598,7 +598,7 @@ export const PromptOutputView: React.FC = () => {
                           onClick={() => handleAssistantExport(target, 'copy')}
                           title={`Copy ${fname}`}
                           aria-label={`Copy ${fname}`}
-                          className="w-6.5 h-6.5 rounded-md border border-black/[0.08] bg-white hover:border-[#6557E8] flex items-center justify-center text-[#515466]"
+                          className="w-6.5 h-6.5 rounded-md border border-black/[0.08] bg-white hover:border-[#6557E8] flex items-center justify-center text-[#5A5E63]"
                         >
                           <Copy size={11} />
                         </button>
@@ -607,7 +607,7 @@ export const PromptOutputView: React.FC = () => {
                           onClick={() => handleAssistantExport(target, 'download')}
                           title={`Download ${fname}`}
                           aria-label={`Download ${fname}`}
-                          className="w-6.5 h-6.5 rounded-md border border-black/[0.08] bg-white hover:border-[#6557E8] flex items-center justify-center text-[#515466]"
+                          className="w-6.5 h-6.5 rounded-md border border-black/[0.08] bg-white hover:border-[#6557E8] flex items-center justify-center text-[#5A5E63]"
                         >
                           <Download size={11} />
                         </button>
@@ -621,14 +621,14 @@ export const PromptOutputView: React.FC = () => {
             <button
               type="button"
               onClick={() => savePromptSnapshot()}
-              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
             >
               <BookmarkPlus size={12.5} /> Save
             </button>
             <button
               type="button"
               onClick={() => downloadMarkdown(project.name, activeMarkdown)}
-              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
             >
               <Download size={12.5} /> .MD
             </button>
@@ -640,7 +640,7 @@ export const PromptOutputView: React.FC = () => {
                   isManuallyEdited ? activeMarkdown : compiled.fullPlainText,
                 )
               }
-              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+              className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
             >
               <Download size={12.5} /> .TXT
             </button>
@@ -654,7 +654,7 @@ export const PromptOutputView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto studio-scrollbar p-6 bg-[#F7F8FC]">
+        <div className="flex-1 overflow-y-auto studio-scrollbar p-6 bg-[#F9F9F8]">
           {viewMode === 'structured' && (
             <div className="max-w-[840px] mx-auto flex flex-col gap-4">
               {isManuallyEdited && (
@@ -680,10 +680,10 @@ export const PromptOutputView: React.FC = () => {
                 >
                   <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-black/[0.06]">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-lg bg-[#171923] text-white text-[11px] font-mono flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-[#1A1C1E] text-white text-[11px] font-mono flex items-center justify-center shrink-0">
                         {section.number}
                       </span>
-                      <h2 className="text-[14.5px] font-semibold text-[#171923] tracking-[-0.015em]">
+                      <h2 className="text-[14.5px] font-semibold text-[#1A1C1E] tracking-[-0.015em]">
                         {section.title}
                       </h2>
                     </div>
@@ -693,12 +693,12 @@ export const PromptOutputView: React.FC = () => {
                         const ok = await copyToClipboard(section.markdown);
                         showToast(ok ? `Copied section ${section.number}` : 'Copy failed');
                       }}
-                      className="h-7 px-2 rounded-md hover:bg-black/[0.05] text-[11px] text-[#515466] inline-flex items-center gap-1"
+                      className="h-7 px-2 rounded-md hover:bg-black/[0.05] text-[11px] text-[#5A5E63] inline-flex items-center gap-1"
                     >
                       <Copy size={11} /> Copy
                     </button>
                   </div>
-                  <pre className="whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[#171923]/90">
+                  <pre className="whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[#1A1C1E]/90">
                     {section.markdown.replace(/^##\s+\d+\.\s+[^\n]+\n\n/, '')}
                   </pre>
                 </section>
@@ -708,7 +708,7 @@ export const PromptOutputView: React.FC = () => {
 
           {viewMode === 'markdown' && (
             <div className="max-w-[880px] mx-auto rounded-2xl bg-white border border-black/[0.08] p-5">
-              <pre className="whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[#171923]">
+              <pre className="whitespace-pre-wrap break-words font-mono text-[12px] leading-[1.6] text-[#1A1C1E]">
                 {activeMarkdown}
               </pre>
             </div>
@@ -716,13 +716,13 @@ export const PromptOutputView: React.FC = () => {
 
           {viewMode === 'edit' && (
             <div className="max-w-[880px] mx-auto h-full flex flex-col gap-2">
-              <div className="text-[11.5px] text-[#515466]">
+              <div className="text-[11.5px] text-[#5A5E63]">
                 Edit the generated specification freely. Manual changes persist locally in IndexedDB until you click Reset.
               </div>
               <textarea
                 value={activeMarkdown}
                 onChange={(e) => setCustomPromptOverride(e.target.value)}
-                className="flex-1 min-h-[520px] w-full p-5 rounded-2xl bg-white border border-black/[0.1] font-mono text-[12px] leading-[1.6] text-[#171923] focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 resize-none"
+                className="flex-1 min-h-[520px] w-full p-5 rounded-2xl bg-white border border-black/[0.1] font-mono text-[12px] leading-[1.6] text-[#1A1C1E] focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 resize-none"
               />
             </div>
           )}
@@ -731,12 +731,12 @@ export const PromptOutputView: React.FC = () => {
 
           {viewMode === 'playbook' && (
             <div className="max-w-[920px] mx-auto flex flex-col gap-4">
-              <div className="rounded-2xl bg-white border border-[#E6E8EF] p-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="rounded-2xl bg-white border border-[#EAEAE6] p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[14.5px] font-semibold text-[#171923]">
+                  <h2 className="text-[14.5px] font-semibold text-[#1A1C1E]">
                     3-Stage Sequential AI Prompt Playbook
                   </h2>
-                  <p className="text-[11.5px] text-[#515466] mt-0.5">
+                  <p className="text-[11.5px] text-[#5A5E63] mt-0.5">
                     Paste these three focused prompts in order: Setup → Taste Calibration → Build &amp; Hardening.
                   </p>
                 </div>
@@ -748,23 +748,23 @@ export const PromptOutputView: React.FC = () => {
               {playbookStages.map((stage) => (
                 <section
                   key={stage.id}
-                  className="rounded-2xl bg-white border border-[#E6E8EF] overflow-hidden"
+                  className="rounded-2xl bg-white border border-[#EAEAE6] overflow-hidden"
                 >
-                  <div className="px-5 py-3.5 border-b border-[#E6E8EF] bg-[#F7F8FC] flex flex-wrap items-center justify-between gap-3">
+                  <div className="px-5 py-3.5 border-b border-[#EAEAE6] bg-[#F9F9F8] flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="w-7 h-7 rounded-lg bg-[#6557E8] text-white font-mono text-[12px] font-semibold flex items-center justify-center shrink-0">
                         {stage.number}
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="text-[13.5px] font-semibold text-[#171923]">
+                          <h3 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                             {stage.title}
                           </h3>
                           <code className="text-[10.5px] font-mono text-[#6557E8]">
                             prompts/{stage.filename}
                           </code>
                         </div>
-                        <p className="text-[11px] text-[#515466]">{stage.subtitle}</p>
+                        <p className="text-[11px] text-[#5A5E63]">{stage.subtitle}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -774,7 +774,7 @@ export const PromptOutputView: React.FC = () => {
                           const ok = await copyToClipboard(stage.markdown);
                           showToast(ok ? `Copied ${stage.filename}` : 'Copy failed');
                         }}
-                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[11px] font-medium text-[#171923]"
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-white border border-[#EAEAE6] hover:border-[#6557E8] text-[11px] font-medium text-[#1A1C1E]"
                       >
                         <Copy size={11} /> Copy
                       </button>
@@ -784,13 +784,13 @@ export const PromptOutputView: React.FC = () => {
                           downloadNamedFile(stage.filename, stage.markdown, 'text/markdown');
                           showToast(`Downloaded ${stage.filename}`);
                         }}
-                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-[#171923] hover:bg-[#26293A] text-white text-[11px] font-medium"
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-[#1A1C1E] hover:bg-[#26293A] text-white text-[11px] font-medium"
                       >
                         <Download size={11} /> .MD
                       </button>
                     </div>
                   </div>
-                  <pre className="p-5 max-h-[340px] overflow-auto studio-scrollbar whitespace-pre-wrap break-words font-mono text-[11.5px] leading-[1.6] text-[#171923]/90">
+                  <pre className="p-5 max-h-[340px] overflow-auto studio-scrollbar whitespace-pre-wrap break-words font-mono text-[11.5px] leading-[1.6] text-[#1A1C1E]/90">
                     {stage.markdown}
                   </pre>
                 </section>
@@ -802,10 +802,10 @@ export const PromptOutputView: React.FC = () => {
             <div className="max-w-[920px] mx-auto flex flex-col gap-5">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[14.5px] font-semibold text-[#171923]">
+                  <h2 className="text-[14.5px] font-semibold text-[#1A1C1E]">
                     Phased Implementation Plan ({tasks.length} tickets)
                   </h2>
-                  <p className="text-[11.5px] text-[#515466] mt-0.5">
+                  <p className="text-[11.5px] text-[#5A5E63] mt-0.5">
                     Auto-generated from your live tokens, selected components, schema, APIs, motion, and testing strategy.
                   </p>
                 </div>
@@ -813,14 +813,14 @@ export const PromptOutputView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleAssistantExport('tasks', 'copy')}
-                    className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+                    className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
                   >
                     <Copy size={12} /> Copy Plan
                   </button>
                   <button
                     type="button"
                     onClick={() => handleAssistantExport('tasks', 'download')}
-                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#171923] hover:bg-[#333336] text-white text-[11.5px] font-medium"
+                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#1A1C1E] hover:bg-[#333336] text-white text-[11.5px] font-medium"
                   >
                     <Download size={12} /> IMPLEMENTATION_TASKS.md
                   </button>
@@ -829,7 +829,7 @@ export const PromptOutputView: React.FC = () => {
 
               {Array.from(new Set(tasks.map((t) => t.phase))).map((phase) => (
                 <section key={phase} className="flex flex-col gap-2.5">
-                  <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#818597] px-1">
+                  <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96] px-1">
                     {phase}
                   </h3>
                   <div className="flex flex-col gap-2.5">
@@ -845,7 +845,7 @@ export const PromptOutputView: React.FC = () => {
                                 ? 'bg-violet-500/12 text-violet-900'
                                 : task.layer === 'QA'
                                   ? 'bg-emerald-500/12 text-emerald-900'
-                                  : 'bg-black/[0.06] text-[#171923]';
+                                  : 'bg-black/[0.06] text-[#1A1C1E]';
 
                         return (
                           <div
@@ -854,13 +854,13 @@ export const PromptOutputView: React.FC = () => {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                                <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#F7F8FC] text-[#171923] vp-tabular">
+                                <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[#F9F9F8] text-[#1A1C1E] vp-tabular">
                                   {task.id}
                                 </span>
                                 <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${layerTone}`}>
                                   {task.layer}
                                 </span>
-                                <span className="text-[13px] font-semibold text-[#171923]">
+                                <span className="text-[13px] font-semibold text-[#1A1C1E]">
                                   {task.title}
                                 </span>
                               </div>
@@ -879,21 +879,21 @@ export const PromptOutputView: React.FC = () => {
                                   const ok = await copyToClipboard(ticketMd);
                                   showToast(ok ? `Copied ${task.id}` : 'Copy failed');
                                 }}
-                                className="h-7 px-2 rounded-md hover:bg-black/[0.05] text-[11px] text-[#515466] inline-flex items-center gap-1 shrink-0"
+                                className="h-7 px-2 rounded-md hover:bg-black/[0.05] text-[11px] text-[#5A5E63] inline-flex items-center gap-1 shrink-0"
                               >
                                 <Copy size={11} /> Copy
                               </button>
                             </div>
-                            <p className="text-[12px] text-[#515466] leading-relaxed">
+                            <p className="text-[12px] text-[#5A5E63] leading-relaxed">
                               {task.summary}
                             </p>
                             {task.dependsOn.length > 0 && (
-                              <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[#818597]">
+                              <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[#8B8F96]">
                                 <span>Depends on:</span>
                                 {task.dependsOn.map((dep) => (
                                   <span
                                     key={dep}
-                                    className="font-mono px-1.5 py-0.5 rounded bg-[#F7F8FC] text-[#515466]"
+                                    className="font-mono px-1.5 py-0.5 rounded bg-[#F9F9F8] text-[#5A5E63]"
                                   >
                                     {dep}
                                   </span>
@@ -904,7 +904,7 @@ export const PromptOutputView: React.FC = () => {
                               {task.acceptanceCriteria.map((ac, idx) => (
                                 <li
                                   key={idx}
-                                  className="text-[11.5px] text-[#171923]/85 flex items-start gap-2"
+                                  className="text-[11.5px] text-[#1A1C1E]/85 flex items-start gap-2"
                                 >
                                   <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#6557E8] shrink-0" />
                                   <span>{ac}</span>
@@ -924,11 +924,11 @@ export const PromptOutputView: React.FC = () => {
             <div className="max-w-[960px] mx-auto flex flex-col gap-3">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[12px]">
-                  <span className="font-medium text-[#515466]">Compare snapshot:</span>
+                  <span className="font-medium text-[#5A5E63]">Compare snapshot:</span>
                   <select
                     value={diffBaseId || promptHistory[0]?.id || ''}
                     onChange={(e) => setDiffBaseId(e.target.value)}
-                    className="h-8 px-2 rounded-lg border border-black/[0.1] bg-[#F7F8FC] text-[12px]"
+                    className="h-8 px-2 rounded-lg border border-black/[0.1] bg-[#F9F9F8] text-[12px]"
                   >
                     {promptHistory.map((h) => (
                       <option key={h.id} value={h.id}>
@@ -936,7 +936,7 @@ export const PromptOutputView: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                  <span className="text-[#818597]">→ Current live ({format})</span>
+                  <span className="text-[#8B8F96]">→ Current live ({format})</span>
                 </div>
                 {diffResult && (
                   <div className="flex items-center gap-2 font-mono text-[11px] vp-tabular">
@@ -951,7 +951,7 @@ export const PromptOutputView: React.FC = () => {
               </div>
 
               {!diffResult ? (
-                <div className="p-8 rounded-2xl bg-white border border-dashed border-black/[0.14] text-center text-[12.5px] text-[#818597]">
+                <div className="p-8 rounded-2xl bg-white border border-dashed border-black/[0.14] text-center text-[12.5px] text-[#8B8F96]">
                   Save a prompt snapshot first to compare revisions against the current live specification.
                 </div>
               ) : (
@@ -965,7 +965,7 @@ export const PromptOutputView: React.FC = () => {
                             ? 'bg-emerald-500/[0.1] text-emerald-950'
                             : line.kind === 'remove'
                               ? 'bg-red-500/[0.09] text-red-950'
-                              : 'text-[#515466]'
+                              : 'text-[#5A5E63]'
                         }`}
                       >
                         <span className="w-8 shrink-0 text-right opacity-50 select-none vp-tabular">

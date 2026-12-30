@@ -57,11 +57,11 @@ export const ApiContractPlanner: React.FC = () => {
         className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3"
       >
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[13px] font-semibold text-[#171923]">Add API Endpoint Contract</h2>
+          <h2 className="text-[13px] font-semibold text-[#1A1C1E]">Add API Endpoint Contract</h2>
           <button
             type="button"
             onClick={() => seedDomainDataModel(domain.id)}
-            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#F7F8FC] hover:bg-white text-[11px] font-medium text-[#171923]"
+            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#F9F9F8] hover:bg-white text-[11px] font-medium text-[#1A1C1E]"
           >
             <Sparkles size={11.5} className="text-[#6557E8]" />
             Seed {domain.name} Endpoints
@@ -72,7 +72,7 @@ export const ApiContractPlanner: React.FC = () => {
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value as ApiHttpMethod)}
-            className="sm:col-span-2 h-8 px-2 font-mono text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-2 h-8 px-2 font-mono text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           >
             {(['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as ApiHttpMethod[]).map((m) => (
               <option key={m} value={m}>
@@ -84,18 +84,18 @@ export const ApiContractPlanner: React.FC = () => {
             value={path}
             onChange={(e) => setPath(e.target.value)}
             placeholder="/api/v1/resource/:id"
-            className="sm:col-span-4 h-8 px-2.5 font-mono text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-4 h-8 px-2.5 font-mono text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <input
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Endpoint purpose"
-            className="sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <select
             value={authScope}
             onChange={(e) => setAuthScope(e.target.value as ApiEndpointSpec['authScope'])}
-            className="sm:col-span-2 h-8 px-2 text-[11.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-2 h-8 px-2 text-[11.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           >
             <option value="public">Public</option>
             <option value="authenticated">Auth Required</option>
@@ -108,15 +108,15 @@ export const ApiContractPlanner: React.FC = () => {
             value={requestSummary}
             onChange={(e) => setRequestSummary(e.target.value)}
             placeholder="Request payload / query params"
-            className="sm:col-span-5 h-8 px-2.5 text-[11.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-5 h-8 px-2.5 text-[11.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <input
             value={responseSummary}
             onChange={(e) => setResponseSummary(e.target.value)}
             placeholder="Response contract (e.g., 200 OK · { items })"
-            className="sm:col-span-4 h-8 px-2.5 text-[11.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="sm:col-span-4 h-8 px-2.5 text-[11.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
-          <label className="sm:col-span-1 inline-flex items-center gap-1 text-[11px] text-[#515466]">
+          <label className="sm:col-span-1 inline-flex items-center gap-1 text-[11px] text-[#5A5E63]">
             <input
               type="checkbox"
               checked={idempotent}
@@ -137,7 +137,7 @@ export const ApiContractPlanner: React.FC = () => {
       {/* Endpoint Registry */}
       <div className="rounded-2xl bg-white border border-black/[0.08] overflow-hidden">
         {endpoints.length === 0 ? (
-          <div className="p-8 text-center text-[12.5px] text-[#818597]">
+          <div className="p-8 text-center text-[12.5px] text-[#8B8F96]">
             No API contracts defined yet. Add an endpoint above or seed from {domain.name}.
           </div>
         ) : (
@@ -156,10 +156,10 @@ export const ApiContractPlanner: React.FC = () => {
                     >
                       {ep.method}
                     </span>
-                    <span className="font-mono text-[12.5px] font-medium text-[#171923]">
+                    <span className="font-mono text-[12.5px] font-medium text-[#1A1C1E]">
                       {ep.path}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F7F8FC] text-[#515466]">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F9F9F8] text-[#5A5E63]">
                       {ep.authScope}
                     </span>
                     {ep.idempotent && (
@@ -168,9 +168,9 @@ export const ApiContractPlanner: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <div className="text-[12px] text-[#515466]">{ep.summary}</div>
+                  <div className="text-[12px] text-[#5A5E63]">{ep.summary}</div>
                   {(ep.requestSummary || ep.responseSummary) && (
-                    <div className="text-[10.5px] font-mono text-[#818597]">
+                    <div className="text-[10.5px] font-mono text-[#8B8F96]">
                       {ep.requestSummary && `REQ: ${ep.requestSummary}`}
                       {ep.requestSummary && ep.responseSummary && '  ·  '}
                       {ep.responseSummary && `RES: ${ep.responseSummary}`}
@@ -182,7 +182,7 @@ export const ApiContractPlanner: React.FC = () => {
                   type="button"
                   onClick={() => deleteApiEndpoint(ep.id)}
                   title="Delete endpoint"
-                  className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#818597] shrink-0 self-end sm:self-center"
+                  className="w-7 h-7 rounded-lg hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#8B8F96] shrink-0 self-end sm:self-center"
                 >
                   <Trash2 size={12.5} />
                 </button>

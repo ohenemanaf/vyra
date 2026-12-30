@@ -116,7 +116,7 @@ export const SignatureAnimationsLab: React.FC = () => {
             setSpotPos({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
           }}
           onMouseLeave={() => setSpotPos((prev) => ({ ...prev, active: false }))}
-          className="h-full w-full bg-[#171923] flex items-center justify-center relative overflow-hidden"
+          className="h-full w-full bg-[#1A1C1E] flex items-center justify-center relative overflow-hidden"
           style={{
             backgroundImage: spotPos.active
               ? `radial-gradient(96px circle at ${spotPos.x}px ${spotPos.y}px, rgba(118,103,248,0.42), transparent 68%)`
@@ -148,7 +148,7 @@ export const SignatureAnimationsLab: React.FC = () => {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: tilt.rx === 0 ? 'transform 260ms ease' : 'transform 60ms linear',
             }}
-            className="w-28 h-12 rounded-xl bg-white border border-[#E6E8EF] shadow-md flex items-center justify-center text-[10.5px] font-semibold text-[#171923]"
+            className="w-28 h-12 rounded-xl bg-white border border-[#EAEAE6] shadow-md flex items-center justify-center text-[10.5px] font-semibold text-[#1A1C1E]"
           >
             3D Tilt Surface
           </div>
@@ -164,7 +164,7 @@ export const SignatureAnimationsLab: React.FC = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="px-3 py-1.5 rounded-lg bg-white border border-[#E6E8EF] text-[10.5px] font-medium text-[#171923] shadow-xs"
+            className="px-3 py-1.5 rounded-lg bg-white border border-[#EAEAE6] text-[10.5px] font-medium text-[#1A1C1E] shadow-xs"
           >
             Played once ✓
           </motion.div>
@@ -172,7 +172,7 @@ export const SignatureAnimationsLab: React.FC = () => {
             type="button"
             onClick={() => setRevealKey((k) => k + 1)}
             aria-label="Replay scroll reveal"
-            className="w-6 h-6 rounded-full bg-white border border-black/[0.1] flex items-center justify-center text-[#515466] hover:text-[#6557E8]"
+            className="w-6 h-6 rounded-full bg-white border border-black/[0.1] flex items-center justify-center text-[#5A5E63] hover:text-[#6557E8]"
           >
             <Play size={10} fill="currentColor" />
           </button>
@@ -189,7 +189,7 @@ export const SignatureAnimationsLab: React.FC = () => {
               background: scrolledNav ? 'rgba(255,255,255,0.72)' : '#FFFFFF',
               backdropFilter: scrolledNav ? 'blur(10px)' : 'none',
             }}
-            className="w-full rounded-lg border border-[#E6E8EF] px-2.5 flex items-center justify-between text-[10px] font-semibold text-[#171923] transition-all duration-200"
+            className="w-full rounded-lg border border-[#EAEAE6] px-2.5 flex items-center justify-between text-[10px] font-semibold text-[#1A1C1E] transition-all duration-200"
           >
             <span>VYRA</span>
             <button
@@ -209,7 +209,7 @@ export const SignatureAnimationsLab: React.FC = () => {
         <div className="h-full w-full flex items-center justify-center">
           <button
             type="button"
-            className="px-3.5 py-2 rounded-xl bg-white border border-[#E6E8EF] hover:border-[#6557E8] hover:-translate-y-0.5 hover:shadow-md text-[10.5px] font-medium text-[#171923] transition-all duration-150"
+            className="px-3.5 py-2 rounded-xl bg-white border border-[#EAEAE6] hover:border-[#6557E8] hover:-translate-y-0.5 hover:shadow-md text-[10.5px] font-medium text-[#1A1C1E] transition-all duration-150"
           >
             Crisp hover lift
           </button>
@@ -223,7 +223,7 @@ export const SignatureAnimationsLab: React.FC = () => {
           <button
             type="button"
             onClick={() => setDdOpen((v) => !v)}
-            className="px-3 py-1 rounded-lg bg-white border border-[#E6E8EF] text-[10.5px] font-medium text-[#171923] inline-flex items-center gap-1"
+            className="px-3 py-1 rounded-lg bg-white border border-[#EAEAE6] text-[10.5px] font-medium text-[#1A1C1E] inline-flex items-center gap-1"
           >
             Menu <ChevronDown size={11} className={ddOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
           </button>
@@ -232,7 +232,7 @@ export const SignatureAnimationsLab: React.FC = () => {
               initial={{ opacity: 0, scale: 0.92, y: -4 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.14 }}
-              className="mt-1 px-2.5 py-1 rounded-lg bg-white border border-[#E6E8EF] shadow-md text-[9.5px] text-[#515466]"
+              className="mt-1 px-2.5 py-1 rounded-lg bg-white border border-[#EAEAE6] shadow-md text-[9.5px] text-[#5A5E63]"
             >
               Specs · Tokens · CLI
             </motion.div>
@@ -257,7 +257,7 @@ export const SignatureAnimationsLab: React.FC = () => {
               className="w-5 h-5 rounded-full border-2 border-[#6557E8] bg-[#6557E8]/15 absolute pointer-events-none"
             />
           )}
-          <span className="text-[10.5px] text-[#515466]">Desktop fine-pointer</span>
+          <span className="text-[10.5px] text-[#5A5E63]">Desktop fine-pointer</span>
         </div>
       );
     }
@@ -265,8 +265,8 @@ export const SignatureAnimationsLab: React.FC = () => {
     if (id === 'smooth-scrolling') {
       return (
         <div className="h-full w-full flex items-center gap-2 px-3">
-          <div ref={scrollDemoRef} className="flex-1 h-9 overflow-y-auto studio-scrollbar rounded-lg border border-[#E6E8EF] bg-white px-2 text-[9.5px] leading-8">
-            <div className="text-[#171923] font-medium">Section A · Top</div>
+          <div ref={scrollDemoRef} className="flex-1 h-9 overflow-y-auto studio-scrollbar rounded-lg border border-[#EAEAE6] bg-white px-2 text-[9.5px] leading-8">
+            <div className="text-[#1A1C1E] font-medium">Section A · Top</div>
             <div className="text-[#6557E8] font-medium">Section B · Target</div>
           </div>
           <button
@@ -294,7 +294,7 @@ export const SignatureAnimationsLab: React.FC = () => {
           initial={{ y: 4 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.2 }}
-          className="px-3 py-1.5 rounded-full bg-[#171923] text-white text-[10.5px] font-medium inline-flex items-center gap-1 shadow-sm"
+          className="px-3 py-1.5 rounded-full bg-[#1A1C1E] text-white text-[10.5px] font-medium inline-flex items-center gap-1 shadow-sm"
         >
           <ArrowUp size={11} /> Top
         </motion.button>
@@ -305,11 +305,11 @@ export const SignatureAnimationsLab: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       {/* Custom Transition Curve Builder */}
-      <div className="rounded-2xl bg-white border border-[#E6E8EF] p-5 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 items-center">
-        <div className="rounded-xl bg-[#F7F8FC] border border-[#E6E8EF] p-2.5 flex items-center justify-center">
+      <div className="rounded-2xl bg-white border border-[#EAEAE6] p-5 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 items-center">
+        <div className="rounded-xl bg-[#F9F9F8] border border-[#EAEAE6] p-2.5 flex items-center justify-center">
           <svg viewBox="0 0 100 100" className="w-36 h-36" role="img" aria-label="Custom cubic-bezier easing curve graph">
-            <rect x="14" y="14" width="72" height="72" fill="#FFFFFF" stroke="#E6E8EF" strokeWidth="1" />
-            <line x1={p0.x} y1={p0.y} x2={p3.x} y2={p3.y} stroke="#E6E8EF" strokeDasharray="3 3" strokeWidth="1" />
+            <rect x="14" y="14" width="72" height="72" fill="#FFFFFF" stroke="#EAEAE6" strokeWidth="1" />
+            <line x1={p0.x} y1={p0.y} x2={p3.x} y2={p3.y} stroke="#EAEAE6" strokeDasharray="3 3" strokeWidth="1" />
             <line x1={p0.x} y1={p0.y} x2={p1.x} y2={p1.y} stroke="#B7ACFF" strokeWidth="1.2" />
             <line x1={p3.x} y1={p3.y} x2={p2.x} y2={p2.y} stroke="#B7ACFF" strokeWidth="1.2" />
             <path
@@ -327,7 +327,7 @@ export const SignatureAnimationsLab: React.FC = () => {
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[13.5px] font-semibold text-[#171923]">
+              <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                 Custom Transition Curve Builder
               </h2>
               <p className="text-[11px] font-mono text-[#6557E8] mt-0.5">
@@ -340,7 +340,7 @@ export const SignatureAnimationsLab: React.FC = () => {
                   key={cp.label}
                   type="button"
                   onClick={() => setBezier(cp.bezier)}
-                  className="h-7 px-2.5 rounded-lg border border-[#E6E8EF] bg-[#F7F8FC] hover:border-[#6557E8] text-[10.5px] font-medium text-[#171923]"
+                  className="h-7 px-2.5 rounded-lg border border-[#EAEAE6] bg-[#F9F9F8] hover:border-[#6557E8] text-[10.5px] font-medium text-[#1A1C1E]"
                 >
                   {cp.label}
                 </button>
@@ -358,7 +358,7 @@ export const SignatureAnimationsLab: React.FC = () => {
               ] as const
             ).map(([label, idx, min, max]) => (
               <div key={label}>
-                <div className="flex justify-between text-[10.5px] font-mono text-[#515466] mb-1">
+                <div className="flex justify-between text-[10.5px] font-mono text-[#5A5E63] mb-1">
                   <span>{label}</span>
                   <span>{bezier[idx].toFixed(2)}</span>
                 </div>
@@ -381,7 +381,7 @@ export const SignatureAnimationsLab: React.FC = () => {
 
           {/* Live Test Track */}
           <div className="flex items-center gap-3 pt-1">
-            <div className="flex-1 h-8 rounded-full bg-[#F7F8FC] border border-[#E6E8EF] px-2 flex items-center overflow-hidden">
+            <div className="flex-1 h-8 rounded-full bg-[#F9F9F8] border border-[#EAEAE6] px-2 flex items-center overflow-hidden">
               <motion.span
                 key={ballKey}
                 initial={{ x: 0 }}
@@ -396,7 +396,7 @@ export const SignatureAnimationsLab: React.FC = () => {
             <button
               type="button"
               onClick={() => setBallKey((k) => k + 1)}
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#171923] hover:bg-[#26293A] text-white text-[11px] font-medium shrink-0"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#1A1C1E] hover:bg-[#26293A] text-white text-[11px] font-medium shrink-0"
             >
               <Play size={10} fill="currentColor" /> Play Curve
             </button>
@@ -407,10 +407,10 @@ export const SignatureAnimationsLab: React.FC = () => {
       {/* 10 Named Signature Animations */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-[14px] font-semibold text-[#171923]">
+          <h2 className="text-[14px] font-semibold text-[#1A1C1E]">
             10 Named Signature Animations ({selectedIds.length}/10 enabled)
           </h2>
-          <p className="text-[11.5px] text-[#515466]">
+          <p className="text-[11.5px] text-[#5A5E63]">
             Interact directly with each preview stage. Enabled animation names compile directly into Section 9 of your prompt.
           </p>
         </div>
@@ -418,7 +418,7 @@ export const SignatureAnimationsLab: React.FC = () => {
           <button
             type="button"
             onClick={() => setAllSignatures(RECOMMENDED_IDS)}
-            className="h-7 px-2.5 rounded-lg border border-[#E6E8EF] bg-white hover:bg-[#F7F8FC] text-[11px] font-medium text-[#171923]"
+            className="h-7 px-2.5 rounded-lg border border-[#EAEAE6] bg-white hover:bg-[#F9F9F8] text-[11px] font-medium text-[#1A1C1E]"
           >
             Recommended 5
           </button>
@@ -439,16 +439,16 @@ export const SignatureAnimationsLab: React.FC = () => {
             <div
               key={anim.id}
               className={`rounded-2xl bg-white border overflow-hidden flex flex-col transition-all ${
-                enabled ? 'border-[#6557E8]/55 ring-1 ring-[#6557E8]/15' : 'border-[#E6E8EF] opacity-85'
+                enabled ? 'border-[#6557E8]/55 ring-1 ring-[#6557E8]/15' : 'border-[#EAEAE6] opacity-85'
               }`}
             >
-              <div className="h-[74px] bg-[#F7F8FC] border-b border-[#E6E8EF] overflow-hidden">
+              <div className="h-[74px] bg-[#F9F9F8] border-b border-[#EAEAE6] overflow-hidden">
                 {renderDemoStage(anim.id)}
               </div>
               <div className="p-3 flex flex-col gap-1 flex-1">
                 <label className="flex items-start justify-between gap-2 cursor-pointer">
-                  <span className="text-[11.5px] font-semibold text-[#171923] leading-snug">
-                    <span className="font-mono text-[10px] text-[#818597] mr-1">
+                  <span className="text-[11.5px] font-semibold text-[#1A1C1E] leading-snug">
+                    <span className="font-mono text-[10px] text-[#8B8F96] mr-1">
                       {String(anim.number).padStart(2, '0')}
                     </span>
                     {anim.name}
@@ -460,7 +460,7 @@ export const SignatureAnimationsLab: React.FC = () => {
                     className="accent-[#6557E8] w-3.5 h-3.5 shrink-0 mt-0.5"
                   />
                 </label>
-                <p className="text-[10.5px] text-[#515466] leading-snug">{anim.tagline}</p>
+                <p className="text-[10.5px] text-[#5A5E63] leading-snug">{anim.tagline}</p>
               </div>
             </div>
           );

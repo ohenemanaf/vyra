@@ -92,10 +92,10 @@ export const ArchitectureStudioView: React.FC = () => {
             <div className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#6557E8] mb-0.5">
               03 · Architecture Studio
             </div>
-            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#171923]">
+            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#1A1C1E]">
               System Design &amp; Full-Stack Engineering
             </h1>
-            <p className="text-[12px] text-[#515466]">
+            <p className="text-[12px] text-[#5A5E63]">
               {APPLICATION_DOMAIN_BLUEPRINTS.length} domain blueprints, visual schema DDL, API contracts, security &amp; proportionality auditing.
             </p>
           </div>
@@ -103,7 +103,7 @@ export const ArchitectureStudioView: React.FC = () => {
           <button
             type="button"
             onClick={applySecurityBaseline}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[12px] font-medium text-[#171923]"
+            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[12px] font-medium text-[#1A1C1E]"
           >
             <ShieldCheck size={13.5} className="text-emerald-700" />
             Apply Security Baseline
@@ -125,8 +125,8 @@ export const ArchitectureStudioView: React.FC = () => {
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] transition-colors ${
                 tab === id
-                  ? 'bg-[#171923] text-white font-medium'
-                  : 'text-[#515466] bg-black/[0.04] hover:bg-black/[0.08]'
+                  ? 'bg-[#1A1C1E] text-white font-medium'
+                  : 'text-[#5A5E63] bg-black/[0.04] hover:bg-black/[0.08]'
               }`}
             >
               <Icon size={13} />
@@ -179,11 +179,11 @@ export const ArchitectureStudioView: React.FC = () => {
               {/* Domain Blueprints */}
               <section>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                  <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                     Application Domain Blueprints ({filteredDomains.length})
                   </h2>
                   <div className="relative w-56">
-                    <Search size={12.5} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#818597]" />
+                    <Search size={12.5} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8B8F96]" />
                     <input
                       value={domainQuery}
                       onChange={(e) => setDomainQuery(e.target.value)}
@@ -206,7 +206,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       >
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[12.5px] font-semibold text-[#171923] truncate">
+                            <span className="text-[12.5px] font-semibold text-[#1A1C1E] truncate">
                               {bp.name}
                             </span>
                             {active && (
@@ -215,14 +215,14 @@ export const ArchitectureStudioView: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#818597] mt-1 leading-snug line-clamp-2">
+                          <p className="text-[11px] text-[#8B8F96] mt-1 leading-snug line-clamp-2">
                             {bp.tagline}
                           </p>
                           <div className="flex flex-wrap gap-1 mt-2">
                             {bp.coreEntities.slice(0, 3).map((e) => (
                               <span
                                 key={e}
-                                className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#F7F8FC] text-[#515466]"
+                                className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-[#F9F9F8] text-[#5A5E63]"
                               >
                                 {e}
                               </span>
@@ -233,7 +233,7 @@ export const ArchitectureStudioView: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => applyDomainBlueprint(bp.id, false)}
-                            className="flex-1 h-7 rounded-lg bg-[#F7F8FC] hover:bg-black/[0.08] text-[10.5px] font-medium text-[#171923]"
+                            className="flex-1 h-7 rounded-lg bg-[#F9F9F8] hover:bg-black/[0.08] text-[10.5px] font-medium text-[#1A1C1E]"
                           >
                             Apply Stack
                           </button>
@@ -254,12 +254,12 @@ export const ArchitectureStudioView: React.FC = () => {
               {/* Stack Matrix */}
               <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3.5">
-                  <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                  <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                     Frontend &amp; Scale Tier
                   </h2>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Expected Traffic
                       </label>
                       <select
@@ -269,7 +269,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             trafficTier: e.target.value as ArchitectureConfig['trafficTier'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="low">Low (Small / Static / Internal)</option>
                         <option value="medium">Medium (Growing SaaS)</option>
@@ -277,7 +277,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Frontend Architecture
                       </label>
                       <select
@@ -287,7 +287,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             frontendArchitecture: e.target.value as ArchitectureConfig['frontendArchitecture'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="feature-based">Feature-Based Modules</option>
                         <option value="atomic">Atomic Design</option>
@@ -295,7 +295,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Rendering Strategy
                       </label>
                       <select
@@ -305,7 +305,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             renderingStrategy: e.target.value as ArchitectureConfig['renderingStrategy'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="csr">CSR (SPA App)</option>
                         <option value="ssr">SSR (Dynamic Server)</option>
@@ -314,7 +314,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         State Management
                       </label>
                       <select
@@ -324,7 +324,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             stateStrategy: e.target.value as ArchitectureConfig['stateStrategy'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="zustand-query">Zustand + Server Cache</option>
                         <option value="context-hooks">React Context + Hooks</option>
@@ -336,12 +336,12 @@ export const ArchitectureStudioView: React.FC = () => {
                 </div>
 
                 <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3.5">
-                  <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                  <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                     Backend, Data &amp; Auth
                   </h2>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Backend Pattern
                       </label>
                       <select
@@ -351,7 +351,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             backendPattern: e.target.value as ArchitectureConfig['backendPattern'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none-static">None / Static Only</option>
                         <option value="bff-routes">BFF Route Handlers</option>
@@ -361,7 +361,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         API Contract Style
                       </label>
                       <select
@@ -371,7 +371,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             apiStyle: e.target.value as ArchitectureConfig['apiStyle'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none">None</option>
                         <option value="rest">REST (OpenAPI)</option>
@@ -380,7 +380,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Database Engine
                       </label>
                       <select
@@ -390,7 +390,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             databaseEngine: e.target.value as ArchitectureConfig['databaseEngine'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none">None</option>
                         <option value="indexeddb-local">IndexedDB (Local-First)</option>
@@ -400,7 +400,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Caching Layer
                       </label>
                       <select
@@ -410,7 +410,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             cachingLayer: e.target.value as ArchitectureConfig['cachingLayer'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none">None</option>
                         <option value="browser-http">Browser / HTTP Cache</option>
@@ -418,7 +418,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Authentication
                       </label>
                       <select
@@ -428,7 +428,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             authStrategy: e.target.value as ArchitectureConfig['authStrategy'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none">None</option>
                         <option value="session-cookie">HttpOnly Session Cookies</option>
@@ -437,7 +437,7 @@ export const ArchitectureStudioView: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                      <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                         Authorization Model
                       </label>
                       <select
@@ -447,7 +447,7 @@ export const ArchitectureStudioView: React.FC = () => {
                             authorizationModel: e.target.value as ArchitectureConfig['authorizationModel'],
                           })
                         }
-                        className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                        className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                       >
                         <option value="none">None (Public)</option>
                         <option value="owner-scoped">Resource Owner-Scoped</option>
@@ -462,7 +462,7 @@ export const ArchitectureStudioView: React.FC = () => {
               {/* Toggles */}
               <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-2">
-                  <h3 className="text-[13px] font-semibold text-[#171923] mb-1">Security (OWASP)</h3>
+                  <h3 className="text-[13px] font-semibold text-[#1A1C1E] mb-1">Security (OWASP)</h3>
                   {(
                     [
                       ['owaspBaseline', 'OWASP Top 10 baseline'],
@@ -474,13 +474,13 @@ export const ArchitectureStudioView: React.FC = () => {
                     ] as Array<[keyof ArchitectureConfig['securityControls'], string]>
                   ).map(([k, label]) => (
                     <label key={k} className="flex items-center justify-between text-[12px] cursor-pointer py-0.5">
-                      <span className="text-[#171923]">{label}</span>
+                      <span className="text-[#1A1C1E]">{label}</span>
                       <input type="checkbox" checked={arch.securityControls[k]} onChange={() => toggleSecurity(k)} className="accent-[#6557E8] w-3.5 h-3.5" />
                     </label>
                   ))}
                 </div>
                 <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-2">
-                  <h3 className="text-[13px] font-semibold text-[#171923] mb-1">Performance</h3>
+                  <h3 className="text-[13px] font-semibold text-[#1A1C1E] mb-1">Performance</h3>
                   {(
                     [
                       ['coreWebVitals', 'Core Web Vitals (LCP/INP/CLS)'],
@@ -489,13 +489,13 @@ export const ArchitectureStudioView: React.FC = () => {
                     ] as Array<[keyof ArchitectureConfig['performanceTargets'], string]>
                   ).map(([k, label]) => (
                     <label key={k} className="flex items-center justify-between text-[12px] cursor-pointer py-0.5">
-                      <span className="text-[#171923]">{label}</span>
+                      <span className="text-[#1A1C1E]">{label}</span>
                       <input type="checkbox" checked={arch.performanceTargets[k]} onChange={() => togglePerf(k)} className="accent-[#6557E8] w-3.5 h-3.5" />
                     </label>
                   ))}
                 </div>
                 <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-2">
-                  <h3 className="text-[13px] font-semibold text-[#171923] mb-1">Testing Suite</h3>
+                  <h3 className="text-[13px] font-semibold text-[#1A1C1E] mb-1">Testing Suite</h3>
                   {(
                     [
                       ['unit', 'Unit tests (pure logic)'],
@@ -506,7 +506,7 @@ export const ArchitectureStudioView: React.FC = () => {
                     ] as Array<[keyof ArchitectureConfig['testingSuite'], string]>
                   ).map(([k, label]) => (
                     <label key={k} className="flex items-center justify-between text-[12px] cursor-pointer py-0.5">
-                      <span className="text-[#171923]">{label}</span>
+                      <span className="text-[#1A1C1E]">{label}</span>
                       <input type="checkbox" checked={arch.testingSuite[k]} onChange={() => toggleTest(k)} className="accent-[#6557E8] w-3.5 h-3.5" />
                     </label>
                   ))}

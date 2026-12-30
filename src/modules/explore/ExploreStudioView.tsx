@@ -106,10 +106,10 @@ export const ExploreStudioView: React.FC = () => {
       <div className="px-6 pt-5 pb-3.5 border-b border-black/[0.07] bg-white/80 shrink-0">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#171923]">
+            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#1A1C1E]">
               Explore Gallery
             </h1>
-            <p className="text-[12.5px] text-[#515466] mt-0.5">
+            <p className="text-[12.5px] text-[#5A5E63] mt-0.5">
               Discover complete visual directions or browse all {ALL_VARIANTS.length} patterns rendered live in your active design tokens.
             </p>
           </div>
@@ -120,8 +120,8 @@ export const ExploreStudioView: React.FC = () => {
               onClick={() => setMode('compositions')}
               className={`px-3 py-1 rounded-md transition-all ${
                 mode === 'compositions'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Compositions ({VISUAL_COMPOSITIONS.length})
@@ -131,8 +131,8 @@ export const ExploreStudioView: React.FC = () => {
               onClick={() => setMode('patterns')}
               className={`px-3 py-1 rounded-md transition-all ${
                 mode === 'patterns'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               All Patterns ({ALL_VARIANTS.length})
@@ -151,8 +151,8 @@ export const ExploreStudioView: React.FC = () => {
                   onClick={() => setCompCategory(cat)}
                   className={`px-3 py-1 rounded-full text-[11.5px] font-medium whitespace-nowrap transition-colors ${
                     compCategory === cat
-                      ? 'bg-[#171923] text-white'
-                      : 'bg-black/[0.045] text-[#515466] hover:bg-black/[0.08]'
+                      ? 'bg-[#1A1C1E] text-white'
+                      : 'bg-black/[0.045] text-[#5A5E63] hover:bg-black/[0.08]'
                   }`}
                 >
                   {cat}
@@ -166,8 +166,8 @@ export const ExploreStudioView: React.FC = () => {
                 onClick={() => setCompViewport('desktop')}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
                   compViewport === 'desktop'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 <Monitor size={12} /> Desktop
@@ -177,8 +177,8 @@ export const ExploreStudioView: React.FC = () => {
                 onClick={() => setCompViewport('mobile')}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
                   compViewport === 'mobile'
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
                 }`}
               >
                 <Smartphone size={12} /> Mobile
@@ -189,19 +189,19 @@ export const ExploreStudioView: React.FC = () => {
           <div className="mt-3.5 flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative flex-1 min-w-[220px] max-w-[340px]">
-                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#818597]" />
+                <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8B8F96]" />
                 <input
                   value={patternQuery}
                   onChange={(e) => setPatternQuery(e.target.value)}
                   placeholder="Search navigation, heroes, tables, modals…"
-                  className="w-full h-8 pl-8 pr-3 text-[12px] bg-[#F7F8FC] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
+                  className="w-full h-8 pl-8 pr-3 text-[12px] bg-[#F9F9F8] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
                 />
               </div>
 
               <select
                 value={patternCategory}
                 onChange={(e) => setPatternCategory(e.target.value as 'all' | ComponentCategory)}
-                className="h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.08] rounded-lg text-[#171923]"
+                className="h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.08] rounded-lg text-[#1A1C1E]"
               >
                 <option value="all">All Categories ({COMPONENT_CATEGORIES.length + 1})</option>
                 <option value="navigation">Navigation</option>
@@ -228,7 +228,7 @@ export const ExploreStudioView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#818597] mr-1 shrink-0">
+              <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96] mr-1 shrink-0">
                 Style:
               </span>
               {PATTERN_TAGS.map((tag) => {
@@ -241,7 +241,7 @@ export const ExploreStudioView: React.FC = () => {
                     className={`px-2.5 py-0.5 rounded-full text-[11px] capitalize transition-colors shrink-0 ${
                       active
                         ? 'bg-[#6557E8] text-white font-medium'
-                        : 'bg-black/[0.04] text-[#515466] hover:bg-black/[0.08]'
+                        : 'bg-black/[0.04] text-[#5A5E63] hover:bg-black/[0.08]'
                     }`}
                   >
                     {tag}
@@ -290,7 +290,7 @@ export const ExploreStudioView: React.FC = () => {
                     </div>
 
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute inset-0 bg-black/[0.08] flex items-center justify-center">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#171923] text-[12px] font-medium shadow-md border border-black/[0.08]">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#1A1C1E] text-[12px] font-medium shadow-md border border-black/[0.08]">
                         <Eye size={13} /> Inspect Full Composition
                       </span>
                     </div>
@@ -301,14 +301,14 @@ export const ExploreStudioView: React.FC = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h2 className="text-[14.5px] font-semibold text-[#171923] tracking-[-0.015em] truncate">
+                          <h2 className="text-[14.5px] font-semibold text-[#1A1C1E] tracking-[-0.015em] truncate">
                             {comp.name}
                           </h2>
-                          <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F7F8FC] text-[#515466] shrink-0">
+                          <span className="text-[10.5px] font-medium px-2 py-0.5 rounded-full bg-[#F9F9F8] text-[#5A5E63] shrink-0">
                             {comp.category}
                           </span>
                         </div>
-                        <p className="text-[12px] text-[#515466] mt-0.5">{comp.tagline}</p>
+                        <p className="text-[12px] text-[#5A5E63] mt-0.5">{comp.tagline}</p>
                       </div>
 
                       <div className="flex -space-x-1 shrink-0 pt-0.5">
@@ -324,7 +324,7 @@ export const ExploreStudioView: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-[#818597] vp-tabular">
+                    <div className="flex items-center justify-between text-[11px] text-[#8B8F96] vp-tabular">
                       <span>
                         {headingFont === bodyFont ? headingFont : `${headingFont} + ${bodyFont}`}
                       </span>
@@ -337,7 +337,7 @@ export const ExploreStudioView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setInspectingComp(comp)}
-                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
                       >
                         <Eye size={12.5} /> Inspect
                       </button>
@@ -347,7 +347,7 @@ export const ExploreStudioView: React.FC = () => {
                           type="button"
                           disabled={!activeProject}
                           onClick={() => applyComposition(comp.id, 'identity-only')}
-                          className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#F7F8FC] hover:bg-black/[0.09] text-[11.5px] font-medium text-[#171923] disabled:opacity-45"
+                          className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg bg-[#F9F9F8] hover:bg-black/[0.09] text-[11.5px] font-medium text-[#1A1C1E] disabled:opacity-45"
                         >
                           <Sparkles size={12} /> Use Style
                         </button>
@@ -371,9 +371,9 @@ export const ExploreStudioView: React.FC = () => {
           </div>
         ) : (
           <div className="max-w-[1260px] mx-auto pb-6">
-            <div className="text-[11.5px] text-[#818597] mb-3 vp-tabular">
+            <div className="text-[11.5px] text-[#8B8F96] mb-3 vp-tabular">
               Showing {filteredPatterns.length} of {ALL_VARIANTS.length} patterns rendered with{' '}
-              <span className="font-medium text-[#171923]">
+              <span className="font-medium text-[#1A1C1E]">
                 {activeProject?.designIdentity.personalityName ?? 'default'}
               </span>{' '}
               tokens.
@@ -429,10 +429,10 @@ export const ExploreStudioView: React.FC = () => {
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="text-[13px] font-semibold text-[#171923] truncate">
+                            <div className="text-[13px] font-semibold text-[#1A1C1E] truncate">
                               {variant.name}
                             </div>
-                            <div className="text-[10.5px] uppercase tracking-[0.05em] text-[#818597] mt-0.5">
+                            <div className="text-[10.5px] uppercase tracking-[0.05em] text-[#8B8F96] mt-0.5">
                               {variant.category}
                             </div>
                           </div>
@@ -449,7 +449,7 @@ export const ExploreStudioView: React.FC = () => {
                             className={`h-7 px-2.5 inline-flex items-center gap-1 rounded-lg text-[11px] font-medium shrink-0 transition-colors ${
                               selected
                                 ? 'bg-[#6557E8] text-white'
-                                : 'bg-[#F7F8FC] text-[#171923] hover:bg-black/[0.09]'
+                                : 'bg-[#F9F9F8] text-[#1A1C1E] hover:bg-black/[0.09]'
                             }`}
                           >
                             {selected ? (
@@ -463,7 +463,7 @@ export const ExploreStudioView: React.FC = () => {
                             )}
                           </button>
                         </div>
-                        <p className="text-[11.5px] text-[#515466] mt-1.5 line-clamp-2 leading-relaxed">
+                        <p className="text-[11.5px] text-[#5A5E63] mt-1.5 line-clamp-2 leading-relaxed">
                           {variant.description}
                         </p>
                       </div>
@@ -473,7 +473,7 @@ export const ExploreStudioView: React.FC = () => {
                           {(variant.promptSpec.tags ?? []).slice(0, 2).map((t) => (
                             <span
                               key={t}
-                              className="text-[10px] px-1.5 py-0.5 rounded bg-[#F7F8FC] text-[#515466]"
+                              className="text-[10px] px-1.5 py-0.5 rounded bg-[#F9F9F8] text-[#5A5E63]"
                             >
                               {t}
                             </span>
@@ -513,8 +513,8 @@ export const ExploreStudioView: React.FC = () => {
           >
             <div className="px-5 py-3 bg-white border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div>
-                <div className="text-[14px] font-semibold text-[#171923]">{inspectingComp.name}</div>
-                <div className="text-[11.5px] text-[#818597]">{inspectingComp.tagline}</div>
+                <div className="text-[14px] font-semibold text-[#1A1C1E]">{inspectingComp.name}</div>
+                <div className="text-[11.5px] text-[#8B8F96]">{inspectingComp.tagline}</div>
               </div>
               <div className="flex items-center gap-2">
                 <div className="inline-flex p-0.5 rounded-lg bg-black/[0.05] text-[11.5px]">
@@ -522,7 +522,7 @@ export const ExploreStudioView: React.FC = () => {
                     type="button"
                     onClick={() => setCompViewport('desktop')}
                     className={`px-2.5 py-1 rounded-md ${
-                      compViewport === 'desktop' ? 'bg-white font-medium shadow-xs' : 'text-[#515466]'
+                      compViewport === 'desktop' ? 'bg-white font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     Desktop
@@ -531,7 +531,7 @@ export const ExploreStudioView: React.FC = () => {
                     type="button"
                     onClick={() => setCompViewport('mobile')}
                     className={`px-2.5 py-1 rounded-md ${
-                      compViewport === 'mobile' ? 'bg-white font-medium shadow-xs' : 'text-[#515466]'
+                      compViewport === 'mobile' ? 'bg-white font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     Mobile
@@ -554,7 +554,7 @@ export const ExploreStudioView: React.FC = () => {
                   type="button"
                   onClick={() => setInspectingComp(null)}
                   aria-label="Close inspector"
-                  className="w-8 h-8 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+                  className="w-8 h-8 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
                 >
                   <X size={16} />
                 </button>

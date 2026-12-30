@@ -44,19 +44,19 @@ export const ExperienceStudioView: React.FC = () => {
             <div className="text-[10.5px] font-semibold uppercase tracking-[0.07em] text-[#6557E8] mb-0.5">
               02 · Experience Studio
             </div>
-            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#171923]">
+            <h1 className="text-[20px] font-semibold tracking-[-0.025em] text-[#1A1C1E]">
               HCI, Usability &amp; Interaction Intelligence
             </h1>
-            <p className="text-[12px] text-[#515466]">
+            <p className="text-[12px] text-[#5A5E63]">
               Configure cognitive ergonomics, Nielsen’s 10 heuristics, accessibility targets, and the component state model.
             </p>
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#F7F8FC] border border-black/[0.07] flex items-center gap-3">
+          <div className="px-3.5 py-2 rounded-xl bg-[#F9F9F8] border border-black/[0.07] flex items-center gap-3">
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                 Live HCI Score
               </div>
-              <div className="text-[14px] font-semibold text-[#171923] vp-tabular">
+              <div className="text-[14px] font-semibold text-[#1A1C1E] vp-tabular">
                 {hciReport.overallScore}/100 · {hciReport.grade}
               </div>
             </div>
@@ -91,8 +91,8 @@ export const ExperienceStudioView: React.FC = () => {
               onClick={() => setTab(id)}
               className={`px-3 py-1.5 rounded-lg text-[12px] transition-colors ${
                 tab === id
-                  ? 'bg-[#171923] text-white font-medium'
-                  : 'text-[#515466] bg-black/[0.04] hover:bg-black/[0.08]'
+                  ? 'bg-[#1A1C1E] text-white font-medium'
+                  : 'text-[#5A5E63] bg-black/[0.04] hover:bg-black/[0.08]'
               }`}
             >
               {label}
@@ -120,10 +120,10 @@ export const ExperienceStudioView: React.FC = () => {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h2 className="text-[14px] font-semibold text-[#171923]">
+                          <h2 className="text-[14px] font-semibold text-[#1A1C1E]">
                             {crit.lawName}
                           </h2>
-                          <div className="text-[11px] font-mono text-[#818597] mt-0.5">
+                          <div className="text-[11px] font-mono text-[#8B8F96] mt-0.5">
                             {crit.metricLabel}
                           </div>
                         </div>
@@ -131,10 +131,10 @@ export const ExperienceStudioView: React.FC = () => {
                           {crit.score}/100
                         </span>
                       </div>
-                      <p className="text-[12.5px] text-[#171923]/85 mt-2.5 leading-relaxed">
+                      <p className="text-[12.5px] text-[#1A1C1E]/85 mt-2.5 leading-relaxed">
                         {crit.summary}
                       </p>
-                      <p className="text-[11.5px] text-[#818597] mt-1.5 leading-snug">
+                      <p className="text-[11.5px] text-[#8B8F96] mt-1.5 leading-snug">
                         Guidance: {crit.recommendation}
                       </p>
                     </div>
@@ -155,7 +155,7 @@ export const ExperienceStudioView: React.FC = () => {
                             quickFixVariantId: crit.quickFixVariantId,
                           })
                         }
-                        className="self-start inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[#F7F8FC] hover:bg-[#6557E8] hover:text-white text-[11.5px] font-medium text-[#171923] transition-colors"
+                        className="self-start inline-flex items-center gap-1.5 h-7 px-2.5 rounded-lg bg-[#F9F9F8] hover:bg-[#6557E8] hover:text-white text-[11.5px] font-medium text-[#1A1C1E] transition-colors"
                       >
                         <Wrench size={11.5} />
                         {crit.quickFixVariantId ? 'Apply Recommended Fix' : 'Open to Refine'}
@@ -190,16 +190,16 @@ export const ExperienceStudioView: React.FC = () => {
                       className={`w-6 h-6 rounded-lg flex items-center justify-center text-[11px] font-mono shrink-0 ${
                         enabled
                           ? 'bg-[#6557E8] text-white'
-                          : 'bg-black/[0.08] text-[#515466]'
+                          : 'bg-black/[0.08] text-[#5A5E63]'
                       }`}
                     >
                       {enabled ? <Check size={12} /> : h.number}
                     </span>
                     <div>
-                      <div className="text-[13px] font-semibold text-[#171923]">
+                      <div className="text-[13px] font-semibold text-[#1A1C1E]">
                         {h.number}. {h.title}
                       </div>
-                      <p className="text-[11.5px] text-[#515466] mt-1 leading-relaxed">
+                      <p className="text-[11.5px] text-[#5A5E63] mt-1 leading-relaxed">
                         {h.directive}
                       </p>
                     </div>
@@ -213,7 +213,7 @@ export const ExperienceStudioView: React.FC = () => {
             <div className="flex flex-col gap-5">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[12px] font-medium text-[#515466] mb-1.5">
+                  <label className="block text-[12px] font-medium text-[#5A5E63] mb-1.5">
                     WCAG 2.2 Baseline Target
                   </label>
                   <div className="grid grid-cols-2 p-0.5 rounded-lg bg-black/[0.05]">
@@ -224,8 +224,8 @@ export const ExperienceStudioView: React.FC = () => {
                         onClick={() => updateExperienceConfig({ wcagTarget: level })}
                         className={`py-1.5 text-[12px] rounded-md ${
                           exp.wcagTarget === level
-                            ? 'bg-white font-semibold text-[#171923] shadow-xs'
-                            : 'text-[#515466]'
+                            ? 'bg-white font-semibold text-[#1A1C1E] shadow-xs'
+                            : 'text-[#5A5E63]'
                         }`}
                       >
                         WCAG 2.2 {level}
@@ -236,8 +236,8 @@ export const ExperienceStudioView: React.FC = () => {
 
                 <div>
                   <div className="flex justify-between text-[12px] mb-1.5">
-                    <span className="font-medium text-[#515466]">Doherty Feedback Threshold</span>
-                    <span className="font-mono vp-tabular text-[#171923]">{exp.dohertyFeedbackMs}ms</span>
+                    <span className="font-medium text-[#5A5E63]">Doherty Feedback Threshold</span>
+                    <span className="font-mono vp-tabular text-[#1A1C1E]">{exp.dohertyFeedbackMs}ms</span>
                   </div>
                   <input
                     type="range"
@@ -253,7 +253,7 @@ export const ExperienceStudioView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[12px] font-medium text-[#515466] mb-1.5">
+                  <label className="block text-[12px] font-medium text-[#5A5E63] mb-1.5">
                     Progressive Disclosure
                   </label>
                   <select
@@ -263,7 +263,7 @@ export const ExperienceStudioView: React.FC = () => {
                         progressiveDisclosure: e.target.value as 'strict' | 'balanced' | 'open',
                       })
                     }
-                    className="w-full h-9 px-2.5 text-[12.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-9 px-2.5 text-[12.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     <option value="strict">Strict — Minimal surface, reveal on demand</option>
                     <option value="balanced">Balanced — Core actions visible, extras tucked</option>
@@ -272,7 +272,7 @@ export const ExperienceStudioView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[12px] font-medium text-[#515466] mb-1.5">
+                  <label className="block text-[12px] font-medium text-[#5A5E63] mb-1.5">
                     Destructive Action Confirmation
                   </label>
                   <select
@@ -282,7 +282,7 @@ export const ExperienceStudioView: React.FC = () => {
                         destructiveConfirmation: e.target.value as 'always' | 'high-risk' | 'undo-only',
                       })
                     }
-                    className="w-full h-9 px-2.5 text-[12.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-9 px-2.5 text-[12.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     <option value="always">Always require confirmation dialog</option>
                     <option value="high-risk">Confirm irreversible / high-risk deletes</option>
@@ -291,14 +291,14 @@ export const ExperienceStudioView: React.FC = () => {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-[12px] font-medium text-[#515466] mb-1.5">
+                  <label className="block text-[12px] font-medium text-[#5A5E63] mb-1.5">
                     Primary User Journey
                   </label>
                   <textarea
                     rows={2}
                     value={exp.primaryUserJourney}
                     onChange={(e) => updateExperienceConfig({ primaryUserJourney: e.target.value })}
-                    className="w-full px-3 py-2 text-[12.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg resize-none"
+                    className="w-full px-3 py-2 text-[12.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg resize-none"
                   />
                 </div>
               </div>
@@ -307,10 +307,10 @@ export const ExperienceStudioView: React.FC = () => {
               <div className="rounded-2xl bg-white border border-black/[0.08] p-5">
                 <div className="flex items-center justify-between gap-4 mb-3">
                   <div>
-                    <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                    <h2 className="text-[13.5px] font-semibold text-[#1A1C1E]">
                       14-State Interactive Component Model
                     </h2>
-                    <p className="text-[11.5px] text-[#818597] mt-0.5">
+                    <p className="text-[11.5px] text-[#8B8F96] mt-0.5">
                       Instruct AI coding tools to handle every interactive, async, and resilient edge state.
                     </p>
                   </div>
@@ -334,8 +334,8 @@ export const ExperienceStudioView: React.FC = () => {
                       key={state}
                       className={`text-[11px] font-medium px-2.5 py-1 rounded-full border ${
                         exp.enforceFullStateModel
-                          ? 'bg-[#F7F8FC] border-black/[0.08] text-[#171923]'
-                          : 'bg-transparent border-dashed border-black/[0.1] text-[#818597]'
+                          ? 'bg-[#F9F9F8] border-black/[0.08] text-[#1A1C1E]'
+                          : 'bg-transparent border-dashed border-black/[0.1] text-[#8B8F96]'
                       }`}
                     >
                       {state}

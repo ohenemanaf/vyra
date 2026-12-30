@@ -25,6 +25,7 @@ import {
 import { VyraLogo } from '@/components/VyraLogo';
 import type { StudioSection } from '@/types/schema';
 import { VISUAL_PERSONALITY_PRESETS } from '@/modules/design-identity/presets';
+import { VISUAL_COMPOSITIONS } from '@/modules/explore/compositions';
 import { NAVIGATION_VARIANTS } from '@/modules/component-libraries/navigation/definitions';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import { compileDevelopmentPrompt } from '@/modules/prompt-compiler';
@@ -137,31 +138,31 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   return (
-    <div className="h-screen w-screen flex overflow-hidden bg-[#F7F8FC] text-[#171923]">
-      {/* Left Studio Rail */}
-      <aside className="w-[232px] shrink-0 bg-[#FFFFFF] border-r border-black/[0.08] flex flex-col justify-between select-none">
+    <div className="h-screen w-screen flex overflow-hidden bg-[#F9F9F8] text-[#1A1C1E]">
+      {/* Left Studio Rail — Serene Alabaster */}
+      <aside className="w-[238px] shrink-0 bg-[#F9F9F8] border-r border-[#EAEAE6] flex flex-col justify-between select-none">
         <div className="overflow-y-auto studio-scrollbar">
           <button
             type="button"
             onClick={onOpenLanding}
             title="View VYRA Home / Landing Page"
-            className="w-full h-14 px-4 flex items-center gap-2.5 border-b border-black/[0.06] text-left hover:bg-[#F7F8FC] transition-colors"
+            className="w-full h-14 px-4 flex items-center gap-2.5 border-b border-[#EAEAE6] text-left hover:bg-black/[0.025] transition-colors"
           >
-            <VyraLogo variant="mark" size={28} />
+            <VyraLogo variant="mark" size={26} />
             <div className="min-w-0">
-              <div className="text-[14px] font-semibold tracking-[-0.03em] text-[#171923] leading-tight truncate">
+              <div className="text-[14px] font-semibold tracking-[-0.03em] text-[#1A1C1E] leading-tight truncate">
                 VYRA
               </div>
-              <div className="text-[9.5px] font-medium tracking-[0.03em] text-[#818597] leading-tight truncate">
+              <div className="text-[9.5px] font-medium tracking-[0.03em] text-[#8B8F96] leading-tight truncate">
                 Design. Define. Develop.
               </div>
             </div>
           </button>
 
-          <nav className="p-2.5 flex flex-col gap-3.5" aria-label="Studio navigation">
+          <nav className="p-3 flex flex-col gap-4" aria-label="Studio navigation">
             {NAV_GROUPS.map((group) => (
               <div key={group.title} className="flex flex-col gap-0.5">
-                <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.07em] text-[#818597]">
+                <div className="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8B8F96]">
                   {group.title}
                 </div>
                 {group.items.map((item) => {
@@ -173,7 +174,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       : item.id === 'navigation'
                         ? NAVIGATION_VARIANTS.length
                         : item.id === 'explore'
-                          ? 6
+                          ? VISUAL_COMPOSITIONS.length
                           : null;
                   const hasErrors = item.id === 'prompt' && (compiledSummary?.errors ?? 0) > 0;
                   const hasWarnings =
@@ -187,37 +188,42 @@ export const AppShell: React.FC<AppShellProps> = ({
                       type="button"
                       onClick={() => setActiveSection(item.id)}
                       disabled={!activeProject && item.id !== 'overview' && item.id !== 'explore'}
-                      className={`relative w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-[12.5px] transition-colors ${
+                      className={`relative w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[10px] text-[12.5px] transition-all border ${
                         isActive
-                          ? 'bg-[#6557E8]/[0.09] text-[#6557E8] font-medium'
-                          : 'text-[#515466] hover:bg-black/[0.04] hover:text-[#171923] disabled:opacity-40'
+                          ? 'bg-white text-[#1A1C1E] font-medium border-[#EAEAE6] shadow-[0_1px_2px_rgba(26,28,30,0.04)]'
+                          : 'border-transparent text-[#5A5E63] hover:bg-black/[0.03] hover:text-[#1A1C1E] disabled:opacity-40'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2.5 min-w-0">
-                        <Icon size={15} strokeWidth={isActive ? 2 : 1.75} className="shrink-0" />
+                        <Icon size={14.5} strokeWidth={isActive ? 2 : 1.75} className={isActive ? 'shrink-0 text-[#1A1C1E]' : 'shrink-0 text-[#8B8F96]'} />
                         <span className="truncate">{item.label}</span>
                       </span>
-                      {badge !== null && (
-                        <span
-                          className={`text-[10.5px] vp-tabular px-1.5 py-0.5 rounded-full ${
-                            isActive
-                              ? 'bg-[#6557E8]/15 text-[#6557E8]'
-                              : 'bg-black/[0.05] text-[#818597]'
-                          }`}
-                        >
-                          {badge}
-                        </span>
-                      )}
-                      {hasErrors && (
-                        <span className="text-[10px] vp-tabular px-1.5 py-0.5 rounded-full bg-red-500/12 text-red-700 font-medium">
-                          {compiledSummary?.errors}
-                        </span>
-                      )}
-                      {hasWarnings && (
-                        <span className="text-[10px] vp-tabular px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 font-medium">
-                          {compiledSummary?.warnings}
-                        </span>
-                      )}
+                      <span className="inline-flex items-center gap-1.5 shrink-0">
+                        {isActive && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#6557E8]" aria-hidden="true" />
+                        )}
+                        {badge !== null && (
+                          <span
+                            className={`text-[10px] font-mono vp-tabular px-1.5 py-0.5 rounded-full ${
+                              isActive
+                                ? 'bg-[#F2F2F0] text-[#1A1C1E]'
+                                : 'text-[#8B8F96]'
+                            }`}
+                          >
+                            {badge}
+                          </span>
+                        )}
+                        {hasErrors && (
+                          <span className="text-[10px] vp-tabular px-1.5 py-0.5 rounded-full bg-red-500/12 text-red-700 font-medium">
+                            {compiledSummary?.errors}
+                          </span>
+                        )}
+                        {hasWarnings && (
+                          <span className="text-[10px] vp-tabular px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 font-medium">
+                            {compiledSummary?.warnings}
+                          </span>
+                        )}
+                      </span>
                     </button>
                   );
                 })}
@@ -227,16 +233,16 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
 
         {/* Bottom Storage Status */}
-        <div className="p-3 border-t border-black/[0.06] flex flex-col gap-2">
+        <div className="p-3 border-t border-[#EAEAE6] flex flex-col gap-2">
           <button
             type="button"
             onClick={onOpenNewProject}
-            className="w-full h-8 inline-flex items-center justify-center gap-1.5 rounded-lg border border-black/[0.1] bg-[#F7F8FC] hover:bg-white hover:border-black/[0.16] text-[12px] font-medium text-[#171923] transition-colors"
+            className="w-full h-8.5 inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EAEAE6] bg-white hover:border-[#D4D4CE] text-[12px] font-medium text-[#1A1C1E] shadow-[0_1px_2px_rgba(26,28,30,0.03)] transition-colors"
           >
             <Plus size={13} />
             New Project
           </button>
-          <div className="flex items-center justify-between px-1 text-[10.5px] text-[#818597]">
+          <div className="flex items-center justify-between px-1.5 text-[10.5px] text-[#8B8F96]">
             <span className="inline-flex items-center gap-1.5">
               <HardDrive size={11} />
               {isDesktop ? 'Desktop · Local' : 'IndexedDB'}
@@ -246,7 +252,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     saveStatus === 'saved'
-                      ? 'bg-emerald-600'
+                      ? 'bg-[#2F7A5D]'
                       : saveStatus === 'saving'
                         ? 'bg-amber-500'
                         : 'bg-red-600'
@@ -263,7 +269,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={onOpenShortcuts}
                 title="Keyboard shortcuts (?)"
                 aria-label="Open keyboard shortcuts"
-                className="p-0.5 rounded hover:bg-black/[0.06] text-[#818597] hover:text-[#171923] transition-colors"
+                className="p-0.5 rounded hover:bg-black/[0.05] text-[#8B8F96] hover:text-[#1A1C1E] transition-colors"
               >
                 <HelpCircle size={12.5} />
               </button>
@@ -273,15 +279,15 @@ export const AppShell: React.FC<AppShellProps> = ({
       </aside>
 
       {/* Main Studio Area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Top Context Bar */}
-        <header className="h-14 shrink-0 px-5 bg-white/92 backdrop-blur-sm border-b border-black/[0.07] flex items-center justify-between gap-3 z-20">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-white">
+        {/* Top Context Bar — Calm Frosted Alabaster */}
+        <header className="h-14 shrink-0 px-5 bg-[#F9F9F8]/88 backdrop-blur-md border-b border-[#EAEAE6] flex items-center justify-between gap-3 z-20">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setSwitcherOpen((v) => !v)}
-                className="h-8 px-2.5 inline-flex items-center gap-2 rounded-lg hover:bg-black/[0.05] text-[13px] font-semibold text-[#171923] transition-colors max-w-[240px]"
+                className="h-8 px-2.5 inline-flex items-center gap-2 rounded-lg hover:bg-black/[0.05] text-[13px] font-semibold text-[#1A1C1E] transition-colors max-w-[240px]"
               >
                 {activeProject && (
                   <span
@@ -292,7 +298,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <span className="truncate">
                   {activeProject?.name ?? 'No Project Selected'}
                 </span>
-                <ChevronDown size={13} className="text-[#818597] shrink-0" />
+                <ChevronDown size={13} className="text-[#8B8F96] shrink-0" />
               </button>
 
               {switcherOpen && (
@@ -302,7 +308,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onClick={() => setSwitcherOpen(false)}
                   />
                   <div className="absolute left-0 top-10 w-64 bg-white border border-black/[0.1] rounded-xl shadow-lg p-1.5 z-40">
-                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                    <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                       Projects ({projects.length})
                     </div>
                     <div className="max-h-56 overflow-y-auto studio-scrollbar">
@@ -321,7 +327,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                               className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
                               style={{ backgroundColor: p.designIdentity.palette.accent }}
                             />
-                            <span className="truncate font-medium text-[#171923]">
+                            <span className="truncate font-medium text-[#1A1C1E]">
                               {p.name}
                             </span>
                           </span>
@@ -387,27 +393,27 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="hidden sm:inline-flex items-center justify-between gap-4 h-8 px-2.5 rounded-lg border border-black/[0.09] bg-[#F7F8FC] hover:bg-white hover:border-black/[0.15] text-[11.5px] text-[#818597] transition-colors"
+              className="hidden sm:inline-flex items-center justify-between gap-4 h-8 px-3 rounded-full border border-[#EAEAE6] bg-white hover:border-[#D4D4CE] text-[11.5px] text-[#8B8F96] transition-colors"
             >
               <span className="inline-flex items-center gap-1.5">
                 <Search size={12} />
                 Quick jump…
               </span>
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white border border-black/[0.08] text-[#515466]">
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-full bg-[#F9F9F8] border border-[#EAEAE6] text-[#5A5E63]">
                 ⌘K
               </kbd>
             </button>
 
             {activeProject && (
               <>
-                <div className="hidden md:inline-flex items-center gap-0.5 rounded-lg border border-black/[0.09] bg-[#F7F8FC] p-0.5 h-8">
+                <div className="hidden md:inline-flex items-center gap-0.5 rounded-full border border-[#EAEAE6] bg-white p-0.5 h-8">
                   <button
                     type="button"
                     disabled={!canUndo}
                     onClick={undo}
                     title="Undo (⌘Z / Ctrl+Z)"
                     aria-label="Undo last change"
-                    className="w-7 h-6.5 rounded-md flex items-center justify-center text-[#515466] hover:bg-white hover:text-[#171923] disabled:opacity-35 transition-colors"
+                    className="w-7 h-6.5 rounded-full flex items-center justify-center text-[#5A5E63] hover:bg-[#F9F9F8] hover:text-[#1A1C1E] disabled:opacity-35 transition-colors"
                   >
                     <Undo2 size={13} />
                   </button>
@@ -417,7 +423,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                     onClick={redo}
                     title="Redo (⌘⇧Z / Ctrl+Y)"
                     aria-label="Redo change"
-                    className="w-7 h-6.5 rounded-md flex items-center justify-center text-[#515466] hover:bg-white hover:text-[#171923] disabled:opacity-35 transition-colors"
+                    className="w-7 h-6.5 rounded-full flex items-center justify-center text-[#5A5E63] hover:bg-[#F9F9F8] hover:text-[#1A1C1E] disabled:opacity-35 transition-colors"
                   >
                     <Redo2 size={13} />
                   </button>
@@ -428,18 +434,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                     type="button"
                     onClick={() => setActiveSection('prompt')}
                     title={`HCI Readiness Score: ${compiledSummary.hciScore}/100 (${compiledSummary.hciGrade}) — Click to inspect`}
-                    className={`hidden xl:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-[11.5px] font-medium vp-tabular transition-colors ${
+                    className={`hidden xl:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium vp-tabular transition-colors ${
                       compiledSummary.hciScore >= 85
-                        ? 'bg-emerald-500/[0.08] border-emerald-600/20 text-emerald-800 hover:bg-emerald-500/[0.14]'
+                        ? 'bg-white border-[#EAEAE6] text-[#1A1C1E] hover:border-[#2F7A5D]/40'
                         : compiledSummary.hciScore >= 65
-                          ? 'bg-amber-500/[0.09] border-amber-600/25 text-amber-900 hover:bg-amber-500/[0.16]'
-                          : 'bg-red-500/[0.08] border-red-600/20 text-red-800 hover:bg-red-500/[0.14]'
+                          ? 'bg-amber-500/[0.08] border-amber-600/25 text-amber-900'
+                          : 'bg-red-500/[0.08] border-red-600/20 text-red-800'
                     }`}
                   >
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
                         compiledSummary.hciScore >= 85
-                          ? 'bg-emerald-600'
+                          ? 'bg-[#2F7A5D]'
                           : compiledSummary.hciScore >= 65
                             ? 'bg-amber-500'
                             : 'bg-red-600'
@@ -452,7 +458,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveSnapshot}
-                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[12px] font-medium text-[#171923] transition-colors"
+                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-full border border-[#EAEAE6] bg-white hover:border-[#D4D4CE] text-[12px] font-medium text-[#1A1C1E] transition-colors"
                 >
                   <BookmarkPlus size={13} />
                   <span className="hidden md:inline">Save Snapshot</span>
@@ -460,9 +466,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyPrompt}
-                  className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-lg bg-[#6557E8] hover:bg-[#5144CB] text-[12px] font-medium text-white shadow-xs transition-colors"
+                  className="h-8 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#1A1C1E] hover:bg-[#2C2F34] text-[12px] font-medium text-white shadow-xs transition-colors"
                 >
-                  <Copy size={13} />
+                  <Copy size={12.5} />
                   <span>Copy Prompt</span>
                 </button>
               </>
@@ -497,7 +503,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             transition={{ duration: 0.18 }}
             role="status"
             aria-live="polite"
-            className="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-xl bg-[#171923] text-white text-[12px] font-medium shadow-lg flex items-center gap-2"
+            className="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-xl bg-[#1A1C1E] text-white text-[12px] font-medium shadow-lg flex items-center gap-2"
           >
             <Check size={13} className="text-emerald-400" />
             {toastMessage}

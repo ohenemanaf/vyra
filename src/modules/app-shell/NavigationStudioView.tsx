@@ -82,10 +82,10 @@ export const NavigationStudioView: React.FC = () => {
         <div className="px-6 py-4 border-b border-black/[0.07] bg-white/80 flex flex-col gap-3 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#171923]">
+              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#1A1C1E]">
                 Navigation Studio
               </h1>
-              <p className="text-[12px] text-[#818597]">
+              <p className="text-[12px] text-[#8B8F96]">
                 {NAVIGATION_VARIANTS.length} distinct navigation architectures rendered with your active Design Identity.
               </p>
             </div>
@@ -103,8 +103,8 @@ export const NavigationStudioView: React.FC = () => {
                   onClick={() => setViewport(id)}
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
                     viewport === id
-                      ? 'bg-white text-[#171923] font-medium shadow-xs'
-                      : 'text-[#515466]'
+                      ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                      : 'text-[#5A5E63]'
                   }`}
                 >
                   <Icon size={12} /> <span className="hidden sm:inline">{label}</span>
@@ -122,8 +122,8 @@ export const NavigationStudioView: React.FC = () => {
                   onClick={() => setTagFilter(f.id)}
                   className={`px-2.5 py-1 rounded-full text-[11.5px] whitespace-nowrap transition-colors ${
                     tagFilter === f.id
-                      ? 'bg-[#171923] text-white font-medium'
-                      : 'bg-black/[0.045] text-[#515466] hover:bg-black/[0.08]'
+                      ? 'bg-[#1A1C1E] text-white font-medium'
+                      : 'bg-black/[0.045] text-[#5A5E63] hover:bg-black/[0.08]'
                   }`}
                 >
                   {f.label}
@@ -132,12 +132,12 @@ export const NavigationStudioView: React.FC = () => {
             </div>
 
             <div className="relative w-56">
-              <Search size={12.5} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#818597]" />
+              <Search size={12.5} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#8B8F96]" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter navigation…"
-                className="w-full h-7 pl-7 pr-2.5 text-[11.5px] bg-[#F7F8FC] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
+                className="w-full h-7 pl-7 pr-2.5 text-[11.5px] bg-[#F9F9F8] border border-black/[0.08] rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#6557E8]/25"
               />
             </div>
           </div>
@@ -191,7 +191,7 @@ export const NavigationStudioView: React.FC = () => {
 
                   <div className="p-4 flex flex-col gap-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[13.5px] font-semibold text-[#171923]">
+                      <span className="text-[13.5px] font-semibold text-[#1A1C1E]">
                         {variant.name}
                       </span>
                       {isSelected && (
@@ -200,14 +200,14 @@ export const NavigationStudioView: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11.5px] text-[#515466] leading-relaxed">
+                    <p className="text-[11.5px] text-[#5A5E63] leading-relaxed">
                       {variant.description}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-1">
                       {variant.bestFor.map((tag) => (
                         <span
                           key={tag}
-                          className="text-[10.5px] px-2 py-0.5 rounded-full bg-[#F7F8FC] text-[#515466]"
+                          className="text-[10.5px] px-2 py-0.5 rounded-full bg-[#F9F9F8] text-[#5A5E63]"
                         >
                           {tag}
                         </span>
@@ -219,7 +219,7 @@ export const NavigationStudioView: React.FC = () => {
             })}
           </div>
           {filteredVariants.length === 0 && (
-            <div className="py-16 text-center text-[12.5px] text-[#818597]">
+            <div className="py-16 text-center text-[12.5px] text-[#8B8F96]">
               No navigation variants match your filter.
             </div>
           )}
@@ -235,8 +235,8 @@ export const NavigationStudioView: React.FC = () => {
               onClick={() => setInspectorTab('props')}
               className={`py-1 rounded-md transition-all ${
                 inspectorTab === 'props'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Properties
@@ -246,8 +246,8 @@ export const NavigationStudioView: React.FC = () => {
               onClick={() => setInspectorTab('spec')}
               className={`py-1 rounded-md transition-all ${
                 inspectorTab === 'spec'
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               Prompt Spec

@@ -83,23 +83,23 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
             <div className="flex items-center gap-2">
               <h2
                 id="readiness-checklist-title"
-                className="text-[16px] font-semibold tracking-[-0.015em] text-[#171923]"
+                className="text-[16px] font-semibold tracking-[-0.015em] text-[#1A1C1E]"
               >
                 40-Point Specification Readiness
               </h2>
-              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F7F8FC] text-[#171923] vp-tabular">
+              <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#F9F9F8] text-[#1A1C1E] vp-tabular">
                 {completedWithOverrides}/{checklist.total} · {percent}%
               </span>
             </div>
-            <p className="text-[12px] text-[#515466] mt-0.5">
-              Live audit for <span className="font-medium text-[#171923]">{project.name}</span>. Manual overrides persist locally in IndexedDB, or jump directly to configure any item.
+            <p className="text-[12px] text-[#5A5E63] mt-0.5">
+              Live audit for <span className="font-medium text-[#1A1C1E]">{project.name}</span>. Manual overrides persist locally in IndexedDB, or jump directly to configure any item.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close checklist"
-            className="w-8 h-8 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#515466] shrink-0"
+            className="w-8 h-8 rounded-lg hover:bg-black/[0.05] flex items-center justify-center text-[#5A5E63] shrink-0"
           >
             <X size={16} />
           </button>
@@ -126,8 +126,8 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
                 onClick={() => setActiveCategory('all')}
                 className={`h-7 px-2.5 rounded-lg text-[11.5px] font-medium transition-colors ${
                   activeCategory === 'all'
-                    ? 'bg-[#171923] text-white'
-                    : 'bg-white border border-black/[0.09] text-[#515466] hover:text-[#171923]'
+                    ? 'bg-[#1A1C1E] text-white'
+                    : 'bg-white border border-black/[0.09] text-[#5A5E63] hover:text-[#1A1C1E]'
                 }`}
               >
                 All ({checklist.total})
@@ -142,8 +142,8 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
                     onClick={() => setActiveCategory(cat)}
                     className={`h-7 px-2.5 rounded-lg text-[11px] font-medium transition-colors vp-tabular ${
                       activeCategory === cat
-                        ? 'bg-[#171923] text-white'
-                        : 'bg-white border border-black/[0.09] text-[#515466] hover:text-[#171923]'
+                        ? 'bg-[#1A1C1E] text-white'
+                        : 'bg-white border border-black/[0.09] text-[#5A5E63] hover:text-[#1A1C1E]'
                     }`}
                   >
                     {cat} ({catDone}/{catItems.length})
@@ -173,10 +173,10 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
             return (
               <section key={cat} className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                  <h3 className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                     {cat}
                   </h3>
-                  <span className="text-[11px] font-mono text-[#818597] vp-tabular">
+                  <span className="text-[11px] font-mono text-[#8B8F96] vp-tabular">
                     {catDone}/{catItems.length}
                   </span>
                 </div>
@@ -207,7 +207,7 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
                             <div className="flex items-center gap-2 flex-wrap">
                               <span
                                 className={`text-[12.5px] font-medium ${
-                                  checked ? 'text-[#171923]' : 'text-[#515466]'
+                                  checked ? 'text-[#1A1C1E]' : 'text-[#5A5E63]'
                                 }`}
                               >
                                 {item.label}
@@ -218,7 +218,7 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#818597] truncate">
+                            <div className="text-[11px] text-[#8B8F96] truncate">
                               {item.detail}
                             </div>
                           </div>
@@ -227,7 +227,7 @@ export const ReadinessChecklistModal: React.FC<ReadinessChecklistModalProps> = (
                         <button
                           type="button"
                           onClick={() => handleJump(item)}
-                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-[#F7F8FC] hover:bg-[#6557E8] hover:text-white text-[11px] font-medium text-[#171923] shrink-0 transition-colors"
+                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-[#F9F9F8] hover:bg-[#6557E8] hover:text-white text-[11px] font-medium text-[#1A1C1E] shrink-0 transition-colors"
                         >
                           Open
                           <ArrowUpRight size={11.5} />

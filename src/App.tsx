@@ -109,13 +109,15 @@ export const App: React.FC = () => {
 
   if (!isHydrated) {
     return (
-      <div className="h-screen w-screen flex flex-col items-center justify-center bg-[#F7F8FC] text-[#171923]">
-        <VyraLogo variant="mark" size={40} className="mb-3" />
-        <div className="text-[14px] font-semibold tracking-[-0.02em] text-[#171923]">
+      <div className="h-screen w-screen flex flex-col items-center justify-center bg-[#F9F9F8] text-[#1A1C1E]">
+        <div className="w-16 h-16 rounded-full bg-white border border-[#EAEAE6] shadow-xs flex items-center justify-center mb-4">
+          <VyraLogo variant="mark" size={34} />
+        </div>
+        <div className="text-[14px] font-semibold tracking-[-0.02em] text-[#1A1C1E]">
           VYRA
         </div>
-        <div className="text-[12px] text-[#818597] mt-0.5">
-          Loading local workspace…
+        <div className="text-[12px] text-[#8B8F96] mt-0.5">
+          Preparing your workspace…
         </div>
       </div>
     );

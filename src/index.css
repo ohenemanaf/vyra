@@ -38,14 +38,16 @@
   --vyra-violet-100: #EDE9FE;
   --vyra-violet-300: #B7ACFF;
   --vyra-violet-500: #7667F8;
-  --vyra-ink: #171923;
-  --vyra-text-secondary: #515466;
-  --vyra-text-muted: #818597;
+  --vyra-ink: #1A1C1E;
+  --vyra-text-secondary: #5A5E63;
+  --vyra-text-muted: #8B8F96;
   --vyra-background: #FFFFFF;
-  --vyra-surface: #F7F8FC;
+  --vyra-surface: #F9F9F8;
+  --vyra-surface-muted: #F2F2F0;
   --vyra-surface-raised: #FFFFFF;
-  --vyra-border: #E6E8EF;
-  --vyra-success: #17865B;
+  --vyra-border: #EAEAE6;
+  --vyra-sage: #2F7A5D;
+  --vyra-success: #2F7A5D;
   --vyra-warning: #A96812;
   --vyra-danger: #C33D4D;
   --vyra-radius-sm: 6px;
@@ -68,11 +70,11 @@
   --vyra-transition-normal: 220ms ease;
 
   /* Studio aliases mapped to VYRA tokens */
-  --studio-bg: var(--vyra-surface);
+  --studio-bg: #F9F9F8;
   --studio-surface: var(--vyra-background);
-  --studio-surface-subtle: var(--vyra-surface);
-  --studio-border: var(--vyra-border);
-  --studio-border-strong: rgba(23, 25, 35, 0.14);
+  --studio-surface-subtle: var(--vyra-surface-muted);
+  --studio-border: #EAEAE6;
+  --studio-border-strong: rgba(26, 28, 30, 0.12);
   --studio-text: var(--vyra-ink);
   --studio-text-secondary: var(--vyra-text-secondary);
   --studio-text-muted: var(--vyra-text-muted);
@@ -138,14 +140,14 @@
 }
 
 .studio-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(26, 28, 30, 0.12);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 .studio-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(26, 28, 30, 0.22);
   border: 2px solid transparent;
   background-clip: content-box;
 }

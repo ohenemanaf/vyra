@@ -219,8 +219,8 @@ export const PreviewStudioView: React.FC = () => {
             onClick={() => setMode('combined')}
             className={`px-3 py-1 rounded-md transition-all ${
               mode === 'combined'
-                ? 'bg-white text-[#171923] font-medium shadow-xs'
-                : 'text-[#515466]'
+                ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                : 'text-[#5A5E63]'
             }`}
           >
             Combined Website
@@ -230,8 +230,8 @@ export const PreviewStudioView: React.FC = () => {
             onClick={() => setMode('components')}
             className={`px-3 py-1 rounded-md transition-all ${
               mode === 'components'
-                ? 'bg-white text-[#171923] font-medium shadow-xs'
-                : 'text-[#515466]'
+                ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                : 'text-[#5A5E63]'
             }`}
           >
             Component Level
@@ -253,8 +253,8 @@ export const PreviewStudioView: React.FC = () => {
               title={`${label} (${VIEWPORT_WIDTHS[id]}px)`}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all ${
                 viewport === id
-                  ? 'bg-white text-[#171923] font-medium shadow-xs'
-                  : 'text-[#515466]'
+                  ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                  : 'text-[#5A5E63]'
               }`}
             >
               <Icon size={12.5} />
@@ -262,7 +262,7 @@ export const PreviewStudioView: React.FC = () => {
             </button>
           ))}
         </div>
-        <span className="hidden md:inline font-mono text-[11px] text-[#818597] vp-tabular">
+        <span className="hidden md:inline font-mono text-[11px] text-[#8B8F96] vp-tabular">
           {targetWidth}px
         </span>
       </div>
@@ -291,8 +291,8 @@ export const PreviewStudioView: React.FC = () => {
                 onClick={() => setRouteMode(id)}
                 className={`px-2 py-1 rounded-md transition-all ${
                   routeMode === id
-                    ? 'bg-white text-[#171923] font-medium shadow-xs'
-                    : 'text-[#515466] hover:text-[#171923]'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63] hover:text-[#1A1C1E]'
                 }`}
               >
                 {label}
@@ -309,7 +309,7 @@ export const PreviewStudioView: React.FC = () => {
               className={`h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border text-[11.5px] font-medium transition-colors ${
                 showLayersPanel
                   ? 'bg-[#6557E8]/[0.09] border-[#6557E8]/40 text-[#6557E8]'
-                  : 'border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[#171923]'
+                  : 'border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[#1A1C1E]'
               }`}
             >
               <Layers size={12.5} />
@@ -322,7 +322,7 @@ export const PreviewStudioView: React.FC = () => {
               className={`h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border text-[11.5px] font-medium transition-colors ${
                 showGuides
                   ? 'bg-[#6557E8]/[0.09] border-[#6557E8]/40 text-[#6557E8]'
-                  : 'border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[#171923]'
+                  : 'border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[#1A1C1E]'
               }`}
             >
               <Grid size={12.5} />
@@ -335,7 +335,7 @@ export const PreviewStudioView: React.FC = () => {
               className={`h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border text-[11.5px] font-medium transition-colors ${
                 showHciLens
                   ? 'bg-emerald-600/12 border-emerald-600/35 text-emerald-800'
-                  : 'border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[#171923]'
+                  : 'border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[#1A1C1E]'
               }`}
             >
               <Activity size={12.5} />
@@ -344,7 +344,7 @@ export const PreviewStudioView: React.FC = () => {
           </>
         )}
 
-        <div className="inline-flex items-center gap-1 rounded-lg border border-black/[0.09] bg-[#F7F8FC] px-1.5 h-8">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-black/[0.09] bg-[#F9F9F8] px-1.5 h-8">
           <button
             type="button"
             aria-label="Zoom out"
@@ -352,7 +352,7 @@ export const PreviewStudioView: React.FC = () => {
               const prev = [...ZOOM_LEVELS].reverse().find((z) => z < zoom);
               if (prev) setZoom(prev);
             }}
-            className="w-6 h-6 rounded hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+            className="w-6 h-6 rounded hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
           >
             <ZoomOut size={12.5} />
           </button>
@@ -360,7 +360,7 @@ export const PreviewStudioView: React.FC = () => {
             aria-label="Zoom level"
             value={zoom}
             onChange={(e) => setZoom(Number(e.target.value))}
-            className="bg-transparent text-[11.5px] font-mono vp-tabular text-[#171923] focus:outline-none"
+            className="bg-transparent text-[11.5px] font-mono vp-tabular text-[#1A1C1E] focus:outline-none"
           >
             {ZOOM_LEVELS.map((z) => (
               <option key={z} value={z}>
@@ -375,7 +375,7 @@ export const PreviewStudioView: React.FC = () => {
               const next = ZOOM_LEVELS.find((z) => z > zoom);
               if (next) setZoom(next);
             }}
-            className="w-6 h-6 rounded hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+            className="w-6 h-6 rounded hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
           >
             <ZoomIn size={12.5} />
           </button>
@@ -384,7 +384,7 @@ export const PreviewStudioView: React.FC = () => {
         <button
           type="button"
           onClick={() => setFullscreen((f) => !f)}
-          className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[11.5px] font-medium text-[#171923]"
+          className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[11.5px] font-medium text-[#1A1C1E]"
         >
           {fullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
           <span className="hidden sm:inline">{fullscreen ? 'Exit' : 'Full Screen'}</span>
@@ -397,7 +397,7 @@ export const PreviewStudioView: React.FC = () => {
       <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
       {mode === 'combined' && (
         <div className="xl:hidden px-5 py-2 border-b border-black/[0.06] bg-[#FAFAFC] flex items-center gap-1.5 overflow-x-auto shrink-0">
-          <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#818597] mr-1 shrink-0">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96] mr-1 shrink-0">
             Route
           </span>
           {(
@@ -415,8 +415,8 @@ export const PreviewStudioView: React.FC = () => {
               onClick={() => setRouteMode(id)}
               className={`px-2.5 py-1 rounded-md text-[11.5px] shrink-0 transition-all ${
                 routeMode === id
-                  ? 'bg-[#171923] text-white font-medium'
-                  : 'bg-white border border-black/[0.08] text-[#515466]'
+                  ? 'bg-[#1A1C1E] text-white font-medium'
+                  : 'bg-white border border-black/[0.08] text-[#5A5E63]'
               }`}
             >
               {label}
@@ -428,10 +428,10 @@ export const PreviewStudioView: React.FC = () => {
       {mode === 'combined' && showLayersPanel && (
         <aside className="w-[244px] shrink-0 bg-white border-r border-black/[0.08] flex flex-col overflow-hidden">
           <div className="px-4 py-3 border-b border-black/[0.06]">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
               Page Layers
             </div>
-            <div className="text-[11px] text-[#818597] mt-0.5">
+            <div className="text-[11px] text-[#8B8F96] mt-0.5">
               Toggle section visibility or jump to edit.
             </div>
           </div>
@@ -447,25 +447,25 @@ export const PreviewStudioView: React.FC = () => {
                     type="button"
                     onClick={() => toggleLayer(layer.key)}
                     className={`flex items-center gap-2 min-w-0 text-left text-[12px] ${
-                      hidden ? 'text-[#818597] line-through' : 'text-[#171923] font-medium'
+                      hidden ? 'text-[#8B8F96] line-through' : 'text-[#1A1C1E] font-medium'
                     }`}
                   >
                     {hidden ? (
-                      <EyeOff size={13} className="shrink-0 text-[#818597]" />
+                      <EyeOff size={13} className="shrink-0 text-[#8B8F96]" />
                     ) : (
                       <Eye size={13} className="shrink-0 text-[#6557E8]" />
                     )}
                     <span className="truncate">{layer.label}</span>
                   </button>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] font-mono text-[#818597] vp-tabular">
+                    <span className="text-[10px] font-mono text-[#8B8F96] vp-tabular">
                       {layer.count}
                     </span>
                     <button
                       type="button"
                       onClick={layer.onEdit}
                       title={`Edit ${layer.label}`}
-                      className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-black/[0.07] text-[#515466] transition-opacity"
+                      className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-black/[0.07] text-[#5A5E63] transition-opacity"
                     >
                       <ArrowUpRight size={11.5} />
                     </button>
@@ -518,7 +518,7 @@ export const PreviewStudioView: React.FC = () => {
                 type="button"
                 onClick={() => setFilterCategory('all')}
                 className={`px-3 py-1 rounded-full text-[11.5px] font-medium shrink-0 ${
-                  filterCategory === 'all' ? 'bg-[#171923] text-white' : 'bg-white text-[#515466]'
+                  filterCategory === 'all' ? 'bg-[#1A1C1E] text-white' : 'bg-white text-[#5A5E63]'
                 }`}
               >
                 All Selected
@@ -533,8 +533,8 @@ export const PreviewStudioView: React.FC = () => {
                     onClick={() => setFilterCategory(cat.id)}
                     className={`px-3 py-1 rounded-full text-[11.5px] font-medium shrink-0 ${
                       filterCategory === cat.id
-                        ? 'bg-[#171923] text-white'
-                        : 'bg-white text-[#515466]'
+                        ? 'bg-[#1A1C1E] text-white'
+                        : 'bg-white text-[#5A5E63]'
                     }`}
                   >
                     {cat.shortLabel} ({count})
@@ -557,12 +557,12 @@ export const PreviewStudioView: React.FC = () => {
                     >
                       <div className="px-4 py-2.5 border-b border-black/[0.06] flex items-center justify-between">
                         <div>
-                          <span className="text-[12.5px] font-semibold text-[#171923]">
+                          <span className="text-[12.5px] font-semibold text-[#1A1C1E]">
                             {def.name}
                           </span>
-                          <span className="ml-2 text-[10.5px] text-[#818597]">{cat.shortLabel}</span>
+                          <span className="ml-2 text-[10.5px] text-[#8B8F96]">{cat.shortLabel}</span>
                         </div>
-                        <span className="font-mono text-[10px] text-[#818597]">{def.id}</span>
+                        <span className="font-mono text-[10px] text-[#8B8F96]">{def.id}</span>
                       </div>
                       <PreviewFrame
                         identity={project.designIdentity}
@@ -601,7 +601,7 @@ export const PreviewStudioView: React.FC = () => {
       {toolbar}
       {canvas}
       {mode === 'combined' && showHciLens && hciReport && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-full bg-[#171923]/95 text-white text-[11.5px] shadow-xl flex items-center gap-3 backdrop-blur-sm">
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-full bg-[#1A1C1E]/95 text-white text-[11.5px] shadow-xl flex items-center gap-3 backdrop-blur-sm">
           <span className="inline-flex items-center gap-1.5 font-medium vp-tabular">
             <span
               className={`w-2 h-2 rounded-full ${

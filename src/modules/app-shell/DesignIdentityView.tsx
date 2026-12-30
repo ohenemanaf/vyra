@@ -86,10 +86,10 @@ export const DesignIdentityView: React.FC = () => {
         <div className="px-6 pt-5 pb-3 border-b border-black/[0.07] bg-white/70 shrink-0">
           <div className="flex items-center justify-between gap-4 mb-3">
             <div>
-              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#171923]">
+              <h1 className="text-[19px] font-semibold tracking-[-0.02em] text-[#1A1C1E]">
                 Design Identity
               </h1>
-              <p className="text-[12px] text-[#818597]">
+              <p className="text-[12px] text-[#8B8F96]">
                 Every change propagates immediately to previews and compiled prompt tokens.
               </p>
             </div>
@@ -101,8 +101,8 @@ export const DesignIdentityView: React.FC = () => {
                   onClick={() => setColorMode(m)}
                   className={`px-3 py-1 rounded-md capitalize transition-all ${
                     id.colorMode === m
-                      ? 'bg-white text-[#171923] font-medium shadow-xs'
-                      : 'text-[#515466]'
+                      ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                      : 'text-[#5A5E63]'
                   }`}
                 >
                   {m}
@@ -127,8 +127,8 @@ export const DesignIdentityView: React.FC = () => {
                 onClick={() => setTab(key)}
                 className={`px-3 py-1.5 rounded-lg text-[12px] whitespace-nowrap transition-colors ${
                   tab === key
-                    ? 'bg-[#171923] text-white font-medium'
-                    : 'text-[#515466] hover:bg-black/[0.05]'
+                    ? 'bg-[#1A1C1E] text-white font-medium'
+                    : 'text-[#5A5E63] hover:bg-black/[0.05]'
                 }`}
               >
                 {label}
@@ -141,7 +141,7 @@ export const DesignIdentityView: React.FC = () => {
           {tab === 'personality' && (
             <div className="max-w-[740px] flex flex-col gap-6">
               <div>
-                <h2 className="text-[13px] font-semibold text-[#171923] mb-2.5">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E] mb-2.5">
                   Visual Personalities
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -159,7 +159,7 @@ export const DesignIdentityView: React.FC = () => {
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[13.5px] font-semibold text-[#171923]">
+                          <span className="text-[13.5px] font-semibold text-[#1A1C1E]">
                             {preset.name}
                           </span>
                           {active && (
@@ -171,7 +171,7 @@ export const DesignIdentityView: React.FC = () => {
                         <div className="text-[11.5px] text-[#6557E8] font-medium mt-0.5">
                           {preset.tagline}
                         </div>
-                        <p className="text-[11.5px] text-[#818597] mt-1.5 leading-relaxed">
+                        <p className="text-[11.5px] text-[#8B8F96] mt-1.5 leading-relaxed">
                           {preset.description}
                         </p>
                         <div className="flex h-2 rounded-full overflow-hidden mt-3 border border-black/[0.06]">
@@ -193,22 +193,22 @@ export const DesignIdentityView: React.FC = () => {
 
               {/* Project Context Metadata */}
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3">
-                <h2 className="text-[13px] font-semibold text-[#171923]">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">
                   Project Context Metadata
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                       Project Name
                     </label>
                     <input
                       value={project.name}
                       onChange={(e) => updateProjectDetails({ name: e.target.value })}
-                      className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                       Target Stack
                     </label>
                     <input
@@ -216,24 +216,24 @@ export const DesignIdentityView: React.FC = () => {
                       onChange={(e) =>
                         updateProjectDetails({ metadata: { targetStack: e.target.value } })
                       }
-                      className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                  <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                     Overview Description
                   </label>
                   <textarea
                     rows={2}
                     value={project.description}
                     onChange={(e) => updateProjectDetails({ description: e.target.value })}
-                    className="w-full px-2.5 py-1.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg resize-none"
+                    className="w-full px-2.5 py-1.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg resize-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                       Domain
                     </label>
                     <input
@@ -241,11 +241,11 @@ export const DesignIdentityView: React.FC = () => {
                       onChange={(e) =>
                         updateProjectDetails({ metadata: { domain: e.target.value } })
                       }
-                      className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                    <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                       Audience
                     </label>
                     <input
@@ -253,7 +253,7 @@ export const DesignIdentityView: React.FC = () => {
                       onChange={(e) =>
                         updateProjectDetails({ metadata: { audience: e.target.value } })
                       }
-                      className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     />
                   </div>
                 </div>
@@ -291,7 +291,7 @@ export const DesignIdentityView: React.FC = () => {
 
               {/* Curated Palettes */}
               <div>
-                <h2 className="text-[13px] font-semibold text-[#171923] mb-2">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E] mb-2">
                   Curated Palettes
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -309,7 +309,7 @@ export const DesignIdentityView: React.FC = () => {
                           ),
                         )}
                       </div>
-                      <div className="text-[12px] font-medium text-[#171923]">{p.name}</div>
+                      <div className="text-[12px] font-medium text-[#1A1C1E]">{p.name}</div>
                     </button>
                   ))}
                 </div>
@@ -317,14 +317,14 @@ export const DesignIdentityView: React.FC = () => {
 
               {/* Semantic Token Editors */}
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4">
-                <h2 className="text-[13px] font-semibold text-[#171923] mb-3">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E] mb-3">
                   Semantic Design Tokens
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {COLOR_FIELDS.map(({ key, label }) => (
                     <div key={key} className="flex flex-col gap-1">
-                      <span className="text-[11px] text-[#515466] font-medium">{label}</span>
-                      <div className="flex items-center gap-1.5 p-1 rounded-lg border border-black/[0.09] bg-[#F7F8FC]">
+                      <span className="text-[11px] text-[#5A5E63] font-medium">{label}</span>
+                      <div className="flex items-center gap-1.5 p-1 rounded-lg border border-black/[0.09] bg-[#F9F9F8]">
                         <input
                           type="color"
                           value={id.palette[key]}
@@ -346,7 +346,7 @@ export const DesignIdentityView: React.FC = () => {
                           type="text"
                           value={id.palette[key]}
                           onChange={(e) => updatePalette({ [key]: e.target.value })}
-                          className="w-full min-w-0 font-mono text-[11px] text-[#171923] bg-transparent focus:outline-none uppercase"
+                          className="w-full min-w-0 font-mono text-[11px] text-[#1A1C1E] bg-transparent focus:outline-none uppercase"
                         />
                       </div>
                     </div>
@@ -356,7 +356,7 @@ export const DesignIdentityView: React.FC = () => {
 
               {/* Custom Saved Palettes */}
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3">
-                <h2 className="text-[13px] font-semibold text-[#171923]">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">
                   Saved Custom Palettes (IndexedDB)
                 </h2>
                 <form onSubmit={handleSavePalette} className="flex gap-2">
@@ -364,7 +364,7 @@ export const DesignIdentityView: React.FC = () => {
                     value={newPalName}
                     onChange={(e) => setNewPalName(e.target.value)}
                     placeholder="Save current palette as…"
-                    className="flex-1 h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="flex-1 h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   />
                   <button
                     type="submit"
@@ -389,7 +389,7 @@ export const DesignIdentityView: React.FC = () => {
                             />
                           ))}
                         </div>
-                        <span className="text-[12px] font-medium text-[#171923] truncate">
+                        <span className="text-[12px] font-medium text-[#1A1C1E] truncate">
                           {pal.name}
                         </span>
                       </div>
@@ -407,7 +407,7 @@ export const DesignIdentityView: React.FC = () => {
                             setPendingDeletePalette({ id: pal.id, name: pal.name })
                           }
                           aria-label={`Delete palette ${pal.name}`}
-                          className="w-6 h-6 rounded-md hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#818597]"
+                          className="w-6 h-6 rounded-md hover:bg-red-500/10 hover:text-red-600 flex items-center justify-center text-[#8B8F96]"
                         >
                           <Trash2 size={11} />
                         </button>
@@ -423,13 +423,13 @@ export const DesignIdentityView: React.FC = () => {
             <div className="max-w-[740px] flex flex-col gap-5">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                  <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                     Heading Font (Local)
                   </label>
                   <select
                     value={id.typography.headingFont}
                     onChange={(e) => updateTypography({ headingFont: e.target.value })}
-                    className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     {LOCAL_FONT_OPTIONS.map((f) => (
                       <option key={f.id} value={f.stack}>
@@ -439,13 +439,13 @@ export const DesignIdentityView: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                  <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                     Body Font (Local)
                   </label>
                   <select
                     value={id.typography.bodyFont}
                     onChange={(e) => updateTypography({ bodyFont: e.target.value })}
-                    className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     {LOCAL_FONT_OPTIONS.map((f) => (
                       <option key={f.id} value={f.stack}>
@@ -455,13 +455,13 @@ export const DesignIdentityView: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-[#515466] mb-1">
+                  <label className="block text-[11px] font-medium text-[#5A5E63] mb-1">
                     Mono Font (Local)
                   </label>
                   <select
                     value={id.typography.monoFont}
                     onChange={(e) => updateTypography({ monoFont: e.target.value })}
-                    className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     {LOCAL_MONO_FONT_OPTIONS.map((f) => (
                       <option key={f.id} value={f.stack}>
@@ -475,7 +475,7 @@ export const DesignIdentityView: React.FC = () => {
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <div className="flex justify-between text-[11.5px] mb-1">
-                    <span className="text-[#515466] font-medium">Base Size</span>
+                    <span className="text-[#5A5E63] font-medium">Base Size</span>
                     <span className="font-mono vp-tabular">{id.typography.baseSizePx}px</span>
                   </div>
                   <input
@@ -490,13 +490,13 @@ export const DesignIdentityView: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between text-[11.5px] mb-1">
-                    <span className="text-[#515466] font-medium">Scale Ratio</span>
+                    <span className="text-[#5A5E63] font-medium">Scale Ratio</span>
                     <span className="font-mono vp-tabular">{id.typography.scaleRatio}</span>
                   </div>
                   <select
                     value={id.typography.scaleRatio}
                     onChange={(e) => updateTypography({ scaleRatio: Number(e.target.value) })}
-                    className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                    className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                   >
                     <option value={1.125}>1.125 — Major Second</option>
                     <option value={1.2}>1.200 — Minor Third</option>
@@ -506,7 +506,7 @@ export const DesignIdentityView: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between text-[11.5px] mb-1">
-                    <span className="text-[#515466] font-medium">Heading Weight</span>
+                    <span className="text-[#5A5E63] font-medium">Heading Weight</span>
                     <span className="font-mono vp-tabular">{id.typography.headingWeight}</span>
                   </div>
                   <input
@@ -525,7 +525,7 @@ export const DesignIdentityView: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between text-[11.5px] mb-1">
-                    <span className="text-[#515466] font-medium">Body Line Height</span>
+                    <span className="text-[#5A5E63] font-medium">Body Line Height</span>
                     <span className="font-mono vp-tabular">{id.typography.bodyLineHeight}</span>
                   </div>
                   <input
@@ -541,17 +541,17 @@ export const DesignIdentityView: React.FC = () => {
               </div>
 
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4">
-                <h2 className="text-[13px] font-semibold text-[#171923] mb-3">
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E] mb-3">
                   Computed Type Scale
                 </h2>
                 <div className="divide-y divide-black/[0.06]">
                   {typeScale.map((step) => (
                     <div key={step.token} className="py-2 flex items-baseline justify-between gap-4 overflow-hidden">
-                      <span className="text-[10.5px] font-mono text-[#818597] w-20 shrink-0">
+                      <span className="text-[10.5px] font-mono text-[#8B8F96] w-20 shrink-0">
                         {step.token}
                       </span>
                       <span
-                        className="flex-1 truncate text-[#171923]"
+                        className="flex-1 truncate text-[#1A1C1E]"
                         style={{
                           fontFamily:
                             step.token.startsWith('h') || step.token === 'display'
@@ -566,7 +566,7 @@ export const DesignIdentityView: React.FC = () => {
                       >
                         Visual clarity at scale
                       </span>
-                      <span className="text-[11px] font-mono text-[#515466] vp-tabular shrink-0">
+                      <span className="text-[11px] font-mono text-[#5A5E63] vp-tabular shrink-0">
                         {step.px}px / {step.rem}rem
                       </span>
                     </div>
@@ -579,9 +579,9 @@ export const DesignIdentityView: React.FC = () => {
           {tab === 'spacing' && (
             <div className="max-w-[740px] flex flex-col gap-5">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-4">
-                <h2 className="text-[13px] font-semibold text-[#171923]">Spacing Scale</h2>
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">Spacing Scale</h2>
                 <div>
-                  <span className="block text-[11.5px] font-medium text-[#515466] mb-1.5">Density</span>
+                  <span className="block text-[11.5px] font-medium text-[#5A5E63] mb-1.5">Density</span>
                   <div className="grid grid-cols-3 p-0.5 rounded-lg bg-black/[0.05]">
                     {(['compact', 'comfortable', 'spacious'] as const).map((d) => (
                       <button
@@ -590,8 +590,8 @@ export const DesignIdentityView: React.FC = () => {
                         onClick={() => updateSpacing({ density: d })}
                         className={`py-1.5 text-[12px] capitalize rounded-md transition-all ${
                           id.spacing.density === d
-                            ? 'bg-white text-[#171923] font-medium shadow-xs'
-                            : 'text-[#515466]'
+                            ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                            : 'text-[#5A5E63]'
                         }`}
                       >
                         {d}
@@ -602,7 +602,7 @@ export const DesignIdentityView: React.FC = () => {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <div className="flex justify-between text-[11.5px] mb-1">
-                      <span className="text-[#515466]">Section Gap</span>
+                      <span className="text-[#5A5E63]">Section Gap</span>
                       <span className="font-mono vp-tabular">{id.spacing.sectionGapPx}px</span>
                     </div>
                     <input
@@ -617,7 +617,7 @@ export const DesignIdentityView: React.FC = () => {
                   </div>
                   <div>
                     <div className="flex justify-between text-[11.5px] mb-1">
-                      <span className="text-[#515466]">Container Max Width</span>
+                      <span className="text-[#5A5E63]">Container Max Width</span>
                       <span className="font-mono vp-tabular">{id.spacing.containerMaxWidthPx}px</span>
                     </div>
                     <input
@@ -638,7 +638,7 @@ export const DesignIdentityView: React.FC = () => {
                         className="h-3 rounded-xs bg-[#6557E8]/70"
                         style={{ width: Math.min(84, s.px) }}
                       />
-                      <span className="text-[10px] font-mono text-[#515466]">
+                      <span className="text-[10px] font-mono text-[#5A5E63]">
                         {s.token} · {s.px}px
                       </span>
                     </div>
@@ -647,7 +647,7 @@ export const DesignIdentityView: React.FC = () => {
               </div>
 
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-4">
-                <h2 className="text-[13px] font-semibold text-[#171923]">Border Radius System</h2>
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">Border Radius System</h2>
                 <div className="grid grid-cols-4 p-0.5 rounded-lg bg-black/[0.05]">
                   {(['none', 'subtle', 'rounded', 'pill'] as const).map((preset) => (
                     <button
@@ -656,8 +656,8 @@ export const DesignIdentityView: React.FC = () => {
                       onClick={() => updateRadius(buildRadiusConfig(preset))}
                       className={`py-1.5 text-[12px] capitalize rounded-md transition-all ${
                         id.radius.preset === preset
-                          ? 'bg-white text-[#171923] font-medium shadow-xs'
-                          : 'text-[#515466]'
+                          ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                          : 'text-[#5A5E63]'
                       }`}
                     >
                       {preset}
@@ -668,7 +668,7 @@ export const DesignIdentityView: React.FC = () => {
                   {(['button', 'card', 'input', 'badge'] as const).map((k) => (
                     <div key={k}>
                       <div className="flex justify-between text-[11px] mb-1">
-                        <span className="capitalize text-[#515466]">{k}</span>
+                        <span className="capitalize text-[#5A5E63]">{k}</span>
                         <span className="font-mono vp-tabular">{id.radius[k]}px</span>
                       </div>
                       <input
@@ -690,7 +690,7 @@ export const DesignIdentityView: React.FC = () => {
           {tab === 'layout' && (
             <div className="max-w-[740px] flex flex-col gap-5">
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-4">
-                <h2 className="text-[13px] font-semibold text-[#171923]">Shadow System</h2>
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">Shadow System</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {(['flat', 'subtle', 'layered', 'crisp-offset'] as const).map((style) => {
                     const active = id.shadow.style === style;
@@ -708,9 +708,9 @@ export const DesignIdentityView: React.FC = () => {
                       >
                         <div
                           className="h-9 rounded-lg bg-white border border-black/[0.08] mb-2"
-                          style={{ boxShadow: style === 'crisp-offset' ? '3px 3px 0px #171923' : buildShadowConfig(style, 'light').md }}
+                          style={{ boxShadow: style === 'crisp-offset' ? '3px 3px 0px #1A1C1E' : buildShadowConfig(style, 'light').md }}
                         />
-                        <div className="text-[12px] font-medium capitalize text-[#171923]">
+                        <div className="text-[12px] font-medium capitalize text-[#1A1C1E]">
                           {style.replace('-', ' ')}
                         </div>
                       </button>
@@ -720,10 +720,10 @@ export const DesignIdentityView: React.FC = () => {
               </div>
 
               <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-4">
-                <h2 className="text-[13px] font-semibold text-[#171923]">Layout Architecture</h2>
+                <h2 className="text-[13px] font-semibold text-[#1A1C1E]">Layout Architecture</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <span className="block text-[11.5px] font-medium text-[#515466] mb-1.5">Page Width</span>
+                    <span className="block text-[11.5px] font-medium text-[#5A5E63] mb-1.5">Page Width</span>
                     <select
                       value={id.layout.pageWidth}
                       onChange={(e) =>
@@ -731,7 +731,7 @@ export const DesignIdentityView: React.FC = () => {
                           pageWidth: e.target.value as 'contained' | 'fluid' | 'narrow-editorial',
                         })
                       }
-                      className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     >
                       <option value="contained">Contained</option>
                       <option value="fluid">Fluid Full-Width</option>
@@ -739,7 +739,7 @@ export const DesignIdentityView: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <span className="block text-[11.5px] font-medium text-[#515466] mb-1.5">Surface Strategy</span>
+                    <span className="block text-[11.5px] font-medium text-[#5A5E63] mb-1.5">Surface Strategy</span>
                     <select
                       value={id.layout.surfaceStrategy}
                       onChange={(e) =>
@@ -750,7 +750,7 @@ export const DesignIdentityView: React.FC = () => {
                             | 'elevated-cards',
                         })
                       }
-                      className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+                      className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
                     >
                       <option value="flat-borders">Flat Borders</option>
                       <option value="tonal-surfaces">Tonal Surfaces</option>
@@ -758,7 +758,7 @@ export const DesignIdentityView: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <span className="block text-[11.5px] font-medium text-[#515466] mb-1.5">Motion Intensity</span>
+                    <span className="block text-[11.5px] font-medium text-[#5A5E63] mb-1.5">Motion Intensity</span>
                     <div className="grid grid-cols-3 p-0.5 rounded-lg bg-black/[0.05]">
                       {(['none', 'subtle', 'expressive'] as const).map((m) => (
                         <button
@@ -767,8 +767,8 @@ export const DesignIdentityView: React.FC = () => {
                           onClick={() => updateLayout({ motionIntensity: m })}
                           className={`py-1 text-[11.5px] capitalize rounded-md ${
                             id.layout.motionIntensity === m
-                              ? 'bg-white text-[#171923] font-medium shadow-xs'
-                              : 'text-[#515466]'
+                              ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                              : 'text-[#5A5E63]'
                           }`}
                         >
                           {m}
@@ -777,8 +777,8 @@ export const DesignIdentityView: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex items-end">
-                    <label className="w-full flex items-center justify-between py-1.5 px-3 rounded-lg bg-[#F7F8FC] border border-black/[0.08] cursor-pointer">
-                      <span className="text-[12px] font-medium text-[#171923]">Sticky Header</span>
+                    <label className="w-full flex items-center justify-between py-1.5 px-3 rounded-lg bg-[#F9F9F8] border border-black/[0.08] cursor-pointer">
+                      <span className="text-[12px] font-medium text-[#1A1C1E]">Sticky Header</span>
                       <button
                         type="button"
                         role="switch"
@@ -804,7 +804,7 @@ export const DesignIdentityView: React.FC = () => {
       {/* Right Persistent Live Identity Preview */}
       <aside className="hidden xl:flex w-[340px] shrink-0 border-l border-black/[0.08] bg-white flex-col overflow-hidden">
         <div className="px-4 py-3 border-b border-black/[0.07]">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
             Live Token Preview
           </div>
         </div>

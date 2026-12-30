@@ -75,13 +75,13 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               <div className="min-w-0">
                 <h3
                   id="confirm-dialog-title"
-                  className="text-[14.5px] font-semibold text-[#171923] tracking-[-0.015em]"
+                  className="text-[14.5px] font-semibold text-[#1A1C1E] tracking-[-0.015em]"
                 >
                   {title}
                 </h3>
                 <p
                   id="confirm-dialog-desc"
-                  className="text-[12.5px] text-[#515466] mt-1 leading-relaxed"
+                  className="text-[12.5px] text-[#5A5E63] mt-1 leading-relaxed"
                 >
                   {description}
                 </p>
@@ -93,7 +93,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                 ref={cancelRef}
                 type="button"
                 onClick={onCancel}
-                className="h-8 px-3.5 rounded-lg border border-black/[0.12] bg-white hover:bg-[#F7F8FC] text-[12px] font-medium text-[#171923] transition-colors"
+                className="h-8 px-3.5 rounded-lg border border-black/[0.12] bg-white hover:bg-[#F9F9F8] text-[12px] font-medium text-[#1A1C1E] transition-colors"
               >
                 {cancelLabel}
               </button>

@@ -250,8 +250,9 @@ describe('Prompt Compilation Engine', () => {
 });
 
 describe('Explore Visual Compositions', () => {
-  it('validates all 6 curated compositions compile cleanly with zero primary contrast errors', () => {
-    expect(VISUAL_COMPOSITIONS).toHaveLength(6);
+  it('validates all 7 curated compositions (including Clearspace Calm) compile cleanly with zero primary contrast errors', () => {
+    expect(VISUAL_COMPOSITIONS).toHaveLength(7);
+    expect(getPersonalityById('clearspace-calm').name).toBe('Clearspace Calm');
 
     for (const comp of VISUAL_COMPOSITIONS) {
       const previewProject = buildProjectPreviewFromComposition(comp);

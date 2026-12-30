@@ -85,40 +85,40 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
           <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#6557E8]">
             01 · Design Studio &amp; Multi-Page Preview
           </span>
-          <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#171923]">
+          <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#1A1C1E]">
             One design system. Every page route.
           </h2>
-          <p className="text-[14.5px] text-[#515466] leading-[1.6]">
+          <p className="text-[14.5px] text-[#5A5E63] leading-[1.6]">
             Explore 16 navigation architectures and 86 UI &amp; animated SVG chart variants — then inspect how every token behaves across Landing, Dashboard, Auth, and Settings routes in desktop, tablet, or mobile frames.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               onClick={() => onEnterStudio('preview')}
-              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-[#171923] hover:bg-[#26293A] text-white text-[12.5px] font-medium transition-colors"
+              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-[#1A1C1E] hover:bg-[#26293A] text-white text-[12.5px] font-medium transition-colors"
             >
               Open Multi-Page Preview <ArrowRight size={13.5} />
             </button>
             <button
               type="button"
               onClick={() => onEnterStudio('explore')}
-              className="h-9 px-3.5 rounded-[9px] border border-[#E6E8EF] hover:border-[#6557E8] text-[12.5px] font-medium text-[#171923] transition-colors"
+              className="h-9 px-3.5 rounded-[9px] border border-[#EAEAE6] hover:border-[#6557E8] text-[12.5px] font-medium text-[#1A1C1E] transition-colors"
             >
               Browse 102 Variants
             </button>
           </div>
         </div>
 
-        <div className="rounded-[24px] bg-[#F7F8FC] border border-[#E6E8EF] p-5 flex flex-col gap-4">
+        <div className="rounded-[24px] bg-[#F9F9F8] border border-[#EAEAE6] p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
-            <div className="inline-flex p-1 rounded-full bg-white border border-[#E6E8EF]">
+            <div className="inline-flex p-1 rounded-full bg-white border border-[#EAEAE6]">
               {ROUTES.map((r) => (
                 <button
                   key={r}
                   type="button"
                   onClick={() => setRoute(r)}
                   className={`relative px-3 py-1 rounded-full text-[11.5px] font-medium transition-colors z-10 ${
-                    route === r ? 'text-white' : 'text-[#515466] hover:text-[#171923]'
+                    route === r ? 'text-white' : 'text-[#5A5E63] hover:text-[#1A1C1E]'
                   }`}
                 >
                   {route === r && (
@@ -132,10 +132,10 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                 </button>
               ))}
             </div>
-            <span className="font-mono text-[10.5px] text-[#818597]">HCI Lens ready</span>
+            <span className="font-mono text-[10.5px] text-[#8B8F96]">HCI Lens ready</span>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#E6E8EF] p-5 min-h-[210px] flex flex-col justify-center">
+          <div className="rounded-2xl bg-white border border-[#EAEAE6] p-5 min-h-[210px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
               {route === 'Landing' && (
                 <motion.div
@@ -148,15 +148,15 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                   <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6557E8]">
                     Editorial Hero · Centered
                   </span>
-                  <div className="text-[20px] font-semibold text-[#171923] tracking-[-0.02em]">
+                  <div className="text-[20px] font-semibold text-[#1A1C1E] tracking-[-0.02em]">
                     Clarity before complexity.
                   </div>
-                  <div className="w-44 h-2 rounded-full bg-[#E6E8EF]" />
+                  <div className="w-44 h-2 rounded-full bg-[#EAEAE6]" />
                   <div className="flex gap-2 pt-1">
                     <span className="h-7 px-3.5 rounded-[8px] bg-[#6557E8] text-white text-[11px] font-medium inline-flex items-center">
                       Start Building
                     </span>
-                    <span className="h-7 px-3.5 rounded-[8px] border border-[#E6E8EF] text-[#171923] text-[11px] font-medium inline-flex items-center">
+                    <span className="h-7 px-3.5 rounded-[8px] border border-[#EAEAE6] text-[#1A1C1E] text-[11px] font-medium inline-flex items-center">
                       Read Spec
                     </span>
                   </div>
@@ -171,10 +171,10 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                   exit={{ opacity: 0 }}
                   className="grid grid-cols-1 sm:grid-cols-[1.25fr_0.75fr] gap-3 items-center"
                 >
-                  <div className="rounded-xl bg-[#F7F8FC] border border-[#E6E8EF] p-3.5">
-                    <div className="flex justify-between text-[11px] font-semibold text-[#171923] mb-2">
+                  <div className="rounded-xl bg-[#F9F9F8] border border-[#EAEAE6] p-3.5">
+                    <div className="flex justify-between text-[11px] font-semibold text-[#1A1C1E] mb-2">
                       <span>MRR Growth</span>
-                      <span className="text-[#17865B] font-mono">+24.8%</span>
+                      <span className="text-[#2F7A5D] font-mono">+24.8%</span>
                     </div>
                     <div className="h-24 flex items-end gap-2 pt-2">
                       {[34, 48, 42, 64, 58, 76, 92].map((h, i) => (
@@ -189,12 +189,12 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                       ))}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#F7F8FC] border border-[#E6E8EF] p-3.5 flex flex-col items-center gap-2">
+                  <div className="rounded-xl bg-[#F9F9F8] border border-[#EAEAE6] p-3.5 flex flex-col items-center gap-2">
                     <svg viewBox="0 0 80 80" className="w-16 h-16 -rotate-90" aria-hidden="true">
-                      <circle cx="40" cy="40" r="28" fill="none" stroke="#E6E8EF" strokeWidth="10" />
+                      <circle cx="40" cy="40" r="28" fill="none" stroke="#EAEAE6" strokeWidth="10" />
                       <circle cx="40" cy="40" r="28" fill="none" stroke="#6557E8" strokeWidth="10" strokeDasharray="138 180" strokeLinecap="round" />
                     </svg>
-                    <span className="text-[12px] font-semibold text-[#171923] vp-tabular">78% Allocated</span>
+                    <span className="text-[12px] font-semibold text-[#1A1C1E] vp-tabular">78% Allocated</span>
                   </div>
                 </motion.div>
               )}
@@ -205,11 +205,11 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="max-w-[280px] mx-auto w-full rounded-xl border border-[#E6E8EF] p-4 flex flex-col gap-2.5"
+                  className="max-w-[280px] mx-auto w-full rounded-xl border border-[#EAEAE6] p-4 flex flex-col gap-2.5"
                 >
-                  <div className="text-[13px] font-semibold text-[#171923] text-center">Sign in with Passkey</div>
-                  <div className="h-8 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF]" />
-                  <div className="h-8 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF]" />
+                  <div className="text-[13px] font-semibold text-[#1A1C1E] text-center">Sign in with Passkey</div>
+                  <div className="h-8 rounded-lg bg-[#F9F9F8] border border-[#EAEAE6]" />
+                  <div className="h-8 rounded-lg bg-[#F9F9F8] border border-[#EAEAE6]" />
                   <div className="h-8 rounded-lg bg-[#6557E8] text-white text-[11px] font-medium flex items-center justify-center">
                     Continue Securely
                   </div>
@@ -224,9 +224,9 @@ export const VisualCraftShowcase: React.FC<BandNavProps> = ({ onEnterStudio }) =
                   exit={{ opacity: 0 }}
                   className="flex flex-col gap-2.5"
                 >
-                  <div className="p-3 rounded-xl bg-[#F7F8FC] border border-[#E6E8EF] flex items-center justify-between">
-                    <span className="text-[12px] font-medium text-[#171923]">Export Personal Data (JSON)</span>
-                    <span className="text-[10.5px] px-2 py-0.5 rounded-md bg-white border border-[#E6E8EF] text-[#515466]">Ready</span>
+                  <div className="p-3 rounded-xl bg-[#F9F9F8] border border-[#EAEAE6] flex items-center justify-between">
+                    <span className="text-[12px] font-medium text-[#1A1C1E]">Export Personal Data (JSON)</span>
+                    <span className="text-[10.5px] px-2 py-0.5 rounded-md bg-white border border-[#EAEAE6] text-[#5A5E63]">Ready</span>
                   </div>
                   <div className="p-3 rounded-xl border border-[#C33D4D]/35 bg-red-500/[0.04] flex items-center justify-between gap-2">
                     <span className="text-[12px] font-semibold text-[#C33D4D]">Permanent Account Deletion</span>
@@ -253,7 +253,7 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-[#F7F8FC] border-y border-[#E6E8EF]"
+      className="bg-[#F9F9F8] border-y border-[#EAEAE6]"
     >
       <div className="max-w-[1140px] mx-auto px-6 py-16 flex flex-col gap-9">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -261,17 +261,17 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
             <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#6557E8]">
               02 · Experience Studio &amp; Motion Lab v2
             </span>
-            <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#171923] mt-1">
+            <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#1A1C1E] mt-1">
               Tactile motion, backed by HCI science.
             </h2>
-            <p className="text-[14.5px] text-[#515466] mt-2 leading-relaxed">
+            <p className="text-[14.5px] text-[#5A5E63] mt-2 leading-relaxed">
               Play with live micro-interactions right here — then calibrate custom cubic-bezier curves, 9 HCI laws, and all 10 named signature animations inside Motion Lab.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onEnterStudio('experience')}
-            className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[#171923] text-[12.5px] font-medium transition-colors"
+            className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-white border border-[#EAEAE6] hover:border-[#6557E8] text-[#1A1C1E] text-[12.5px] font-medium transition-colors"
           >
             Open Motion Lab <ArrowRight size={13.5} />
           </button>
@@ -287,7 +287,7 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
               setMag({ x: Math.max(-14, Math.min(14, dx)), y: Math.max(-10, Math.min(10, dy)) });
             }}
             onMouseLeave={() => setMag({ x: 0, y: 0 })}
-            className="rounded-[20px] bg-white border border-[#E6E8EF] p-6 flex flex-col gap-4 min-h-[200px]"
+            className="rounded-[20px] bg-white border border-[#EAEAE6] p-6 flex flex-col gap-4 min-h-[200px]"
           >
             <div className="flex-1 flex items-center justify-center">
               <button
@@ -303,8 +303,8 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
               </button>
             </div>
             <div>
-              <div className="text-[13px] font-semibold text-[#171923]">Cursor Proximity Pull</div>
-              <div className="text-[11.5px] text-[#818597] mt-0.5">Move your pointer around the card to feel the spring snap-back.</div>
+              <div className="text-[13px] font-semibold text-[#1A1C1E]">Cursor Proximity Pull</div>
+              <div className="text-[11.5px] text-[#8B8F96] mt-0.5">Move your pointer around the card to feel the spring snap-back.</div>
             </div>
           </div>
 
@@ -317,7 +317,7 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
               setTilt({ rx: -py * 14, ry: px * 14 });
             }}
             onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-            className="rounded-[20px] bg-white border border-[#E6E8EF] p-6 flex flex-col gap-4 min-h-[200px]"
+            className="rounded-[20px] bg-white border border-[#EAEAE6] p-6 flex flex-col gap-4 min-h-[200px]"
             style={{ perspective: 520 }}
           >
             <div className="flex-1 flex items-center justify-center">
@@ -326,23 +326,23 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
                   transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                   transition: tilt.rx === 0 ? 'transform 260ms ease' : 'transform 60ms linear',
                 }}
-                className="w-44 h-24 rounded-2xl bg-[#171923] text-white p-4 flex flex-col justify-between shadow-lg"
+                className="w-44 h-24 rounded-2xl bg-[#1A1C1E] text-white p-4 flex flex-col justify-between shadow-lg"
               >
                 <span className="font-mono text-[10px] text-[#B7ACFF]">3D Tilt Surface</span>
                 <span className="text-[13px] font-semibold">VYRA · 94/100 HCI</span>
               </div>
             </div>
             <div>
-              <div className="text-[13px] font-semibold text-[#171923]">Perspective Lean</div>
-              <div className="text-[11.5px] text-[#818597] mt-0.5">Capped safely under 8° with instant reduced-motion fallback.</div>
+              <div className="text-[13px] font-semibold text-[#1A1C1E]">Perspective Lean</div>
+              <div className="text-[11.5px] text-[#8B8F96] mt-0.5">Capped safely under 8° with instant reduced-motion fallback.</div>
             </div>
           </div>
 
           {/* Transition Curve */}
-          <div className="rounded-[20px] bg-white border border-[#E6E8EF] p-6 flex flex-col gap-4 min-h-[200px]">
+          <div className="rounded-[20px] bg-white border border-[#EAEAE6] p-6 flex flex-col gap-4 min-h-[200px]">
             <div className="flex-1 flex items-center justify-center">
               <svg viewBox="0 0 120 72" className="w-36 h-20" role="img" aria-label="VYRA fluid cubic-bezier curve">
-                <line x1="12" y1="62" x2="108" y2="10" stroke="#E6E8EF" strokeDasharray="3 3" strokeWidth="1.2" />
+                <line x1="12" y1="62" x2="108" y2="10" stroke="#EAEAE6" strokeDasharray="3 3" strokeWidth="1.2" />
                 <line x1="12" y1="62" x2="34" y2="10" stroke="#B7ACFF" strokeWidth="1.2" />
                 <line x1="108" y1="10" x2="46" y2="10" stroke="#B7ACFF" strokeWidth="1.2" />
                 <path d="M 12 62 C 34 10, 46 10, 108 10" fill="none" stroke="#6557E8" strokeWidth="3" strokeLinecap="round" />
@@ -351,7 +351,7 @@ export const TactileMotionShowcase: React.FC<BandNavProps> = ({ onEnterStudio })
               </svg>
             </div>
             <div>
-              <div className="text-[13px] font-semibold text-[#171923]">Custom Bezier Builder</div>
+              <div className="text-[13px] font-semibold text-[#1A1C1E]">Custom Bezier Builder</div>
               <div className="text-[11.5px] font-mono text-[#6557E8] mt-0.5">cubic-bezier(0.22, 1, 0.36, 1)</div>
             </div>
           </div>
@@ -374,10 +374,10 @@ export const ComplianceShieldShowcase: React.FC<BandNavProps> = ({ onEnterStudio
       <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#6557E8]">
         03 · Systems &amp; Stack
       </span>
-      <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#171923] mt-1">
+      <h2 className="text-[32px] font-semibold tracking-[-0.028em] leading-[1.12] text-[#1A1C1E] mt-1">
         Ship safe by default. Never miss a legal or security gate.
       </h2>
-      <p className="text-[14.5px] text-[#515466] mt-2 leading-relaxed">
+      <p className="text-[14.5px] text-[#5A5E63] mt-2 leading-relaxed">
         AI assistants forget keyboard accessibility, privacy disclosures, and real account deletion. VYRA bakes them directly into your schema, prompt, and CLI CI gate.
       </p>
     </div>
@@ -410,16 +410,16 @@ export const ComplianceShieldShowcase: React.FC<BandNavProps> = ({ onEnterStudio
         return (
           <div
             key={c.title}
-            className="rounded-[20px] bg-white border border-[#E6E8EF] p-6 flex flex-col gap-3"
+            className="rounded-[20px] bg-white border border-[#EAEAE6] p-6 flex flex-col gap-3"
           >
             <span className="w-9 h-9 rounded-xl bg-[#F5F3FF] text-[#6557E8] flex items-center justify-center">
               <Icon size={17} />
             </span>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
               {c.label}
             </div>
-            <h3 className="text-[16px] font-semibold text-[#171923]">{c.title}</h3>
-            <p className="text-[13px] text-[#515466] leading-relaxed">{c.desc}</p>
+            <h3 className="text-[16px] font-semibold text-[#1A1C1E]">{c.title}</h3>
+            <p className="text-[13px] text-[#5A5E63] leading-relaxed">{c.desc}</p>
             <span className="mt-auto pt-2 font-mono text-[10.5px] text-[#6557E8]">{c.tag}</span>
           </div>
         );
@@ -430,7 +430,7 @@ export const ComplianceShieldShowcase: React.FC<BandNavProps> = ({ onEnterStudio
       <button
         type="button"
         onClick={() => onEnterStudio('architecture')}
-        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-[#171923] hover:bg-[#26293A] text-white text-[12.5px] font-medium transition-colors"
+        className="h-9 px-4 inline-flex items-center gap-1.5 rounded-[9px] bg-[#1A1C1E] hover:bg-[#26293A] text-white text-[12.5px] font-medium transition-colors"
       >
         Inspect Compliance &amp; Hardening <ArrowRight size={13.5} />
       </button>
@@ -449,11 +449,11 @@ export const PlaybookAndDesktopShowcase: React.FC<BandNavProps> = ({ onEnterStud
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="bg-[#F7F8FC] border-y border-[#E6E8EF]"
+      className="bg-[#F9F9F8] border-y border-[#EAEAE6]"
     >
       <div className="max-w-[1140px] mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
         {/* Left: 3-Stage Playbook */}
-        <div className="rounded-[24px] bg-white border border-[#E6E8EF] p-6 sm:p-7 flex flex-col gap-4">
+        <div className="rounded-[24px] bg-white border border-[#EAEAE6] p-6 sm:p-7 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-[#6557E8]">
               <Sparkles size={13} /> 3-Stage AI Playbook
@@ -462,7 +462,7 @@ export const PlaybookAndDesktopShowcase: React.FC<BandNavProps> = ({ onEnterStud
               Take inspiration, don&apos;t copy
             </span>
           </div>
-          <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-[#171923]">
+          <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-[#1A1C1E]">
             Three focused prompts instead of one messy wall of text.
           </h3>
 
@@ -477,18 +477,18 @@ export const PlaybookAndDesktopShowcase: React.FC<BandNavProps> = ({ onEnterStud
                   className={`text-left p-3.5 rounded-xl border transition-all ${
                     active
                       ? 'bg-[#F5F3FF] border-[#6557E8]/50'
-                      : 'bg-[#F7F8FC] border-[#E6E8EF] hover:border-[#CFD4E0]'
+                      : 'bg-[#F9F9F8] border-[#EAEAE6] hover:border-[#CFD4E0]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-semibold text-[#171923]">
+                    <span className="text-[13px] font-semibold text-[#1A1C1E]">
                       <span className="font-mono text-[#6557E8] mr-2">{item.id}</span>
                       {item.title}
                     </span>
-                    <code className="font-mono text-[10px] text-[#818597]">{item.file}</code>
+                    <code className="font-mono text-[10px] text-[#8B8F96]">{item.file}</code>
                   </div>
                   {active && (
-                    <p className="text-[12px] text-[#515466] mt-1.5 leading-relaxed">
+                    <p className="text-[12px] text-[#5A5E63] mt-1.5 leading-relaxed">
                       {item.summary}
                     </p>
                   )}
@@ -498,7 +498,7 @@ export const PlaybookAndDesktopShowcase: React.FC<BandNavProps> = ({ onEnterStud
           </div>
 
           <div className="mt-auto pt-2 flex items-center justify-between gap-3">
-            <span className="font-mono text-[11px] text-[#818597]">
+            <span className="font-mono text-[11px] text-[#8B8F96]">
               Active: prompts/{currentPb.file}
             </span>
             <button
@@ -512,7 +512,7 @@ export const PlaybookAndDesktopShowcase: React.FC<BandNavProps> = ({ onEnterStud
         </div>
 
         {/* Right: Electron Desktop + CLI */}
-        <div className="rounded-[24px] bg-[#171923] border border-[#26293A] p-6 sm:p-7 text-white flex flex-col gap-5">
+        <div className="rounded-[24px] bg-[#1A1C1E] border border-[#26293A] p-6 sm:p-7 text-white flex flex-col gap-5">
           <div className="flex items-center justify-between text-[11px] font-mono text-[#B7ACFF]">
             <span className="inline-flex items-center gap-1.5">
               <Terminal size={13} /> Desktop App &amp; Zero-Dep CLI
@@ -581,12 +581,12 @@ export const LandingFaqSection: React.FC = () => {
         <span className="text-[11px] font-semibold uppercase tracking-[0.07em] text-[#6557E8]">
           Frequently Asked Questions
         </span>
-        <h2 className="text-[30px] font-semibold tracking-[-0.025em] text-[#171923] mt-1">
+        <h2 className="text-[30px] font-semibold tracking-[-0.025em] text-[#1A1C1E] mt-1">
           Everything you need to know.
         </h2>
       </div>
 
-      <div className="rounded-[20px] bg-white border border-[#E6E8EF] divide-y divide-[#E6E8EF] overflow-hidden">
+      <div className="rounded-[20px] bg-white border border-[#EAEAE6] divide-y divide-[#EAEAE6] overflow-hidden">
         {FAQ_ITEMS.map((item, idx) => {
           const open = openIdx === idx;
           return (
@@ -595,12 +595,12 @@ export const LandingFaqSection: React.FC = () => {
                 type="button"
                 aria-expanded={open}
                 onClick={() => setOpenIdx(open ? null : idx)}
-                className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F7F8FC] transition-colors"
+                className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F9F9F8] transition-colors"
               >
-                <span className="text-[14px] font-semibold text-[#171923]">{item.q}</span>
+                <span className="text-[14px] font-semibold text-[#1A1C1E]">{item.q}</span>
                 <ChevronDown
                   size={16}
-                  className={`text-[#818597] shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-[#6557E8]' : ''}`}
+                  className={`text-[#8B8F96] shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-[#6557E8]' : ''}`}
                 />
               </button>
               <AnimatePresence initial={false}>
@@ -612,7 +612,7 @@ export const LandingFaqSection: React.FC = () => {
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="px-5 pb-4 text-[13px] text-[#515466] leading-[1.6]">
+                    <p className="px-5 pb-4 text-[13px] text-[#5A5E63] leading-[1.6]">
                       {item.a}
                     </p>
                   </motion.div>

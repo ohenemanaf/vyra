@@ -30,8 +30,8 @@ const ListEditor: React.FC<ListEditorProps> = ({
   return (
     <div className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-[12.5px] font-semibold text-[#171923]">{label}</span>
-        <span className="text-[10.5px] font-mono text-[#818597] vp-tabular">{items.length}</span>
+        <span className="text-[12.5px] font-semibold text-[#1A1C1E]">{label}</span>
+        <span className="text-[10.5px] font-mono text-[#8B8F96] vp-tabular">{items.length}</span>
       </div>
       <div className="flex gap-2">
         <input
@@ -44,13 +44,13 @@ const ListEditor: React.FC<ListEditorProps> = ({
             }
           }}
           placeholder={placeholder}
-          className="flex-1 h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+          className="flex-1 h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
         />
         <button
           type="button"
           disabled={!draft.trim()}
           onClick={submit}
-          className="h-8 px-2.5 rounded-lg bg-[#171923] text-white text-[11.5px] font-medium inline-flex items-center gap-1 disabled:opacity-40"
+          className="h-8 px-2.5 rounded-lg bg-[#1A1C1E] text-white text-[11.5px] font-medium inline-flex items-center gap-1 disabled:opacity-40"
         >
           <Plus size={12} /> Add
         </button>
@@ -60,14 +60,14 @@ const ListEditor: React.FC<ListEditorProps> = ({
           {items.map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F8FC] border border-black/[0.06] text-[11.5px] text-[#171923]"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F9F9F8] border border-black/[0.06] text-[11.5px] text-[#1A1C1E]"
             >
               <span>{item}</span>
               <button
                 type="button"
                 aria-label={`Remove ${item}`}
                 onClick={() => onRemove(idx)}
-                className="text-[#818597] hover:text-red-600"
+                className="text-[#8B8F96] hover:text-red-600"
               >
                 <X size={11} />
               </button>
@@ -119,7 +119,7 @@ export const ProjectContextBuilder: React.FC = () => {
     <div className="max-w-[920px] mx-auto flex flex-col gap-4 pb-6">
       <div className="rounded-2xl bg-white border border-black/[0.08] p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="md:col-span-2">
-          <label className="block text-[12px] font-semibold text-[#171923] mb-1">
+          <label className="block text-[12px] font-semibold text-[#1A1C1E] mb-1">
             Problem Statement
           </label>
           <textarea
@@ -129,24 +129,24 @@ export const ProjectContextBuilder: React.FC = () => {
               updateProjectDetails({ metadata: { problemStatement: e.target.value } })
             }
             placeholder="What concrete problem does this product solve, and why does it matter?"
-            className="w-full px-3 py-2 text-[12.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg resize-none"
+            className="w-full px-3 py-2 text-[12.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg resize-none"
           />
         </div>
 
         <div>
-          <label className="block text-[12px] font-semibold text-[#171923] mb-1">
+          <label className="block text-[12px] font-semibold text-[#1A1C1E] mb-1">
             Primary Goals
           </label>
           <input
             value={meta.goals}
             onChange={(e) => updateProjectDetails({ metadata: { goals: e.target.value } })}
             placeholder="Measurable outcomes or launch milestones"
-            className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
         </div>
 
         <div>
-          <label className="block text-[12px] font-semibold text-[#171923] mb-1">
+          <label className="block text-[12px] font-semibold text-[#1A1C1E] mb-1">
             Technical Constraints
           </label>
           <input
@@ -155,7 +155,7 @@ export const ProjectContextBuilder: React.FC = () => {
               updateProjectDetails({ metadata: { technicalConstraints: e.target.value } })
             }
             placeholder="e.g., Must run offline, no external CDNs, strict TS"
-            className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
         </div>
       </div>

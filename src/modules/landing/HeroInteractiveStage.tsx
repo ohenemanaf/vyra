@@ -6,9 +6,9 @@ import { VyraLogo } from '@/components/VyraLogo';
 type StageTab = 'design' | 'define' | 'develop';
 
 const THEMES = [
+  { id: 'sage', label: 'Clearspace Sage', accent: '#2F7A5D', soft: '#F3F7F5', border: '#DCE8E2' },
   { id: 'violet', label: 'VYRA Violet', accent: '#6557E8', soft: '#F5F3FF', border: '#EDE9FE' },
-  { id: 'ink', label: 'Obsidian Ink', accent: '#171923', soft: '#F1F2F6', border: '#E2E4EC' },
-  { id: 'emerald', label: 'Emerald Mint', accent: '#17865B', soft: '#ECFDF5', border: '#D1FAE5' },
+  { id: 'ink', label: 'Charcoal Ink', accent: '#1A1C1E', soft: '#F2F2F0', border: '#E5E5E0' },
 ] as const;
 
 const DEV_TABS = [
@@ -50,7 +50,7 @@ const DEV_TABS = [
 
 export const HeroInteractiveStage: React.FC = () => {
   const [tab, setTab] = useState<StageTab>('design');
-  const [themeId, setThemeId] = useState<(typeof THEMES)[number]['id']>('violet');
+  const [themeId, setThemeId] = useState<(typeof THEMES)[number]['id']>('sage');
   const [devTab, setDevTab] = useState<(typeof DEV_TABS)[number]['id']>('cli');
 
   const theme = THEMES.find((t) => t.id === themeId) ?? THEMES[0];
@@ -72,15 +72,15 @@ export const HeroInteractiveStage: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="w-full max-w-[980px] mx-auto rounded-[24px] bg-white border border-[#E6E8EF] shadow-[0_24px_60px_rgba(23,25,35,0.08)] overflow-hidden"
+      className="w-full max-w-[980px] mx-auto rounded-[24px] bg-white border border-[#EAEAE6] shadow-[0_18px_50px_rgba(26,28,30,0.06)] overflow-hidden"
     >
       {/* Window Chrome */}
-      <div className="px-5 py-3.5 bg-[#F7F8FC] border-b border-[#E6E8EF] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 py-3.5 bg-[#F9F9F8] border-b border-[#EAEAE6] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E6E8EF]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E6E8EF]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E6E8EF]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EAEAE6]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EAEAE6]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EAEAE6]" />
           </div>
           <VyraLogo variant="full" size={20} />
         </div>
@@ -89,7 +89,7 @@ export const HeroInteractiveStage: React.FC = () => {
         <div
           role="tablist"
           aria-label="Preview VYRA workflow layer"
-          className="inline-flex p-1 rounded-full bg-white border border-[#E6E8EF] relative"
+          className="inline-flex p-1 rounded-full bg-white border border-[#EAEAE6] relative"
         >
           {tabs.map((item) => {
             const Icon = item.icon;
@@ -102,14 +102,14 @@ export const HeroInteractiveStage: React.FC = () => {
                 aria-selected={active}
                 onClick={() => setTab(item.id)}
                 className={`relative px-3.5 py-1.5 rounded-full text-[12px] font-medium inline-flex items-center gap-1.5 transition-colors z-10 ${
-                  active ? 'text-white' : 'text-[#515466] hover:text-[#171923]'
+                  active ? 'text-white' : 'text-[#5A5E63] hover:text-[#1A1C1E]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="vyra-hero-stage-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#171923] -z-10"
+                    className="absolute inset-0 rounded-full bg-[#1A1C1E] -z-10"
                   />
                 )}
                 <Icon size={12} />
@@ -120,8 +120,8 @@ export const HeroInteractiveStage: React.FC = () => {
           })}
         </div>
 
-        <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10.5px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-[#17865B] font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#17865B]" />
+        <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10.5px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-[#2F7A5D] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2F7A5D]" />
           Local · Offline
         </span>
       </div>
@@ -139,13 +139,13 @@ export const HeroInteractiveStage: React.FC = () => {
               className="grid grid-cols-1 md:grid-cols-[0.82fr_1.18fr] gap-5 items-center"
             >
               <div className="flex flex-col gap-3.5 text-left">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                   Live Token Propagation
                 </div>
-                <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#171923] leading-snug">
+                <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1A1C1E] leading-snug">
                   Switch one token. Watch every preview transform instantly.
                 </h3>
-                <p className="text-[13px] text-[#515466] leading-relaxed">
+                <p className="text-[13px] text-[#5A5E63] leading-relaxed">
                   Click a palette swatch below to preview how VYRA drives scoped components, charts, and WCAG contrast checks simultaneously.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -158,8 +158,8 @@ export const HeroInteractiveStage: React.FC = () => {
                         onClick={() => setThemeId(t.id)}
                         className={`h-8 px-3 rounded-full border text-[11.5px] font-medium inline-flex items-center gap-2 transition-all ${
                           active
-                            ? 'bg-white border-[#171923] text-[#171923] shadow-xs'
-                            : 'bg-[#F7F8FC] border-[#E6E8EF] text-[#515466] hover:border-[#CFD4E0]'
+                            ? 'bg-white border-[#1A1C1E] text-[#1A1C1E] shadow-xs'
+                            : 'bg-[#F9F9F8] border-[#EAEAE6] text-[#5A5E63] hover:border-[#CFD4E0]'
                         }`}
                       >
                         <span
@@ -177,18 +177,18 @@ export const HeroInteractiveStage: React.FC = () => {
                 className="rounded-2xl border p-4 sm:p-5 transition-colors duration-200"
                 style={{ backgroundColor: theme.soft, borderColor: theme.border }}
               >
-                <div className="rounded-xl bg-white border border-[#E6E8EF] p-4 shadow-xs flex flex-col gap-3.5">
+                <div className="rounded-xl bg-white border border-[#EAEAE6] p-4 shadow-xs flex flex-col gap-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
                         className="w-2.5 h-2.5 rounded-full transition-colors"
                         style={{ backgroundColor: theme.accent }}
                       />
-                      <span className="text-[12.5px] font-semibold text-[#171923]">
+                      <span className="text-[12.5px] font-semibold text-[#1A1C1E]">
                         Revenue Workspace
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-[#17865B] font-semibold">
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-[#2F7A5D] font-semibold">
                       17.5:1 AAA
                     </span>
                   </div>
@@ -201,10 +201,10 @@ export const HeroInteractiveStage: React.FC = () => {
                     ].map((kpi) => (
                       <div
                         key={kpi.k}
-                        className="rounded-lg bg-[#F7F8FC] border border-[#E6E8EF] p-2.5"
+                        className="rounded-lg bg-[#F9F9F8] border border-[#EAEAE6] p-2.5"
                       >
-                        <div className="text-[10px] text-[#818597]">{kpi.k}</div>
-                        <div className="text-[14px] font-semibold text-[#171923] vp-tabular mt-0.5">
+                        <div className="text-[10px] text-[#8B8F96]">{kpi.k}</div>
+                        <div className="text-[14px] font-semibold text-[#1A1C1E] vp-tabular mt-0.5">
                           {kpi.v}
                         </div>
                         <div
@@ -239,7 +239,7 @@ export const HeroInteractiveStage: React.FC = () => {
                   </svg>
 
                   <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="font-mono text-[10.5px] text-[#818597]">
+                    <span className="font-mono text-[10.5px] text-[#8B8F96]">
                       --vyra-primary: {theme.accent}
                     </span>
                     <span
@@ -263,9 +263,9 @@ export const HeroInteractiveStage: React.FC = () => {
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left"
             >
-              <div className="rounded-2xl bg-[#F7F8FC] border border-[#E6E8EF] p-4 flex flex-col gap-2.5">
+              <div className="rounded-2xl bg-[#F9F9F8] border border-[#EAEAE6] p-4 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[12px] font-semibold text-[#171923]">
+                  <span className="text-[12px] font-semibold text-[#1A1C1E]">
                     GDPR / CCPA Hard-Delete Cascade
                   </span>
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F5F3FF] text-[#6557E8]">
@@ -280,13 +280,13 @@ export const HeroInteractiveStage: React.FC = () => {
                 ].map((row) => (
                   <div
                     key={row.entity}
-                    className="px-3 py-2 rounded-xl bg-white border border-[#E6E8EF] flex items-center justify-between gap-2"
+                    className="px-3 py-2 rounded-xl bg-white border border-[#EAEAE6] flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="font-mono text-[12px] font-semibold text-[#171923]">
+                      <div className="font-mono text-[12px] font-semibold text-[#1A1C1E]">
                         {row.entity}
                       </div>
-                      <div className="font-mono text-[10px] text-[#818597] truncate">
+                      <div className="font-mono text-[10px] text-[#8B8F96] truncate">
                         {row.fields}
                       </div>
                     </div>
@@ -297,21 +297,21 @@ export const HeroInteractiveStage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="rounded-2xl bg-[#F7F8FC] border border-[#E6E8EF] p-4 flex flex-col justify-between gap-3">
+              <div className="rounded-2xl bg-[#F9F9F8] border border-[#EAEAE6] p-4 flex flex-col justify-between gap-3">
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#171923]">
-                      <ShieldCheck size={14} className="text-[#17865B]" />
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1A1C1E]">
+                      <ShieldCheck size={14} className="text-[#2F7A5D]" />
                       18-Point Production Gate
                     </span>
-                    <span className="font-mono text-[11px] font-semibold text-[#17865B]">
+                    <span className="font-mono text-[11px] font-semibold text-[#2F7A5D]">
                       18/18 Ready
                     </span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-black/[0.08] overflow-hidden mb-3">
-                    <div className="h-full w-full rounded-full bg-[#17865B]" />
+                    <div className="h-full w-full rounded-full bg-[#2F7A5D]" />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-[#515466]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-[#5A5E63]">
                     {[
                       'No leaked git secrets',
                       'Rate limiting active',
@@ -323,14 +323,22 @@ export const HeroInteractiveStage: React.FC = () => {
                       'Parameterized DB queries',
                     ].map((check) => (
                       <div key={check} className="flex items-center gap-1.5">
-                        <Check size={11.5} className="text-[#17865B] shrink-0" />
+                        <Check size={11.5} className="text-[#2F7A5D] shrink-0" />
                         <span>{check}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-                <div className="text-[11px] text-[#818597] pt-2 border-t border-[#E6E8EF]">
-                  Explicitly forbids copy-pasted privacy templates and profile-hiding soft deletes.
+                <div className="text-[11px] text-[#5A5E63] pt-2 border-t border-[#EAEAE6] flex items-center justify-between gap-3">
+                  <span>Clarity Readiness Streak</span>
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    {Array.from({ length: 16 }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`w-1.5 h-1.5 rounded-full ${i < 13 ? 'bg-[#2F7A5D]' : 'bg-[#E5E5E0]'}`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -343,7 +351,7 @@ export const HeroInteractiveStage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl bg-[#171923] border border-[#26293A] p-5 text-left text-white font-mono text-[12.5px] leading-[1.8]"
+              className="rounded-2xl bg-[#1A1C1E] border border-[#26293A] p-5 text-left text-white font-mono text-[12.5px] leading-[1.8]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/[0.08]">
                 <div className="inline-flex gap-1">

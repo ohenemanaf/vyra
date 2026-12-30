@@ -68,10 +68,10 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
       >
         <div className="px-5 py-4 border-b border-black/[0.07] flex items-center justify-between">
           <div>
-            <h2 id="new-project-title" className="text-[15px] font-semibold text-[#171923] tracking-[-0.015em]">
+            <h2 id="new-project-title" className="text-[15px] font-semibold text-[#1A1C1E] tracking-[-0.015em]">
               Create New Project
             </h2>
-            <p className="text-[12px] text-[#818597] mt-0.5">
+            <p className="text-[12px] text-[#8B8F96] mt-0.5">
               Stored locally in IndexedDB — zero cloud accounts required.
             </p>
           </div>
@@ -79,7 +79,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+            className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
           >
             <X size={15} />
           </button>
@@ -88,7 +88,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto studio-scrollbar p-5 flex flex-col gap-4">
           <div className="grid grid-cols-1 gap-3.5">
             <div>
-              <label htmlFor="np-name" className="block text-[12px] font-medium text-[#515466] mb-1">
+              <label htmlFor="np-name" className="block text-[12px] font-medium text-[#5A5E63] mb-1">
                 Project Name <span className="text-red-600">*</span>
               </label>
               <input
@@ -98,12 +98,12 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Atelier Design System"
-                className="w-full h-9 px-3 text-[13px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white"
+                className="w-full h-9 px-3 text-[13px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="np-desc" className="block text-[12px] font-medium text-[#515466] mb-1">
+              <label htmlFor="np-desc" className="block text-[12px] font-medium text-[#5A5E63] mb-1">
                 Description
               </label>
               <textarea
@@ -112,24 +112,24 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Briefly describe the product, mood, and core user flows…"
-                className="w-full px-3 py-2 text-[12.5px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white resize-none"
+                className="w-full px-3 py-2 text-[12.5px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white resize-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="np-stack" className="block text-[11.5px] font-medium text-[#515466] mb-1">
+                <label htmlFor="np-stack" className="block text-[11.5px] font-medium text-[#5A5E63] mb-1">
                   Target Stack
                 </label>
                 <input
                   id="np-stack"
                   value={targetStack}
                   onChange={(e) => setTargetStack(e.target.value)}
-                  className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
+                  className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
                 />
               </div>
               <div>
-                <label htmlFor="np-domain" className="block text-[11.5px] font-medium text-[#515466] mb-1">
+                <label htmlFor="np-domain" className="block text-[11.5px] font-medium text-[#5A5E63] mb-1">
                   Domain Blueprint
                 </label>
                 <select
@@ -141,7 +141,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                     const bp = APPLICATION_DOMAIN_BLUEPRINTS.find((b) => b.id === nextId);
                     if (bp) setDomain(bp.name);
                   }}
-                  className="w-full h-8 px-2 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
+                  className="w-full h-8 px-2 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
                 >
                   {APPLICATION_DOMAIN_BLUEPRINTS.map((bp) => (
                     <option key={bp.id} value={bp.id}>
@@ -153,7 +153,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
             </div>
 
             <div>
-              <label htmlFor="np-audience" className="block text-[11.5px] font-medium text-[#515466] mb-1">
+              <label htmlFor="np-audience" className="block text-[11.5px] font-medium text-[#5A5E63] mb-1">
                 Target Audience
               </label>
               <input
@@ -161,21 +161,21 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                 value={audience}
                 onChange={(e) => setAudience(e.target.value)}
                 placeholder="e.g., Independent creators, engineering teams"
-                className="w-full h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
+                className="w-full h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:bg-white"
               />
             </div>
           </div>
 
           <div className="pt-2 border-t border-black/[0.06]">
             <div className="flex items-center justify-between mb-2.5">
-              <span className="text-[12px] font-medium text-[#515466]">Starting Baseline</span>
+              <span className="text-[12px] font-medium text-[#5A5E63]">Starting Baseline</span>
               {savedConfigurations.length > 0 && (
                 <div className="inline-flex p-0.5 rounded-lg bg-black/[0.05] text-[11px]">
                   <button
                     type="button"
                     onClick={() => setStartMode('personality')}
                     className={`px-2.5 py-1 rounded-md transition-all ${
-                      startMode === 'personality' ? 'bg-white text-[#171923] font-medium shadow-xs' : 'text-[#515466]'
+                      startMode === 'personality' ? 'bg-white text-[#1A1C1E] font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     Personality
@@ -189,7 +189,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                       }
                     }}
                     className={`px-2.5 py-1 rounded-md transition-all ${
-                      startMode === 'config' ? 'bg-white text-[#171923] font-medium shadow-xs' : 'text-[#515466]'
+                      startMode === 'config' ? 'bg-white text-[#1A1C1E] font-medium shadow-xs' : 'text-[#5A5E63]'
                     }`}
                   >
                     Saved Config
@@ -214,7 +214,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[12px] font-semibold text-[#171923] truncate">
+                        <span className="text-[12px] font-semibold text-[#1A1C1E] truncate">
                           {preset.name}
                         </span>
                         <div className="flex -space-x-1 shrink-0">
@@ -229,7 +229,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                           )}
                         </div>
                       </div>
-                      <p className="text-[10.5px] text-[#818597] mt-0.5 truncate">
+                      <p className="text-[10.5px] text-[#8B8F96] mt-0.5 truncate">
                         {preset.tagline}
                       </p>
                     </button>
@@ -251,8 +251,8 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
                           : 'border-black/[0.08] hover:border-black/[0.16] bg-[#FAFAFC]'
                       }`}
                     >
-                      <div className="text-[12.5px] font-semibold text-[#171923]">{cfg.name}</div>
-                      <div className="text-[11px] text-[#818597] mt-0.5">{cfg.description}</div>
+                      <div className="text-[12.5px] font-semibold text-[#1A1C1E]">{cfg.name}</div>
+                      <div className="text-[11px] text-[#8B8F96] mt-0.5">{cfg.description}</div>
                     </button>
                   );
                 })}
@@ -264,7 +264,7 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({ open, onClose 
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-3.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F7F8FC] text-[12px] font-medium text-[#171923]"
+              className="h-8 px-3.5 rounded-lg border border-black/[0.1] bg-white hover:bg-[#F9F9F8] text-[12px] font-medium text-[#1A1C1E]"
             >
               Cancel
             </button>

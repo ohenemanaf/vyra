@@ -38,7 +38,7 @@ export const JourneyMapperPanel: React.FC = () => {
         onSubmit={handleAdd}
         className="rounded-2xl bg-white border border-black/[0.08] p-4 flex flex-col gap-3"
       >
-        <div className="text-[13px] font-semibold text-[#171923]">
+        <div className="text-[13px] font-semibold text-[#1A1C1E]">
           Add User Journey Step
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -46,26 +46,26 @@ export const JourneyMapperPanel: React.FC = () => {
             value={stage}
             onChange={(e) => setStage(e.target.value)}
             placeholder="Stage (e.g., Checkout Review)"
-            className="h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <input
             value={userAction}
             onChange={(e) => setUserAction(e.target.value)}
             placeholder="User Action (e.g., Confirms transfer details)"
-            className="h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <input
             value={systemFeedback}
             onChange={(e) => setSystemFeedback(e.target.value)}
             placeholder="System Feedback (e.g., Shows pending state & receipt)"
-            className="h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+            className="h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
           />
           <div className="flex gap-2">
             <input
               value={recoveryPath}
               onChange={(e) => setRecoveryPath(e.target.value)}
               placeholder="Failure / Recovery Path"
-              className="flex-1 h-8 px-2.5 text-[12px] bg-[#F7F8FC] border border-black/[0.1] rounded-lg"
+              className="flex-1 h-8 px-2.5 text-[12px] bg-[#F9F9F8] border border-black/[0.1] rounded-lg"
             />
             <button
               type="submit"
@@ -84,7 +84,7 @@ export const JourneyMapperPanel: React.FC = () => {
             key={st.id}
             className="rounded-2xl bg-white border border-black/[0.08] p-4 flex items-start gap-3.5"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#171923] text-white text-[11.5px] font-mono flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 rounded-lg bg-[#1A1C1E] text-white text-[11.5px] font-mono flex items-center justify-center shrink-0">
               {idx + 1}
             </div>
             <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-3 gap-3 text-[12px]">
@@ -92,21 +92,21 @@ export const JourneyMapperPanel: React.FC = () => {
                 <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#6557E8]">
                   {st.stage}
                 </div>
-                <p className="text-[#171923] font-medium mt-0.5 leading-snug">
+                <p className="text-[#1A1C1E] font-medium mt-0.5 leading-snug">
                   {st.userAction}
                 </p>
               </div>
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                   System Feedback
                 </div>
-                <p className="text-[#515466] mt-0.5 leading-snug">{st.systemFeedback}</p>
+                <p className="text-[#5A5E63] mt-0.5 leading-snug">{st.systemFeedback}</p>
               </div>
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#818597]">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#8B8F96]">
                   Error / Recovery
                 </div>
-                <p className="text-[#515466] mt-0.5 leading-snug">{st.recoveryPath}</p>
+                <p className="text-[#5A5E63] mt-0.5 leading-snug">{st.recoveryPath}</p>
               </div>
             </div>
             <div className="flex flex-col gap-0.5 shrink-0">
@@ -115,7 +115,7 @@ export const JourneyMapperPanel: React.FC = () => {
                 disabled={idx === 0}
                 onClick={() => moveJourneyStep(st.id, 'up')}
                 aria-label="Move step up"
-                className="p-1 rounded hover:bg-black/[0.06] text-[#515466] disabled:opacity-25"
+                className="p-1 rounded hover:bg-black/[0.06] text-[#5A5E63] disabled:opacity-25"
               >
                 <ArrowUp size={12} />
               </button>
@@ -124,7 +124,7 @@ export const JourneyMapperPanel: React.FC = () => {
                 disabled={idx === steps.length - 1}
                 onClick={() => moveJourneyStep(st.id, 'down')}
                 aria-label="Move step down"
-                className="p-1 rounded hover:bg-black/[0.06] text-[#515466] disabled:opacity-25"
+                className="p-1 rounded hover:bg-black/[0.06] text-[#5A5E63] disabled:opacity-25"
               >
                 <ArrowDown size={12} />
               </button>
@@ -132,7 +132,7 @@ export const JourneyMapperPanel: React.FC = () => {
                 type="button"
                 onClick={() => deleteJourneyStep(st.id)}
                 aria-label={`Delete step ${st.stage}`}
-                className="p-1 rounded hover:bg-red-500/10 hover:text-red-600 text-[#818597]"
+                className="p-1 rounded hover:bg-red-500/10 hover:text-red-600 text-[#8B8F96]"
               >
                 <Trash2 size={12} />
               </button>

@@ -50,7 +50,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
             <div className="px-5 py-3.5 border-b border-black/[0.07] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Keyboard size={15} className="text-[#6557E8]" />
-                <h2 id="shortcuts-title" className="text-[14px] font-semibold text-[#171923]">
+                <h2 id="shortcuts-title" className="text-[14px] font-semibold text-[#1A1C1E]">
                   Keyboard Shortcuts
                 </h2>
               </div>
@@ -58,7 +58,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
                 type="button"
                 onClick={onClose}
                 aria-label="Close shortcuts dialog"
-                className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#515466]"
+                className="w-7 h-7 rounded-lg hover:bg-black/[0.06] flex items-center justify-center text-[#5A5E63]"
               >
                 <X size={15} />
               </button>
@@ -67,16 +67,16 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
               {SHORTCUTS.map((s) => (
                 <div
                   key={s.keys}
-                  className="flex items-center justify-between gap-4 py-1.5 px-2 rounded-lg hover:bg-[#F7F8FC]"
+                  className="flex items-center justify-between gap-4 py-1.5 px-2 rounded-lg hover:bg-[#F9F9F8]"
                 >
-                  <span className="text-[12.5px] text-[#171923]">{s.action}</span>
-                  <kbd className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#F7F8FC] border border-black/[0.1] text-[#515466] shrink-0">
+                  <span className="text-[12.5px] text-[#1A1C1E]">{s.action}</span>
+                  <kbd className="font-mono text-[10.5px] px-2 py-0.5 rounded-md bg-[#F9F9F8] border border-black/[0.1] text-[#5A5E63] shrink-0">
                     {s.keys}
                   </kbd>
                 </div>
               ))}
             </div>
-            <div className="px-5 py-2.5 bg-[#FAFAFC] border-t border-black/[0.06] text-[11px] text-[#818597]">
+            <div className="px-5 py-2.5 bg-[#FAFAFC] border-t border-black/[0.06] text-[11px] text-[#8B8F96]">
               Designed for keyboard-first control &amp; rapid recognition over recall.
             </div>
           </motion.div>

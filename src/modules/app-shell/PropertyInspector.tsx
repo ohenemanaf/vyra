@@ -25,12 +25,12 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
         <div className="flex items-start justify-between gap-2 pb-3 border-b border-black/[0.07]">
           <div className="min-w-0">
             {title && (
-              <h3 className="text-[13px] font-semibold text-[#171923] tracking-[-0.01em] truncate">
+              <h3 className="text-[13px] font-semibold text-[#1A1C1E] tracking-[-0.01em] truncate">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-[11.5px] text-[#818597] mt-0.5 leading-snug">
+              <p className="text-[11.5px] text-[#8B8F96] mt-0.5 leading-snug">
                 {subtitle}
               </p>
             )}
@@ -40,7 +40,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
               type="button"
               onClick={onReset}
               title="Reset to defaults"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#515466] hover:text-[#171923] px-2 py-1 rounded-md hover:bg-black/[0.05] transition-colors shrink-0"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5A5E63] hover:text-[#1A1C1E] px-2 py-1 rounded-md hover:bg-black/[0.05] transition-colors shrink-0"
             >
               <RotateCcw size={11} />
               Reset
@@ -50,7 +50,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
       )}
 
       {schema.length === 0 ? (
-        <p className="text-[12px] text-[#818597]">
+        <p className="text-[12px] text-[#8B8F96]">
           No configurable properties for this variant.
         </p>
       ) : (
@@ -61,7 +61,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
             if (control.type === 'text') {
               return (
                 <div key={control.key} className="flex flex-col gap-1.5">
-                  <label className="text-[11.5px] font-medium text-[#515466]">
+                  <label className="text-[11.5px] font-medium text-[#5A5E63]">
                     {control.label}
                   </label>
                   <input
@@ -69,7 +69,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                     value={typeof currentValue === 'string' ? currentValue : ''}
                     placeholder={control.placeholder}
                     onChange={(e) => onChange(control.key, e.target.value)}
-                    className="w-full h-8 px-2.5 text-[12.5px] text-[#171923] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white transition-all"
+                    className="w-full h-8 px-2.5 text-[12.5px] text-[#1A1C1E] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25 focus:border-[#6557E8] focus:bg-white transition-all"
                   />
                 </div>
               );
@@ -82,7 +82,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                   key={control.key}
                   className="flex items-center justify-between gap-3 py-0.5 cursor-pointer select-none"
                 >
-                  <span className="text-[12px] font-medium text-[#171923]">
+                  <span className="text-[12px] font-medium text-[#1A1C1E]">
                     {control.label}
                   </span>
                   <button
@@ -108,10 +108,10 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
               return (
                 <div key={control.key} className="flex flex-col gap-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11.5px] font-medium text-[#515466]">
+                    <span className="text-[11.5px] font-medium text-[#5A5E63]">
                       {control.label}
                     </span>
-                    <span className="text-[11.5px] font-medium text-[#171923] vp-tabular font-mono">
+                    <span className="text-[11.5px] font-medium text-[#1A1C1E] vp-tabular font-mono">
                       {numVal}
                       {control.unit ?? ''}
                     </span>
@@ -133,7 +133,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
               const val = String(currentValue);
               return (
                 <div key={control.key} className="flex flex-col gap-1.5">
-                  <span className="text-[11.5px] font-medium text-[#515466]">
+                  <span className="text-[11.5px] font-medium text-[#5A5E63]">
                     {control.label}
                   </span>
                   <div className="grid auto-cols-fr grid-flow-col p-0.5 rounded-lg bg-black/[0.05] border border-black/[0.05]">
@@ -146,8 +146,8 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                           onClick={() => onChange(control.key, opt.value)}
                           className={`text-[11.5px] py-1 px-2 rounded-md transition-all truncate ${
                             active
-                              ? 'bg-white text-[#171923] font-medium shadow-xs'
-                              : 'text-[#515466] hover:text-[#171923]'
+                              ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                              : 'text-[#5A5E63] hover:text-[#1A1C1E]'
                           }`}
                         >
                           {opt.label}
@@ -162,13 +162,13 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
             if (control.type === 'select') {
               return (
                 <div key={control.key} className="flex flex-col gap-1.5">
-                  <label className="text-[11.5px] font-medium text-[#515466]">
+                  <label className="text-[11.5px] font-medium text-[#5A5E63]">
                     {control.label}
                   </label>
                   <select
                     value={String(currentValue)}
                     onChange={(e) => onChange(control.key, e.target.value)}
-                    className="w-full h-8 px-2 text-[12px] text-[#171923] bg-[#F7F8FC] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
+                    className="w-full h-8 px-2 text-[12px] text-[#1A1C1E] bg-[#F9F9F8] border border-black/[0.1] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6557E8]/25"
                   >
                     {control.options.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -184,7 +184,7 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
             const activeTone = String(currentValue);
             return (
               <div key={control.key} className="flex flex-col gap-1.5">
-                <span className="text-[11.5px] font-medium text-[#515466]">
+                <span className="text-[11.5px] font-medium text-[#5A5E63]">
                   {control.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -197,8 +197,8 @@ export const PropertyInspector: React.FC<PropertyInspectorProps> = ({
                         onClick={() => onChange(control.key, opt.value)}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all ${
                           active
-                            ? 'bg-white border-[#6557E8] text-[#171923] shadow-xs'
-                            : 'bg-[#F7F8FC] border-black/[0.08] text-[#515466] hover:border-black/[0.16]'
+                            ? 'bg-white border-[#6557E8] text-[#1A1C1E] shadow-xs'
+                            : 'bg-[#F9F9F8] border-black/[0.08] text-[#5A5E63] hover:border-black/[0.16]'
                         }`}
                       >
                         <span
