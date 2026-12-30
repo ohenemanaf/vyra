@@ -9,6 +9,7 @@ import {
   buildImplementationTasksMd,
   buildTokensCss,
   createStarterConfig,
+  PRODUCTION_CHECK_KEYS,
   validateVyraConfig,
   VYRA_VERSION,
 } from '../core.mjs';
@@ -107,6 +108,30 @@ describe('VYRA CLI Core & Commands', () => {
       );
       expect(previewOut).toContain('Demo App');
       expect(previewOut).toContain('Ready');
+
+      // --production fails on starter config (6 checks intentionally unchecked)
+      expect(() =>
+        execFileSync(
+          process.execPath,
+          [CLI_ENTRY, 'validate', '--config', configFile, '--production'],
+          { encoding: 'utf8' },
+        ),
+      ).toThrow();
+
+      // Enable all 18 checks and verify --production exits 0 cleanly
+      const loaded = JSON.parse(fs.readFileSync(configFile, 'utf8'));
+      for (const item of PRODUCTION_CHECK_KEYS) {
+        loaded.complianceConfig.productionHardening[item.id] = true;
+      }
+      fs.writeFileSync(configFile, JSON.stringify(loaded, null, 2), 'utf8');
+
+      const prodOkOut = execFileSync(
+        process.execPath,
+        [CLI_ENTRY, 'validate', '--config', configFile, '--production'],
+        { encoding: 'utf8' },
+      );
+      expect(prodOkOut).toContain('Hardening 18/18');
+      expect(prodOkOut).toContain('Configuration is clean');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

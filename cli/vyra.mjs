@@ -80,6 +80,7 @@ function printHelp() {
   console.log(`    --format <type>    Export format: spec | claude-md | cursorrules | tasks | tokens`);
   console.log(`    --out <path>       Write exported content to a file instead of stdout`);
   console.log(`    --force            Overwrite existing files during init`);
+  console.log(`    --production       Run strict 18-point production & legal compliance gate (with validate)`);
   console.log(`    --studio           Launch the local VYRA web studio (with preview)`);
   console.log(`    -h, --help         Show this help message`);
   console.log(`    -v, --version      Show version number`);
@@ -88,6 +89,7 @@ function printHelp() {
   console.log(`    ${c.dim('$')} npx vyra init --name "Meridian App"`);
   console.log(`    ${c.dim('$')} npx vyra init --config ./vyra.json --dir ./my-project`);
   console.log(`    ${c.dim('$')} npx vyra validate --config ./vyra.json`);
+  console.log(`    ${c.dim('$')} npx vyra validate --config ./vyra.json --production`);
   console.log(`    ${c.dim('$')} npx vyra export --config ./vyra.json --format claude-md --out ./CLAUDE.md`);
   console.log('');
 }
@@ -136,12 +138,13 @@ function main() {
     if (command === 'validate') {
       printBanner();
       const cfgPath = typeof flags.config === 'string' ? flags.config : './vyra.json';
+      const isProd = Boolean(flags.production);
       const { config, path: resolved } = loadVyraConfig(cfgPath);
-      const report = validateVyraConfig(config);
+      const report = validateVyraConfig(config, { production: isProd });
 
-      console.log(`  ${c.bold('Auditing:')} ${resolved}`);
+      console.log(`  ${c.bold('Auditing:')} ${resolved}${isProd ? ` ${c.violet('[PRODUCTION GATE]')}` : ''}`);
       console.log(
-        `  ${c.dim(`Contrast: primary ${report.contrast.primaryRatio}:1 · accent ${report.contrast.accentRatio}:1 | ${report.summary.componentCount} components · ${report.summary.entityCount} entities · ${report.summary.endpointCount} endpoints`)}`,
+        `  ${c.dim(`Contrast: primary ${report.contrast.primaryRatio}:1 · accent ${report.contrast.accentRatio}:1 | ${report.summary.componentCount} components · ${report.summary.entityCount} entities · ${report.summary.endpointCount} endpoints${isProd ? ` | Hardening ${report.summary.productionPassed}/${report.summary.productionTotal}` : ''}`)}`,
       );
       console.log('');
 

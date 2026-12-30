@@ -4,12 +4,14 @@ import type {
   ApplicationDomainId,
   ArchitectureConfig,
   ColorPaletteTokens,
+  ComplianceConfig,
   ComponentCategory,
   CustomPaletteRecord,
   DesignIdentity,
   ExperienceConfig,
   LayoutConfig,
   NonNavCategory,
+  ProductionCheckId,
   ProjectMetadata,
   ProjectRecord,
   PromptHistoryRecord,
@@ -20,6 +22,7 @@ import type {
   ShadowConfig,
   SpacingConfig,
   StudioSection,
+  SubprocessorRecord,
   TypographyConfig,
   UserJourneyStep,
   ValidationIssue,
@@ -36,6 +39,8 @@ import {
   DEFAULT_EXPERIENCE_CONFIG,
   getDomainBlueprint,
   normalizeProjectRecord,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
 } from '@/modules/architecture-engine';
 import {
   getCategoryMeta,
@@ -128,6 +133,12 @@ interface StudioState {
   moveJourneyStep: (stepId: string, direction: 'up' | 'down') => void;
   importProjectJson: (rawJson: string) => Promise<{ ok: boolean; error?: string }>;
   updateArchitectureConfig: (patch: Partial<ArchitectureConfig>) => void;
+  updateComplianceConfig: (patch: Partial<ComplianceConfig>) => void;
+  toggleProductionCheck: (id: ProductionCheckId) => void;
+  enableAllProductionChecks: () => void;
+  addSubprocessor: (sub: Omit<SubprocessorRecord, 'id'>) => void;
+  toggleSubprocessorDisclosed: (id: string) => void;
+  deleteSubprocessor: (id: string) => void;
   applyDomainBlueprint: (domainId: ApplicationDomainId, includeComponents?: boolean) => void;
   applySecurityBaseline: () => void;
   addSchemaEntity: (name: string, description: string) => void;
@@ -1149,6 +1160,105 @@ export const useStudioStore = create<StudioState>((set, get) => {
         checklistOverrides: {},
       }));
       get().showToast('Reset checklist overrides');
+    },
+
+    updateComplianceConfig: (patch) => {
+      mutateActiveProject((p) => ({
+        ...p,
+        complianceConfig: {
+          ...resolveComplianceConfig(p),
+          ...patch,
+        },
+      }));
+    },
+
+    toggleProductionCheck: (id) => {
+      mutateActiveProject((p) => {
+        const curr = resolveComplianceConfig(p);
+        return {
+          ...p,
+          complianceConfig: {
+            ...curr,
+            productionHardening: {
+              ...curr.productionHardening,
+              [id]: !curr.productionHardening[id],
+            },
+          },
+        };
+      });
+    },
+
+    enableAllProductionChecks: () => {
+      mutateActiveProject((p) => {
+        const curr = resolveComplianceConfig(p);
+        const allTrue = { ...curr.productionHardening };
+        for (const item of PRODUCTION_HARDENING_CHECKS) {
+          allTrue[item.id] = true;
+        }
+        return {
+          ...p,
+          complianceConfig: {
+            ...curr,
+            productionHardening: allTrue,
+          },
+        };
+      });
+      get().showToast('All 18 production hardening checks enabled');
+    },
+
+    addSubprocessor: (sub) => {
+      mutateActiveProject((p) => {
+        const curr = resolveComplianceConfig(p);
+        const exists = curr.subprocessors.some(
+          (s) => s.name.toLowerCase() === sub.name.trim().toLowerCase(),
+        );
+        if (exists) return p;
+        return {
+          ...p,
+          complianceConfig: {
+            ...curr,
+            subprocessors: [
+              ...curr.subprocessors,
+              {
+                ...sub,
+                id: createId('sub'),
+                name: sub.name.trim(),
+                purpose: sub.purpose.trim(),
+                dataCategories: sub.dataCategories.map((c) => c.trim()).filter(Boolean),
+              },
+            ],
+          },
+        };
+      });
+      get().showToast(`Added ${sub.name.trim()} to data-flow manifest`);
+    },
+
+    toggleSubprocessorDisclosed: (id) => {
+      mutateActiveProject((p) => {
+        const curr = resolveComplianceConfig(p);
+        return {
+          ...p,
+          complianceConfig: {
+            ...curr,
+            subprocessors: curr.subprocessors.map((s) =>
+              s.id === id ? { ...s, disclosedInPolicy: !s.disclosedInPolicy } : s,
+            ),
+          },
+        };
+      });
+    },
+
+    deleteSubprocessor: (id) => {
+      mutateActiveProject((p) => {
+        const curr = resolveComplianceConfig(p);
+        return {
+          ...p,
+          complianceConfig: {
+            ...curr,
+            subprocessors: curr.subprocessors.filter((s) => s.id !== id),
+          },
+        };
+      });
     },
 
     savePromptSnapshot: async (title) => {

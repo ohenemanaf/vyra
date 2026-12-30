@@ -5,21 +5,25 @@ import {
   CheckCircle2,
   Database,
   Layers,
+  Lock,
   Search,
   ShieldCheck,
   Webhook,
 } from 'lucide-react';
 import {
   APPLICATION_DOMAIN_BLUEPRINTS,
+  countEnabledProductionChecks,
   getDomainBlueprint,
+  resolveComplianceConfig,
   validateArchitectureProportionality,
 } from '@/modules/architecture-engine';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import type { ArchitectureConfig } from '@/types/schema';
 import { DatabaseSchemaPlanner } from './DatabaseSchemaPlanner';
 import { ApiContractPlanner } from './ApiContractPlanner';
+import { ComplianceSecurityPanel } from './ComplianceSecurityPanel';
 
-type ArchTab = 'stack' | 'schema' | 'api';
+type ArchTab = 'stack' | 'schema' | 'api' | 'compliance';
 
 export const ArchitectureStudioView: React.FC = () => {
   const project = useActiveProject();
@@ -50,6 +54,7 @@ export const ArchitectureStudioView: React.FC = () => {
 
   const arch = project.architectureConfig;
   const activeDomain = getDomainBlueprint(arch.domainId);
+  const hardeningDone = countEnabledProductionChecks(resolveComplianceConfig(project));
 
   const toggleSecurity = (key: keyof ArchitectureConfig['securityControls']) => {
     updateArchitectureConfig({
@@ -111,6 +116,7 @@ export const ArchitectureStudioView: React.FC = () => {
               ['stack', `Stack & Blueprints (${APPLICATION_DOMAIN_BLUEPRINTS.length})`, Layers],
               ['schema', `Database Schema (${arch.schemaEntities.length})`, Database],
               ['api', `API Contracts (${arch.apiEndpoints.length})`, Webhook],
+              ['compliance', `Compliance & Hardening (${hardeningDone}/18)`, Lock],
             ] as const
           ).map(([id, label, Icon]) => (
             <button
@@ -511,6 +517,7 @@ export const ArchitectureStudioView: React.FC = () => {
 
           {tab === 'schema' && <DatabaseSchemaPlanner />}
           {tab === 'api' && <ApiContractPlanner />}
+          {tab === 'compliance' && <ComplianceSecurityPanel />}
         </div>
       </div>
     </div>

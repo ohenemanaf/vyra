@@ -5,7 +5,10 @@ import type {
 } from '@/types/schema';
 import type { ResolvedDesignContext } from '@/modules/context-resolver';
 import { evaluateHciPrinciples } from '@/modules/hci-evaluator';
-import { validateArchitectureProportionality } from '@/modules/architecture-engine';
+import {
+  validateArchitectureProportionality,
+  validateComplianceAndHardening,
+} from '@/modules/architecture-engine';
 
 export function validateProjectConfiguration(
   context: ResolvedDesignContext,
@@ -291,6 +294,9 @@ export function validateProjectConfiguration(
 
   // 10. Architecture Proportionality & Security Checks
   issues.push(...validateArchitectureProportionality(project));
+
+  // 11. Legal, Privacy, GDPR Hard-Delete & 18-Point Production Hardening Checks
+  issues.push(...validateComplianceAndHardening(project));
 
   const order = { error: 0, warning: 1, info: 2 };
   return issues.sort((a, b) => order[a.severity] - order[b.severity]);

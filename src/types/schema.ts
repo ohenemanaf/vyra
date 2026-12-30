@@ -44,7 +44,48 @@ export type PromptOutputFormat =
   | 'deployment'
   | 'documentation'
   | 'feature'
-  | 'code-review';
+  | 'code-review'
+  | 'production-hardening';
+
+export type ProductionCheckId =
+  | 'unused-packages'
+  | 'disable-debug'
+  | 'scan-git-secrets'
+  | 'rate-limiting'
+  | 'user-access-checks'
+  | 'password-hashing'
+  | 'hide-api-keys'
+  | 'proper-auth'
+  | 'update-dependencies'
+  | 'sanitize-forms'
+  | 'xss-protection'
+  | 'check-env-vars'
+  | 'block-exposed-files'
+  | 'secure-admin-routes'
+  | 'secure-api-endpoints'
+  | 'strict-cors'
+  | 'security-headers'
+  | 'secure-db-access';
+
+export interface SubprocessorRecord {
+  id: string;
+  name: string;
+  purpose: string;
+  dataCategories: string[];
+  disclosedInPolicy: boolean;
+}
+
+export interface ComplianceConfig {
+  adaStrictCompliance: boolean;
+  requireScreenReaderAndKeyboard: boolean;
+  gdprCcpaHardDelete: boolean;
+  hardDeleteCascadesToAllEntities: boolean;
+  anonymizeFinancialLedgers: boolean;
+  dataExportEndpoint: boolean;
+  privacyAttorneyReviewed: boolean;
+  subprocessors: SubprocessorRecord[];
+  productionHardening: Record<ProductionCheckId, boolean>;
+}
 
 export type SchemaFieldType =
   | 'uuid'
@@ -410,6 +451,7 @@ export interface ProjectRecord {
   selectedComponents: Record<NonNavCategory, SelectedComponentInstance[]>;
   experienceConfig: ExperienceConfig;
   architectureConfig: ArchitectureConfig;
+  complianceConfig?: ComplianceConfig;
   customPromptOverride: string | null;
   promptEditedAt: number | null;
   checklistOverrides?: Record<string, boolean>;
@@ -476,7 +518,14 @@ export interface HciEvaluationReport {
 export interface ValidationIssue {
   id: string;
   severity: 'error' | 'warning' | 'info';
-  category: 'contradiction' | 'missing' | 'accessibility' | 'dependency' | 'hci' | 'architecture';
+  category:
+    | 'contradiction'
+    | 'missing'
+    | 'accessibility'
+    | 'dependency'
+    | 'hci'
+    | 'architecture'
+    | 'compliance';
   title: string;
   description: string;
   suggestion: string;

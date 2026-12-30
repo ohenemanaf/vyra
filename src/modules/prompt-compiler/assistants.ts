@@ -1,9 +1,12 @@
 import type { ProjectRecord } from '@/types/schema';
 import {
+  countEnabledProductionChecks,
   getDomainBlueprint,
   INTERACTION_STATE_MODEL,
   NIELSEN_HEURISTICS,
   normalizeProjectRecord,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
 } from '@/modules/architecture-engine';
 import { resolveDesignContext } from '@/modules/context-resolver';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
@@ -25,6 +28,8 @@ export function generateTaskList(rawProject: ProjectRecord): ImplementationTask[
   const project = normalizeProjectRecord(rawProject);
   const context = resolveDesignContext(project);
   const { designIdentity, experienceConfig, architectureConfig, metadata } = project;
+  const complianceCfg = resolveComplianceConfig(project);
+  const hardeningCount = countEnabledProductionChecks(complianceCfg);
   const domain = getDomainBlueprint(architectureConfig.domainId);
   const tasks: ImplementationTask[] = [];
   let seq = 1;
@@ -199,12 +204,15 @@ export function generateTaskList(rawProject: ProjectRecord): ImplementationTask[
   tasks.push({
     id: tSecurity,
     phase: p3,
-    title: `Wire ${architectureConfig.authStrategy} auth & ${architectureConfig.authorizationModel} guardrails`,
+    title: `Wire ${architectureConfig.authStrategy} auth, GDPR hard-delete & ${hardeningCount}/18 hardening gate`,
     layer: 'Backend',
-    summary: `Enforce ${domain.name} security posture (${enabledSecurity.join(', ') || 'baseline validation'}).`,
+    summary: `Enforce ${domain.name} security posture (${enabledSecurity.join(', ') || 'baseline validation'}), cascading hard deletion (never profile-hiding soft deletes for PII), and ${hardeningCount}/${PRODUCTION_HARDENING_CHECKS.length} production hardening checks.`,
     dependsOn: [tSchema],
     acceptanceCriteria: [
       'Protected routes and mutations reject unauthenticated or unauthorized requests server-side.',
+      complianceCfg.gdprCcpaHardDelete
+        ? 'Account deletion atomically purges user PII across all entities and revokes active sessions.'
+        : 'Confirm legal deletion requirements before launching to EU/California users.',
       domain.complianceNotes[0] ?? 'Secrets stay out of client bundles and source control.',
     ],
   });
@@ -304,6 +312,8 @@ export function compileAssistantAdapter(
   const project = normalizeProjectRecord(rawProject);
   const context = resolveDesignContext(project);
   const { designIdentity, experienceConfig, architectureConfig, metadata } = project;
+  const complianceCfg = resolveComplianceConfig(project);
+  const hardeningCount = countEnabledProductionChecks(complianceCfg);
   const domain = getDomainBlueprint(architectureConfig.domainId);
   const activeHeuristics = NIELSEN_HEURISTICS.filter((h) =>
     experienceConfig.enabledHeuristics.includes(h.id),
@@ -360,6 +370,8 @@ export function compileAssistantAdapter(
       '',
       '## Security & Verification Guardrails',
       `- Enabled security controls: ${Object.entries(architectureConfig.securityControls).filter(([, v]) => v).map(([k]) => `\`${k}\``).join(', ') || 'baseline validation'}.`,
+      `- Production Hardening Gate: **${hardeningCount}/${PRODUCTION_HARDENING_CHECKS.length}** checks enabled (\`vyra validate --production\`).`,
+      `- Legal & Privacy Shield: ADA strict \`${complianceCfg.adaStrictCompliance ? 'ON' : 'OFF'}\` · GDPR/CCPA hard-delete \`${complianceCfg.gdprCcpaHardDelete ? 'ON (no soft-delete profile hiding)' : 'OFF'}\` · Subprocessors declared: \`${complianceCfg.subprocessors.length}\`.`,
       `- Enabled test layers: ${Object.entries(architectureConfig.testingSuite).filter(([, v]) => v).map(([k]) => `\`${k}\``).join(', ') || 'manual smoke checks'}.`,
       '- Never introduce dead placeholder buttons, hardcoded hex colors bypassing `--vp-*` tokens, or unvalidated API handlers.',
       '- Keep pure compilation/domain modules free of React presentation imports.',
@@ -403,6 +415,8 @@ export function compileAssistantAdapter(
       `- Backend: ${architectureConfig.backendPattern} | API: ${architectureConfig.apiStyle} | DB: ${architectureConfig.databaseEngine}.`,
       `- Auth: ${architectureConfig.authStrategy} | AuthZ: ${architectureConfig.authorizationModel}.`,
       `- Security controls required: ${Object.entries(architectureConfig.securityControls).filter(([, v]) => v).map(([k]) => k).join(', ') || 'inputValidation'}.`,
+      `- Production hardening status: ${hardeningCount}/${PRODUCTION_HARDENING_CHECKS.length} checks enabled.`,
+      `- GDPR/CCPA deletion: ${complianceCfg.gdprCcpaHardDelete ? 'MANDATORY hard-delete cascade + session revocation (never profile-hiding soft deletes).' : 'Review data retention legally before launch.'}`,
       '- Validate all external inputs strictly at API boundaries with typed schemas.',
       '',
       '## Forbidden Patterns',

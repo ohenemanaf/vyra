@@ -108,4 +108,43 @@ export const AUTH_VARIANTS: ComponentVariantDefinition[] = [
       tags: ['passkey', 'security', 'auth'],
     },
   },
+  {
+    id: 'auth-account-deletion',
+    category: 'auth',
+    name: 'Permanent Account Deletion & Data Export',
+    description: 'GDPR/CCPA-compliant hard-delete flow pairing JSON data export, explicit cascade summary, typed DELETE confirmation, and irreversible purge action.',
+    bestFor: ['Settings privacy tab', 'GDPR / CCPA compliance', 'SaaS & consumer apps'],
+    defaultProps: {
+      title: 'Delete account permanently',
+      requireConfirmWord: true,
+      showDataExport: true,
+      showCascadeSummary: true,
+    },
+    propsSchema: [
+      { type: 'text', key: 'title', label: 'Heading', defaultValue: 'Delete account permanently' },
+      { type: 'boolean', key: 'requireConfirmWord', label: 'Require Typed DELETE Confirmation', defaultValue: true },
+      { type: 'boolean', key: 'showDataExport', label: 'Show Export My Data Button', defaultValue: true },
+      { type: 'boolean', key: 'showCascadeSummary', label: 'Show Cascade Deletion Summary', defaultValue: true },
+    ],
+    promptSpec: {
+      summary: 'A compliant, irreversible account deletion surface implementing GDPR/CCPA right-to-be-forgotten with real cascading PII removal — never soft-delete profile hiding.',
+      layoutRules: ['Group pre-deletion JSON export action above a danger-bordered deletion zone detailing exactly which records are purged, followed by typed confirmation and destructive button.'],
+      visualRules: ['Use `--vp-danger` border tint sparingly to signal irreversibility without aggressive full-screen red fills.'],
+      interactionRules: ['Require fresh authentication (re-auth/MFA) plus exact typed confirmation before enabling the permanent delete button.'],
+      responsiveRules: {
+        mobile: 'Stack Export and Delete buttons full-width with generous vertical gap to prevent accidental mis-taps.',
+        tablet: 'Full-width danger card inside account settings column.',
+        desktop: 'Match settings section card width with clear visual separation from routine preferences.',
+      },
+      accessibilityRules: ['Announce confirmation state and deletion progress via `aria-live="polite"`; ensure keyboard-accessible modal/inline confirmation with safe Cancel focus default.'],
+      implementationNotes: [
+        'CRITICAL: Perform an atomic hard-delete cascade across every user-owned PII table — never merely set `hidden = true` or `isDeleted = true`.',
+        'Revoke all active sessions, refresh tokens, and API keys immediately; trigger deletion webhooks to connected subprocessors (analytics, payment, AI providers).',
+        'If statutory financial accounting requires retaining ledger totals, anonymize all personal identifiers (name, email, address, IP) while preserving only non-PII totals.',
+      ],
+      hciRules: ['Apply intentional friction proportionate to irreversible risk (Fitts\'s Law separation + typed confirmation) while keeping the path discoverable and never dark-patterned.'],
+      testingRules: ['Integration test must assert zero user PII rows remain across database tables and active sessions are invalidated after deletion.'],
+      tags: ['gdpr', 'ccpa', 'privacy', 'hard-delete', 'compliance'],
+    },
+  },
 ];

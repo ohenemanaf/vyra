@@ -21,7 +21,10 @@ import {
   generateSqlDdlPreview,
   getSevenLayerSpec,
   normalizeProjectRecord,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
   validateArchitectureProportionality,
+  validateComplianceAndHardening,
 } from '@/modules/architecture-engine';
 import { computeLineDiff } from '@/modules/prompt-compiler/diff';
 import {
@@ -108,7 +111,7 @@ describe('Visual Prompt Studio Libraries', () => {
     }
   });
 
-  it('provides multiple variants for every required component category (15 categories, 96 unique variants)', () => {
+  it('provides multiple variants for every required component category (15 categories, 97 unique variants)', () => {
     expect(COMPONENT_CATEGORIES).toHaveLength(15);
     for (const cat of COMPONENT_CATEGORIES) {
       const variants = getVariantsByCategory(cat.id);
@@ -116,13 +119,14 @@ describe('Visual Prompt Studio Libraries', () => {
     }
     const allIds = new Set(ALL_VARIANTS.map((v) => v.id));
     expect(allIds.size).toBe(ALL_VARIANTS.length);
-    expect(ALL_VARIANTS.length).toBeGreaterThanOrEqual(96);
+    expect(ALL_VARIANTS.length).toBeGreaterThanOrEqual(97);
 
     for (const id of [
       'app-analytics-charts',
       'app-fintech-ledger',
       'app-ecommerce-checkout',
       'form-multi-step-wizard',
+      'auth-account-deletion',
     ]) {
       const found = ALL_VARIANTS.find((v) => v.id === id);
       expect(found).toBeDefined();
@@ -595,5 +599,53 @@ describe('AI Assistant Bundles & Phased Task Planner', () => {
     expect(tasks.filename).toBe('IMPLEMENTATION_TASKS.md');
     expect(tasks.content).toContain('T-01');
     expect(tasks.content).toContain('Acceptance criteria:');
+  });
+});
+
+describe('V2 Wave 1 — Legal Shield, GDPR Hard-Delete & 18-Point Production Gate', () => {
+  it('defines all 18 production hardening checks and normalizes legacy projects safely', () => {
+    expect(PRODUCTION_HARDENING_CHECKS).toHaveLength(18);
+    const project = makeBaseProject();
+    delete project.complianceConfig;
+
+    const normalized = normalizeProjectRecord(project);
+    expect(normalized.complianceConfig?.adaStrictCompliance).toBe(true);
+    expect(normalized.complianceConfig?.gdprCcpaHardDelete).toBe(true);
+    expect(Object.keys(normalized.complianceConfig?.productionHardening ?? {})).toHaveLength(18);
+  });
+
+  it('flags disabled GDPR hard-delete, ADA gaps, and undisclosed subprocessors', () => {
+    const project = makeBaseProject();
+    project.complianceConfig = {
+      ...resolveComplianceConfig(project),
+      adaStrictCompliance: false,
+      gdprCcpaHardDelete: false,
+      subprocessors: [
+        {
+          id: 'sub_stripe',
+          name: 'Stripe',
+          purpose: 'Payments',
+          dataCategories: ['Email', 'Card token'],
+          disclosedInPolicy: false,
+        },
+      ],
+    };
+
+    const issues = validateComplianceAndHardening(project);
+    expect(issues.some((i) => i.id === 'comp-ada-gap')).toBe(true);
+    expect(issues.some((i) => i.id === 'comp-gdpr-hard-delete')).toBe(true);
+    expect(issues.some((i) => i.id === 'comp-subprocessor-undisclosed')).toBe(true);
+  });
+
+  it('compiles the production-hardening format with entity cascade rules and all 18 checks', () => {
+    const project = makeBaseProject();
+    const compiled = compileDevelopmentPrompt(project, 'production-hardening');
+
+    expect(compiled.format).toBe('production-hardening');
+    expect(compiled.sections).toHaveLength(4);
+    expect(compiled.fullMarkdown).toContain('GDPR / CCPA Hard Delete');
+    expect(compiled.fullMarkdown).toContain('18-Point Production Security Hardening Gate');
+    expect(compiled.fullMarkdown).toContain('Remove unused packages');
+    expect(compiled.fullMarkdown).toContain('Secure database access');
   });
 });

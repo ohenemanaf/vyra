@@ -3,6 +3,27 @@ import path from 'node:path';
 
 export const VYRA_VERSION = '1.0.0';
 
+export const PRODUCTION_CHECK_KEYS = [
+  { id: 'unused-packages', label: 'Remove unused packages', fix: 'Prune dead dependencies from package.json and lockfile.' },
+  { id: 'disable-debug', label: 'Turn off debug mode', fix: 'Disable debug flags and verbose stack traces in production.' },
+  { id: 'scan-git-secrets', label: 'Scan Git history for secrets', fix: 'Scan repository & history for leaked tokens or keys.' },
+  { id: 'update-dependencies', label: 'Update vulnerable dependencies', fix: 'Run npm audit and upgrade high/critical packages.' },
+  { id: 'rate-limiting', label: 'Add rate limiting', fix: 'Protect auth, API, and AI endpoints with rate limits (HTTP 429).' },
+  { id: 'user-access-checks', label: 'Enforce user access control', fix: 'Verify resource ownership and RBAC on every endpoint.' },
+  { id: 'password-hashing', label: 'Hash passwords properly', fix: 'Use Argon2id or bcrypt with per-user salts.' },
+  { id: 'hide-api-keys', label: 'Hide API keys server-side', fix: 'Never expose secret keys in client bundles.' },
+  { id: 'proper-auth', label: 'Harden authentication', fix: 'Use HttpOnly/Secure sessions and revoke on logout/delete.' },
+  { id: 'secure-admin-routes', label: 'Secure admin routes', fix: 'Require server-side RBAC, MFA, and audit logs on /admin.' },
+  { id: 'sanitize-forms', label: 'Sanitize form inputs', fix: 'Validate every payload server-side with strict schemas.' },
+  { id: 'xss-protection', label: 'Protect against XSS', fix: 'Escape dynamic output and forbid unsafe HTML injection.' },
+  { id: 'strict-cors', label: 'Check CORS allowlist', fix: 'Allowlist trusted origins explicitly; never pair "*" with credentials.' },
+  { id: 'security-headers', label: 'Add HTTP security headers', fix: 'Serve CSP, HSTS, X-Content-Type-Options, and frame protections.' },
+  { id: 'check-env-vars', label: 'Validate environment variables', fix: 'Verify required env vars at startup and maintain .env.example.' },
+  { id: 'block-exposed-files', label: 'Block exposed sensitive files', fix: 'Block HTTP access to .env, .git, dumps, and backups.' },
+  { id: 'secure-api-endpoints', label: 'Secure API endpoints', fix: 'Enforce schema limits, pagination caps, and idempotency keys.' },
+  { id: 'secure-db-access', label: 'Secure database access', fix: 'Use parameterized queries, TLS, least-privilege roles, and RLS.' },
+];
+
 export function slugifyName(name) {
   const cleaned = String(name || '')
     .toLowerCase()
@@ -287,6 +308,36 @@ export function createStarterConfig(projectName = 'My VYRA Project') {
     customPromptOverride: null,
     promptEditedAt: null,
     checklistOverrides: {},
+    complianceConfig: {
+      adaStrictCompliance: true,
+      requireScreenReaderAndKeyboard: true,
+      gdprCcpaHardDelete: true,
+      hardDeleteCascadesToAllEntities: true,
+      anonymizeFinancialLedgers: true,
+      dataExportEndpoint: true,
+      privacyAttorneyReviewed: false,
+      subprocessors: [],
+      productionHardening: {
+        'unused-packages': false,
+        'disable-debug': true,
+        'scan-git-secrets': false,
+        'update-dependencies': false,
+        'rate-limiting': true,
+        'user-access-checks': true,
+        'password-hashing': true,
+        'hide-api-keys': true,
+        'proper-auth': true,
+        'secure-admin-routes': true,
+        'sanitize-forms': true,
+        'xss-protection': true,
+        'strict-cors': false,
+        'security-headers': true,
+        'check-env-vars': false,
+        'block-exposed-files': false,
+        'secure-api-endpoints': true,
+        'secure-db-access': true,
+      },
+    },
     createdAt: now,
     updatedAt: now,
   };
@@ -305,9 +356,10 @@ function listEnabledComponents(config) {
   return entries;
 }
 
-export function validateVyraConfig(config) {
+export function validateVyraConfig(config, options = {}) {
   const errors = [];
   const warnings = [];
+  const production = Boolean(options.production);
 
   if (!config || typeof config !== 'object') {
     errors.push({
@@ -436,6 +488,54 @@ export function validateVyraConfig(config) {
     });
   }
 
+  let productionPassed = 0;
+  if (production) {
+    const comp = config.complianceConfig ?? {};
+    if (comp.adaStrictCompliance === false || comp.requireScreenReaderAndKeyboard === false) {
+      errors.push({
+        code: 'COMP_ADA_GAP',
+        message: 'ADA / screen-reader & keyboard compliance is disabled.',
+        fix: 'Enable complianceConfig.adaStrictCompliance and requireScreenReaderAndKeyboard.',
+      });
+    }
+    if (arch.authStrategy && arch.authStrategy !== 'none' && comp.gdprCcpaHardDelete === false) {
+      errors.push({
+        code: 'COMP_GDPR_HARD_DELETE',
+        message: 'GDPR/CCPA hard account deletion is disabled while auth is active.',
+        fix: 'Enable complianceConfig.gdprCcpaHardDelete (never use soft-delete profile hiding for PII).',
+      });
+    }
+    const subs = Array.isArray(comp.subprocessors) ? comp.subprocessors : [];
+    const undisclosed = subs.filter((s) => !s.disclosedInPolicy);
+    if (undisclosed.length > 0) {
+      errors.push({
+        code: 'COMP_SUBPROCESSOR_UNDISCLOSED',
+        message: `${undisclosed.length} subprocessor(s) not disclosed in privacy policy: ${undisclosed.map((u) => u.name).join(', ')}.`,
+        fix: 'Disclose every third-party data destination in your attorney-reviewed privacy policy.',
+      });
+    }
+    if (subs.length > 0 && !comp.privacyAttorneyReviewed) {
+      warnings.push({
+        code: 'COMP_ATTORNEY_REVIEW',
+        message: 'Subprocessors declared but privacy policy is not marked attorney-reviewed.',
+        fix: 'Review your privacy policy with legal counsel before public launch.',
+      });
+    }
+
+    const hardening = comp.productionHardening ?? {};
+    for (const check of PRODUCTION_CHECK_KEYS) {
+      if (hardening[check.id] === true) {
+        productionPassed += 1;
+      } else {
+        errors.push({
+          code: `PROD_${check.id.replace(/-/g, '_').toUpperCase()}`,
+          message: `Production check pending: ${check.label}.`,
+          fix: check.fix,
+        });
+      }
+    }
+  }
+
   return {
     errors,
     warnings,
@@ -444,6 +544,8 @@ export function validateVyraConfig(config) {
       componentCount,
       entityCount: Array.isArray(arch.schemaEntities) ? arch.schemaEntities.length : 0,
       endpointCount: Array.isArray(arch.apiEndpoints) ? arch.apiEndpoints.length : 0,
+      productionPassed,
+      productionTotal: PRODUCTION_CHECK_KEYS.length,
     },
   };
 }

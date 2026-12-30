@@ -121,6 +121,73 @@ export const AuthPreview: React.FC<{
     );
   }
 
+  if (variantId === 'auth-account-deletion') {
+    const title = str(props.title, 'Delete account permanently');
+    const requireWord = bool(props.requireConfirmWord, true);
+    const showExport = bool(props.showDataExport, true);
+    const showCascade = bool(props.showCascadeSummary, true);
+
+    return (
+      <div
+        style={{
+          ...card,
+          maxWidth: 380,
+          borderColor: 'color-mix(in srgb, var(--vp-danger) 42%, var(--vp-border))',
+          background: 'var(--vp-surface)',
+        }}
+      >
+        <div>
+          <div style={{ fontFamily: 'var(--vp-font-heading)', fontSize: 14.5, fontWeight: 600, color: 'var(--vp-danger)' }}>
+            {title}
+          </div>
+          <div style={{ fontSize: 11, color: 'var(--vp-text-secondary)', marginTop: 2, lineHeight: 1.45 }}>
+            Complies with GDPR &amp; CCPA right-to-be-forgotten. Permanently removes your personal data — never soft-hidden.
+          </div>
+        </div>
+
+        {showCascade && (
+          <div style={{ padding: '8px 10px', borderRadius: 'var(--vp-radius-md)', background: 'color-mix(in srgb, var(--vp-danger) 6%, var(--vp-surface))', fontSize: 10.5, color: 'var(--vp-text-secondary)', lineHeight: 1.5 }}>
+            <div>• Hard-deletes profile, workspace data &amp; uploaded files</div>
+            <div>• Revokes active sessions, tokens &amp; API keys immediately</div>
+            <div>• Dispatches deletion requests to connected subprocessors</div>
+          </div>
+        )}
+
+        {showExport && (
+          <div style={{ padding: '6px 10px', textAlign: 'center', borderRadius: 'var(--vp-radius-button)', border: '1px solid var(--vp-border)', fontSize: 11, fontWeight: 500, color: 'var(--vp-text)' }}>
+            Export My Data (JSON) First
+          </div>
+        )}
+
+        {requireWord && (
+          <div>
+            <div style={{ fontSize: 10, color: 'var(--vp-text-muted)', marginBottom: 4 }}>
+              Type <span style={{ fontFamily: 'var(--vp-font-mono)', fontWeight: 600, color: 'var(--vp-text)' }}>DELETE</span> to confirm
+            </div>
+            <input
+              readOnly
+              placeholder="DELETE"
+              style={{
+                width: '100%',
+                padding: '6px 9px',
+                borderRadius: 'var(--vp-radius-input)',
+                border: '1px solid var(--vp-border)',
+                fontSize: 11,
+                fontFamily: 'var(--vp-font-mono)',
+                background: 'var(--vp-bg)',
+                color: 'var(--vp-text)',
+              }}
+            />
+          </div>
+        )}
+
+        <div style={{ padding: '8px', textAlign: 'center', borderRadius: 'var(--vp-radius-button)', background: 'var(--vp-danger)', color: '#FFFFFF', fontSize: 11.5, fontWeight: 600 }}>
+          Delete Account Permanently
+        </div>
+      </div>
+    );
+  }
+
   // auth-passkey-mfa
   const title = str(props.title, 'Use your passkey');
   const showFallback = bool(props.showFallback, true);

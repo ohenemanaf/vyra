@@ -69,6 +69,7 @@ const FORMAT_GROUPS: Array<{
       { id: 'deployment', label: 'Deployment Checklist' },
       { id: 'documentation', label: 'Documentation Outline' },
       { id: 'code-review', label: 'Code Review Rubric' },
+      { id: 'production-hardening', label: 'Production Hardening (18-Pt + Legal)' },
     ],
   },
 ];

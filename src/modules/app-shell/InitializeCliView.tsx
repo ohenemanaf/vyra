@@ -113,6 +113,11 @@ export const InitializeCliView: React.FC = () => {
       cmd: 'npx vyra validate --config ./vyra.json',
     },
     {
+      id: 'validate-prod',
+      label: 'Run 18-point production & compliance gate',
+      cmd: 'npx vyra validate --config ./vyra.json --production',
+    },
+    {
       id: 'export',
       label: 'Export Claude Code instructions',
       cmd: 'npx vyra export --config ./vyra.json --format claude-md --out ./CLAUDE.md',

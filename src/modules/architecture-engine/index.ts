@@ -17,18 +17,40 @@ import {
   MOTION_PATTERNS,
   type DomainBlueprint,
 } from './domains';
+import {
+  buildComplianceMarkdown,
+  buildProductionHardeningMarkdown,
+  countEnabledProductionChecks,
+  DEFAULT_COMPLIANCE_CONFIG,
+  DEFAULT_PRODUCTION_HARDENING,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
+  SUBPROCESSOR_PRESETS,
+  validateComplianceAndHardening,
+  type ProductionCheckMeta,
+} from './compliance';
 
 export {
   APPLICATION_DOMAIN_BLUEPRINTS,
+  buildComplianceMarkdown,
+  buildProductionHardeningMarkdown,
   buildStarterEndpointsForDomain,
   buildStarterSchemaForDomain,
+  countEnabledProductionChecks,
+  DEFAULT_COMPLIANCE_CONFIG,
   DEFAULT_JOURNEY_STEPS,
   DEFAULT_MATERIAL_TREATMENT,
   DEFAULT_MOTION_CONFIG,
+  DEFAULT_PRODUCTION_HARDENING,
   generateSqlDdlPreview,
   getDomainBlueprint,
   MOTION_PATTERNS,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
+  SUBPROCESSOR_PRESETS,
+  validateComplianceAndHardening,
   type DomainBlueprint,
+  type ProductionCheckMeta,
 };
 
 export interface NielsenHeuristicDef {
@@ -68,6 +90,7 @@ export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
 
   return {
     ...project,
+    complianceConfig: resolveComplianceConfig(project),
     checklistOverrides: partial.checklistOverrides
       ? { ...partial.checklistOverrides }
       : {},

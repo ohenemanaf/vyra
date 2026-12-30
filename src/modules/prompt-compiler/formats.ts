@@ -4,6 +4,8 @@ import type {
 } from '@/types/schema';
 import type { ResolvedDesignContext } from '@/modules/context-resolver';
 import {
+  buildComplianceMarkdown,
+  buildProductionHardeningMarkdown,
   generateSqlDdlPreview,
   getDomainBlueprint,
   getSevenLayerSpec,
@@ -275,6 +277,25 @@ export function buildFocusedPromptSections(
     const activeH = NIELSEN_HEURISTICS.filter((h) => exp.enabledHeuristics.includes(h.id));
     return [
       sec(1, 'review-rubric', 'Comprehensive Code Review Rubric', [`### 1. Visual & Token Discipline`, `- All colors, radii, fonts, and shadows map to \`--vp-*\` tokens from **${identity.personalityName}**.`, '', `### 2. HCI & Usability (${activeH.length}/10 Heuristics)`, ...activeH.map((h) => `- **${h.title}:** ${h.directive}`), '', '### 3. Accessibility', `- Verify WCAG 2.2 \`${exp.wcagTarget}\` contrast, visible \`:focus-visible\` rings, semantic HTML, and reduced-motion support.`, '', '### 4. Architecture & Security', buildArchitectureSummaryMarkdown(context), '', '### 5. Testing & Reliability', '- Confirm zero dead/mock handlers, safe error recovery, clean TypeScript (`tsc --noEmit`), and automated test coverage.'].join('\n')),
+    ];
+  }
+
+  if (format === 'production-hardening') {
+    return [
+      sec(1, 'hardening-context', 'Project & Domain Risk Profile', buildArchitectureSummaryMarkdown(context)),
+      sec(2, 'legal-shield', 'ADA, Privacy & GDPR / CCPA Hard-Delete Spec', buildComplianceMarkdown(project)),
+      sec(3, 'hardening-checklist', '18-Point Production Security Hardening Gate', buildProductionHardeningMarkdown(project)),
+      sec(
+        4,
+        'hardening-verify',
+        'Pre-Launch Verification Commands & Sign-Off',
+        [
+          '- Run `npm run typecheck`, `npm run test`, `npm run build`, and `npm audit`.',
+          '- Run `npx vyra validate --config ./vyra.json --production` — resolve every error before launch.',
+          '- Probe production headers (CSP, HSTS, X-Content-Type-Options), CORS rejections, /.env & /.git blocking, and 401/403 authorization guards.',
+          '- Confirm account deletion removes user PII rows across every table and invalidates active sessions immediately.',
+        ].join('\n'),
+      ),
     ];
   }
 

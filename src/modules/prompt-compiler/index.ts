@@ -8,10 +8,14 @@ import { resolveDesignContext, type ResolvedVariantSelection } from '@/modules/c
 import { resolveDependencies, summarizeDependencyWiring } from '@/modules/dependency-manager';
 import { evaluateHciPrinciples } from '@/modules/hci-evaluator';
 import {
+  buildComplianceMarkdown,
+  countEnabledProductionChecks,
   getDomainBlueprint,
   INTERACTION_STATE_MODEL,
   NIELSEN_HEURISTICS,
   normalizeProjectRecord,
+  PRODUCTION_HARDENING_CHECKS,
+  resolveComplianceConfig,
 } from '@/modules/architecture-engine';
 import { validateProjectConfiguration } from '@/modules/validation-engine';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
@@ -391,8 +395,14 @@ export function compileDevelopmentPrompt(
 
   // 12. Implementation Guidance
   const wiringNotes = summarizeDependencyWiring(dependencies);
+  const complianceCfg = resolveComplianceConfig(project);
+  const hardeningCount = countEnabledProductionChecks(complianceCfg);
   const implLines = [
     buildArchitectureSummaryMarkdown(context),
+    '',
+    buildComplianceMarkdown(project),
+    '',
+    `**Production Launch Hardening:** \`${hardeningCount}/${PRODUCTION_HARDENING_CHECKS.length}\` security checks enabled. Run \`production-hardening\` format or \`vyra validate --production\` before shipping.`,
     '',
     '- Organize code into clean feature modules separating tokens (`src/styles/tokens.css`), reusable UI primitives (`src/components/ui/`), layout chrome (`src/components/layout/`), and domain views.',
     '- Build **zero** disconnected mock buttons or dead handlers — every trigger, modal, filter, drawer, and toast must execute real local state changes.',
