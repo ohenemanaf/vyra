@@ -1,0 +1,148 @@
+import type { ComponentVariantDefinition } from '@/types/schema';
+
+export const TABLE_VARIANTS: ComponentVariantDefinition[] = [
+  {
+    id: 'table-clean-hairline',
+    category: 'tables',
+    name: 'Clean Hairline Data Table',
+    description: 'Generously spaced row-divider table with crisp muted column headers, tabular numeric alignment, and quiet hover highlight.',
+    bestFor: ['Invoices', 'Team directories', 'Project registries'],
+    defaultProps: {
+      density: 'comfortable',
+      showCheckboxes: false,
+      showStatusColumn: true,
+      rowCount: 4,
+    },
+    propsSchema: [
+      {
+        type: 'segmented',
+        key: 'density',
+        label: 'Row Density',
+        defaultValue: 'comfortable',
+        options: [
+          { value: 'compact', label: 'Compact' },
+          { value: 'comfortable', label: 'Comfortable' },
+          { value: 'spacious', label: 'Spacious' },
+        ],
+      },
+      { type: 'range', key: 'rowCount', label: 'Preview Rows', defaultValue: 4, min: 3, max: 6, step: 1 },
+      { type: 'boolean', key: 'showCheckboxes', label: 'Row Selection Checkboxes', defaultValue: false },
+      { type: 'boolean', key: 'showStatusColumn', label: 'Show Status Badge Column', defaultValue: true },
+    ],
+    promptSpec: {
+      summary: 'A serene hairline-separated data table engineered for crisp horizontal scannability without boxy vertical cell borders.',
+      layoutRules: ['Omit vertical cell borders; use single-pixel bottom row borders only.', 'Left-align text columns and right-align numeric/currency columns.'],
+      visualRules: ['Style column headers uppercase or crisp small-caps in `--vp-text-muted` (`11px–12px`).', 'Use `tabular-nums` across all numeric and date columns.'],
+      interactionRules: ['Subtly tint hovered rows with `--vp-surface-subtle` and highlight sorted column header clearly.'],
+      responsiveRules: {
+        mobile: 'Wrap inside `overflow-x: auto` with sticky first identifier column or transform into stacked key-value cards.',
+        tablet: 'Hide low-priority metadata columns cleanly while preserving key name, status, and primary action.',
+        desktop: 'Display full column set comfortably inside `--vp-radius-card` framed container.',
+      },
+      accessibilityRules: ['Use semantic `<table>`, `<thead>`, `<tbody>`, `<th scope="col">`, and `aria-sort` on sortable headers.'],
+      implementationNotes: ['Provide a clean empty-state row with action CTA when filters yield zero matches.'],
+      dependencies: [
+        { targetCategory: 'badges', kind: 'recommended', reason: 'Status columns consume the configured Badge variant.' },
+      ],
+      tags: ['hairline', 'clean', 'data'],
+    },
+  },
+  {
+    id: 'table-zebra-dense',
+    category: 'tables',
+    name: 'Zebra-Striped Dense Table',
+    description: 'High-density operational table using subtle alternating row banding to guide the eye across wide multi-column records.',
+    bestFor: ['Audit logs', 'Financial ledgers', 'Telemetry records'],
+    defaultProps: {
+      stickyHeader: true,
+      monospaceMetrics: true,
+      rowCount: 5,
+    },
+    propsSchema: [
+      { type: 'boolean', key: 'stickyHeader', label: 'Sticky Column Header', defaultValue: true },
+      { type: 'boolean', key: 'monospaceMetrics', label: 'Monospace Numeric Cells', defaultValue: true },
+      { type: 'range', key: 'rowCount', label: 'Preview Rows', defaultValue: 5, min: 3, max: 6, step: 1 },
+    ],
+    promptSpec: {
+      summary: 'A compact, high-throughput table employing whisper-subtle alternating row shading for rapid cross-row comparisons.',
+      layoutRules: ['Tighten cell padding (`8px 12px`) to surface more rows above the fold.'],
+      visualRules: ['Alternate rows between `--vp-surface` and `--vp-surface-subtle` without loud contrast jumps.'],
+      interactionRules: ['Override stripe shade on hover so row tracking remains unambiguous.'],
+      responsiveRules: {
+        mobile: 'Enable smooth horizontal scroll container with crisp shadow edge affordance.',
+        tablet: 'Preserve sticky header row inside scrollable panel.',
+        desktop: 'Ideal for 6–10 column operational datasets.',
+      },
+      accessibilityRules: ['Ensure zebra shading maintains >= 4.5:1 foreground text contrast on both even and odd rows.'],
+      implementationNotes: ['Consider virtualizing row lists exceeding 250–500 records.'],
+      tags: ['zebra', 'dense', 'analytics'],
+    },
+  },
+  {
+    id: 'table-interactive-actions',
+    category: 'tables',
+    name: 'Interactive Filter & Action Table',
+    description: 'Full-featured collection table combining integrated header search bar, sortable columns, inline status, and row action menus.',
+    bestFor: ['CRM records', 'User management', 'Workflow queues'],
+    defaultProps: {
+      showToolbar: true,
+      showPagination: true,
+      rowCount: 4,
+    },
+    propsSchema: [
+      { type: 'boolean', key: 'showToolbar', label: 'Integrated Search Toolbar', defaultValue: true },
+      { type: 'boolean', key: 'showPagination', label: 'Footer Summary & Pagination', defaultValue: true },
+      { type: 'range', key: 'rowCount', label: 'Preview Rows', defaultValue: 4, min: 3, max: 5, step: 1 },
+    ],
+    promptSpec: {
+      summary: 'A complete interactive data workspace unifying filtering, row selection, inline status, pagination, and contextual row actions.',
+      layoutRules: ['Stack integrated search/filter toolbar -> table surface -> footer count/pagination bar inside one unified card shell.'],
+      visualRules: ['Keep row action buttons quiet (Ghost style) until row hover/focus to cut clutter.'],
+      interactionRules: ['Reveal bulk-action bar cleanly when one or more rows are checked.'],
+      responsiveRules: {
+        mobile: 'Collapse toolbar filters into drawer and keep row primary action accessible.',
+        tablet: 'Keep search and primary pagination controls visible.',
+        desktop: 'Expose full interactive toolset on a crisp horizontal baseline.',
+      },
+      accessibilityRules: ['Label every row checkbox ("Select [Item Name]") and action menu button clearly.'],
+      implementationNotes: ['Keep sort, filter, and pagination state synchronized with clear zero-result reset recovery.'],
+      dependencies: [
+        { targetCategory: 'forms', kind: 'recommended', reason: 'Embedded search bar matches the Filter Toolbar form style.' },
+        { targetCategory: 'buttons', kind: 'required', reason: 'Row actions and pagination buttons reuse Button variants.' },
+        { targetCategory: 'badges', kind: 'recommended', reason: 'Row statuses consume the global Badge component.' },
+      ],
+      tags: ['interactive', 'crud', 'toolbar'],
+    },
+  },
+  {
+    id: 'table-key-value-spec',
+    category: 'tables',
+    name: 'Key-Value Specification Table',
+    description: 'Two-column technical specification matrix pairing muted attribute labels left with crisp formatted values right.',
+    bestFor: ['Product specs', 'API properties', 'Design token documentation'],
+    defaultProps: {
+      showCopyValues: true,
+      monospaceValues: true,
+      compact: false,
+    },
+    propsSchema: [
+      { type: 'boolean', key: 'showCopyValues', label: 'Show Copy Hint on Values', defaultValue: true },
+      { type: 'boolean', key: 'monospaceValues', label: 'Monospace Technical Values', defaultValue: true },
+      { type: 'boolean', key: 'compact', label: 'Compact Padding', defaultValue: false },
+    ],
+    promptSpec: {
+      summary: 'A disciplined two-column specification sheet built for documentation, token tables, and technical detail inspection.',
+      layoutRules: ['Allocate fixed percentage or `minmax(160px, 34%)` to the key column so values form a razor-straight vertical rail.'],
+      visualRules: ['Differentiate keys (`--vp-text-muted`) from crisp values (`--vp-text`) with optional `--vp-font-mono`.'],
+      interactionRules: ['Support quick copy-to-clipboard on token/ID rows with subtle inline confirmation.'],
+      responsiveRules: {
+        mobile: 'Stack key neatly above value inside each bordered row.',
+        tablet: 'Preserve crisp two-column grid with balanced inner padding.',
+        desktop: 'Pairs seamlessly inside Inspector Drawers and documentation pages.',
+      },
+      accessibilityRules: ['Use `<dl>`, `<dt>`, `<dd>` markup for genuine key-value metadata lists.'],
+      implementationNotes: ['Wrap long token/URL strings with `overflow-wrap: anywhere` to prevent overflow.'],
+      tags: ['specification', 'key-value', 'docs'],
+    },
+  },
+];
