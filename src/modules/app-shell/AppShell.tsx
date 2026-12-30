@@ -34,6 +34,7 @@ interface AppShellProps {
   onOpenNewProject: () => void;
   onOpenCommandPalette: () => void;
   onOpenShortcuts: () => void;
+  onOpenLanding?: () => void;
   children: React.ReactNode;
 }
 
@@ -82,8 +83,10 @@ export const AppShell: React.FC<AppShellProps> = ({
   onOpenNewProject,
   onOpenCommandPalette,
   onOpenShortcuts,
+  onOpenLanding,
   children,
 }) => {
+  const isDesktop = Boolean(window.vyraDesktop?.isDesktop);
   const projects = useStudioStore((s) => s.projects);
   const activeProject = useActiveProject();
   const activeSection = useStudioStore((s) => s.activeSection);
@@ -138,7 +141,12 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Left Studio Rail */}
       <aside className="w-[232px] shrink-0 bg-[#FFFFFF] border-r border-black/[0.08] flex flex-col justify-between select-none">
         <div className="overflow-y-auto studio-scrollbar">
-          <div className="h-14 px-4 flex items-center gap-2.5 border-b border-black/[0.06]">
+          <button
+            type="button"
+            onClick={onOpenLanding}
+            title="View VYRA Home / Landing Page"
+            className="w-full h-14 px-4 flex items-center gap-2.5 border-b border-black/[0.06] text-left hover:bg-[#F7F8FC] transition-colors"
+          >
             <VyraLogo variant="mark" size={28} />
             <div className="min-w-0">
               <div className="text-[14px] font-semibold tracking-[-0.03em] text-[#171923] leading-tight truncate">
@@ -148,7 +156,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 Design. Define. Develop.
               </div>
             </div>
-          </div>
+          </button>
 
           <nav className="p-2.5 flex flex-col gap-3.5" aria-label="Studio navigation">
             {NAV_GROUPS.map((group) => (
@@ -231,7 +239,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <div className="flex items-center justify-between px-1 text-[10.5px] text-[#818597]">
             <span className="inline-flex items-center gap-1.5">
               <HardDrive size={11} />
-              IndexedDB
+              {isDesktop ? 'Desktop · Local' : 'IndexedDB'}
             </span>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1">

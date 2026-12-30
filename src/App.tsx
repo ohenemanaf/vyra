@@ -36,6 +36,9 @@ const PromptOutputView = lazy(() =>
 const InitializeCliView = lazy(() =>
   import('@/modules/app-shell/InitializeCliView').then((m) => ({ default: m.InitializeCliView })),
 );
+const LandingPageView = lazy(() =>
+  import('@/modules/landing/LandingPageView').then((m) => ({ default: m.LandingPageView })),
+);
 
 const ViewFallback: React.FC = () => (
   <div className="h-full w-full flex items-center justify-center text-[12.5px] text-[#818597]">
@@ -47,9 +50,12 @@ export const App: React.FC = () => {
   const hydrate = useStudioStore((s) => s.hydrate);
   const isHydrated = useStudioStore((s) => s.isHydrated);
   const activeSection = useStudioStore((s) => s.activeSection);
+  const setActiveSection = useStudioStore((s) => s.setActiveSection);
   const undo = useStudioStore((s) => s.undo);
   const redo = useStudioStore((s) => s.redo);
 
+  const isDesktop = Boolean(window.vyraDesktop?.isDesktop);
+  const [showLanding, setShowLanding] = useState<boolean>(() => !isDesktop);
   const [newProjectOpen, setNewProjectOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
@@ -115,12 +121,26 @@ export const App: React.FC = () => {
     );
   }
 
+  if (showLanding) {
+    return (
+      <Suspense fallback={<ViewFallback />}>
+        <LandingPageView
+          onEnterStudio={(section) => {
+            if (section) setActiveSection(section);
+            setShowLanding(false);
+          }}
+        />
+      </Suspense>
+    );
+  }
+
   return (
     <>
       <AppShell
         onOpenNewProject={() => setNewProjectOpen(true)}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
+        onOpenLanding={() => setShowLanding(true)}
       >
         <Suspense fallback={<ViewFallback />}>
           {activeSection === 'overview' && (

@@ -51,14 +51,17 @@ When installed or published as a package bin, run commands directly with `npx vy
 
 ---
 
-## Quick Start
+## Quick Start (Web, Desktop & CLI)
 
 ```bash
 npm install
-npm run dev        # Start the local VYRA web studio on localhost:5173
-npm run typecheck  # Strict TypeScript check
-npm run test       # Run Vitest unit & CLI integration tests
-npm run build      # Production build
+npm run dev          # Start the local VYRA web app + landing page on localhost:5173
+npm run desktop:dev  # Launch the native Electron desktop app with live HMR
+npm run desktop:pack # Package unpacked desktop app into release/
+npm run desktop:dist # Build installers (NSIS/Portable on Win, DMG on Mac, AppImage on Linux)
+npm run typecheck    # Strict TypeScript check
+npm run test         # Run Vitest unit & CLI integration tests
+npm run build        # Production build
 ```
 
 ---

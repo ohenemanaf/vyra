@@ -6,6 +6,8 @@ import {
   FileCode2,
   FileJson,
   FileText,
+  FolderOpen,
+  Monitor,
   Terminal,
 } from 'lucide-react';
 import { VyraLogo } from '@/components/VyraLogo';
@@ -27,6 +29,13 @@ export const InitializeCliView: React.FC = () => {
   const project = useActiveProject();
   const showToast = useStudioStore((s) => s.showToast);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [nativeInitResult, setNativeInitResult] = useState<{
+    dir: string;
+    writtenCount: number;
+  } | null>(null);
+  const [nativeBusy, setNativeBusy] = useState(false);
+
+  const desktop = window.vyraDesktop;
 
   const slug = useMemo(
     () => (project ? sanitizeFilename(project.name) : 'my-project'),
@@ -75,6 +84,26 @@ export const InitializeCliView: React.FC = () => {
       'application/json',
     );
     showToast('Downloaded vyra.json');
+  };
+
+  const handleNativeInit = async () => {
+    if (!desktop) return;
+    setNativeBusy(true);
+    try {
+      const res = await desktop.initWorkspaceNative(
+        JSON.stringify(project, null, 2),
+        project.name,
+      );
+      if (res.canceled) return;
+      if (res.ok && res.dir) {
+        setNativeInitResult({ dir: res.dir, writtenCount: res.written?.length ?? 0 });
+        showToast(`Initialized workspace at ${res.dir}`);
+      } else {
+        showToast(res.error ?? 'Failed to initialize workspace folder');
+      }
+    } finally {
+      setNativeBusy(false);
+    }
   };
 
   const handleBundle = (target: AssistantExportTarget, action: 'copy' | 'download') => {
@@ -160,15 +189,68 @@ export const InitializeCliView: React.FC = () => {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleExportVyraJson}
-            className="h-9 px-4 inline-flex items-center gap-2 rounded-[9px] bg-[#6557E8] hover:bg-[#5144CB] text-white text-[12.5px] font-medium shadow-xs transition-colors self-start sm:self-auto shrink-0"
-          >
-            <FileJson size={14} />
-            Export vyra.json
-          </button>
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+            {desktop?.isDesktop && (
+              <button
+                type="button"
+                disabled={nativeBusy}
+                onClick={handleNativeInit}
+                className="h-9 px-4 inline-flex items-center gap-2 rounded-[9px] bg-[#6557E8] hover:bg-[#5144CB] text-white text-[12.5px] font-medium shadow-xs transition-colors disabled:opacity-60"
+              >
+                <FolderOpen size={14} />
+                {nativeBusy ? 'Initializing…' : 'Initialize Folder Directly'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleExportVyraJson}
+              className={`h-9 px-4 inline-flex items-center gap-2 rounded-[9px] text-[12.5px] font-medium shadow-xs transition-colors ${
+                desktop?.isDesktop
+                  ? 'bg-white border border-[#E6E8EF] hover:bg-[#F7F8FC] text-[#171923]'
+                  : 'bg-[#6557E8] hover:bg-[#5144CB] text-white'
+              }`}
+            >
+              <FileJson size={14} />
+              Export vyra.json
+            </button>
+          </div>
         </div>
+
+        {nativeInitResult && (
+          <div className="rounded-xl bg-emerald-500/[0.08] border border-emerald-600/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] text-emerald-950">
+            <div className="min-w-0">
+              <span className="font-semibold">Workspace initialized!</span> Wrote{' '}
+              <span className="font-mono font-semibold">{nativeInitResult.writtenCount}</span> files to{' '}
+              <code className="font-mono break-all">{nativeInitResult.dir}</code>
+            </div>
+            <button
+              type="button"
+              onClick={() => desktop?.revealPath(nativeInitResult.dir)}
+              className="h-7 px-3 rounded-lg bg-white border border-emerald-600/30 hover:bg-emerald-50 text-emerald-900 text-[11.5px] font-medium shrink-0"
+            >
+              Reveal in Folder
+            </button>
+          </div>
+        )}
+
+        {!desktop?.isDesktop && (
+          <div className="rounded-xl bg-[#F5F3FF] border border-[#EDE9FE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#171923]">
+            <div className="flex items-center gap-2.5">
+              <Monitor size={15} className="text-[#6557E8] shrink-0" />
+              <span>
+                Running in web mode. Launch the native desktop app for one-click folder scaffolding:{' '}
+                <code className="font-mono font-semibold text-[#6557E8]">npm run desktop:dev</code>
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => copyText('desktop-dev', 'npm run desktop:dev', 'desktop dev command')}
+              className="h-7 px-2.5 rounded-lg bg-white border border-[#EDE9FE] hover:border-[#6557E8] text-[11px] font-medium text-[#171923]"
+            >
+              {copiedKey === 'desktop-dev' ? 'Copied!' : 'Copy command'}
+            </button>
+          </div>
+        )}
 
         {/* Live Terminal Preview Card */}
         <div className="rounded-2xl bg-[#171923] border border-[#26293A] p-5 text-white shadow-lg overflow-hidden">

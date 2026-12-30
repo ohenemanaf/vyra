@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "VYRA — Design. Define. Develop. Local-first visual software specification workspace and CLI.",
   "type": "module",
+  "main": "electron/main.mjs",
   "bin": {
     "vyra": "./cli/vyra.mjs"
   },
@@ -13,7 +14,40 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "vyra": "node ./cli/vyra.mjs"
+    "vyra": "node ./cli/vyra.mjs",
+    "desktop:start": "electron .",
+    "desktop:dev": "node ./electron/dev.mjs",
+    "desktop:pack": "npm run build && electron-builder --dir",
+    "desktop:dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "app.vyra.studio",
+    "productName": "VYRA",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "cli/**/*",
+      "public/vyra-mark.svg"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    }
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.5",
@@ -33,6 +67,8 @@
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
     "tailwindcss": "^4.1.8",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
