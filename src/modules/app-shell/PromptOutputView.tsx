@@ -21,6 +21,7 @@ import {
   generateTaskList,
   type AssistantExportTarget,
 } from '@/modules/prompt-compiler/assistants';
+import { buildThreeStagePlaybook } from '@/modules/prompt-compiler/playbook';
 import { computeLineDiff } from '@/modules/prompt-compiler/diff';
 import { evaluateReadinessChecklist } from '@/modules/prompt-compiler/readinessChecklist';
 import {
@@ -83,7 +84,7 @@ export const PromptOutputView: React.FC = () => {
   const showToast = useStudioStore((s) => s.showToast);
 
   const [format, setFormat] = useState<PromptOutputFormat>('master');
-  const [viewMode, setViewMode] = useState<'structured' | 'markdown' | 'edit' | 'context' | 'tasks' | 'diff'>('structured');
+  const [viewMode, setViewMode] = useState<'structured' | 'markdown' | 'edit' | 'context' | 'playbook' | 'tasks' | 'diff'>('structured');
   const [sidebarTab, setSidebarTab] = useState<'sections' | 'hci' | 'validation' | 'deps'>('hci');
   const [diffBaseId, setDiffBaseId] = useState<string>('');
   const [showChecklist, setShowChecklist] = useState(false);
@@ -121,6 +122,11 @@ export const PromptOutputView: React.FC = () => {
   const tasks = useMemo(() => {
     if (!project || viewMode !== 'tasks') return [];
     return generateTaskList(project);
+  }, [project, viewMode]);
+
+  const playbookStages = useMemo(() => {
+    if (!project || viewMode !== 'playbook') return [];
+    return buildThreeStagePlaybook(project);
   }, [project, viewMode]);
 
   const diffResult = useMemo(() => {
@@ -465,6 +471,17 @@ export const PromptOutputView: React.FC = () => {
               </button>
               <button
                 type="button"
+                onClick={() => setViewMode('playbook')}
+                className={`px-2.5 py-1 rounded-md ${
+                  viewMode === 'playbook'
+                    ? 'bg-white text-[#171923] font-medium shadow-xs'
+                    : 'text-[#515466]'
+                }`}
+              >
+                Playbook
+              </button>
+              <button
+                type="button"
                 onClick={() => setViewMode('tasks')}
                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
                   viewMode === 'tasks'
@@ -711,6 +728,75 @@ export const PromptOutputView: React.FC = () => {
           )}
 
           {viewMode === 'context' && <ProjectContextBuilder />}
+
+          {viewMode === 'playbook' && (
+            <div className="max-w-[920px] mx-auto flex flex-col gap-4">
+              <div className="rounded-2xl bg-white border border-[#E6E8EF] p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[14.5px] font-semibold text-[#171923]">
+                    3-Stage Sequential AI Prompt Playbook
+                  </h2>
+                  <p className="text-[11.5px] text-[#515466] mt-0.5">
+                    Paste these three focused prompts in order: Setup → Taste Calibration → Build &amp; Hardening.
+                  </p>
+                </div>
+                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#F5F3FF] text-[#6557E8]">
+                  prompts/01 → 02 → 03
+                </span>
+              </div>
+
+              {playbookStages.map((stage) => (
+                <section
+                  key={stage.id}
+                  className="rounded-2xl bg-white border border-[#E6E8EF] overflow-hidden"
+                >
+                  <div className="px-5 py-3.5 border-b border-[#E6E8EF] bg-[#F7F8FC] flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-7 h-7 rounded-lg bg-[#6557E8] text-white font-mono text-[12px] font-semibold flex items-center justify-center shrink-0">
+                        {stage.number}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="text-[13.5px] font-semibold text-[#171923]">
+                            {stage.title}
+                          </h3>
+                          <code className="text-[10.5px] font-mono text-[#6557E8]">
+                            prompts/{stage.filename}
+                          </code>
+                        </div>
+                        <p className="text-[11px] text-[#515466]">{stage.subtitle}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = await copyToClipboard(stage.markdown);
+                          showToast(ok ? `Copied ${stage.filename}` : 'Copy failed');
+                        }}
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[11px] font-medium text-[#171923]"
+                      >
+                        <Copy size={11} /> Copy
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          downloadNamedFile(stage.filename, stage.markdown, 'text/markdown');
+                          showToast(`Downloaded ${stage.filename}`);
+                        }}
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-lg bg-[#171923] hover:bg-[#26293A] text-white text-[11px] font-medium"
+                      >
+                        <Download size={11} /> .MD
+                      </button>
+                    </div>
+                  </div>
+                  <pre className="p-5 max-h-[340px] overflow-auto studio-scrollbar whitespace-pre-wrap break-words font-mono text-[11.5px] leading-[1.6] text-[#171923]/90">
+                    {stage.markdown}
+                  </pre>
+                </section>
+              ))}
+            </div>
+          )}
 
           {viewMode === 'tasks' && (
             <div className="max-w-[920px] mx-auto flex flex-col gap-5">

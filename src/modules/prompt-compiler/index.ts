@@ -23,6 +23,7 @@ import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens'
 import { COMPONENT_CATEGORIES } from '@/modules/component-libraries/components/registry';
 import { countWords, estimateTokens, stripMarkdownToPlainText } from './formatters';
 import { buildArchitectureSummaryMarkdown, buildFocusedPromptSections } from './formats';
+import { buildTasteBriefMarkdown } from './playbook';
 
 function formatConfiguredProps(selection: ResolvedVariantSelection): string[] {
   const mappers = selection.definition.promptSpec.propPromptMappers ?? {};
@@ -137,6 +138,8 @@ export function compileDevelopmentPrompt(
           : 'layer refined spring/bezier transitions for drawer reveals, active indicators, and scroll choreography while respecting reduced motion.'
     }`,
     `- **Apple Material & Depth:** \`${exp.materialTreatment.surfaceMaterial}\` · Backdrop Blur: \`${exp.materialTreatment.backdropBlurPx}px\` · Hairline Borders: ${exp.materialTreatment.hairlineBorders ? 'Enabled' : 'Disabled'} · Depth-Aware Modals: ${exp.materialTreatment.depthAwareModals ? 'Enabled' : 'Disabled'}.`,
+    '',
+    buildTasteBriefMarkdown(project),
   ].join('\n');
   sections.push(makeSection(2, 'design-direction', 'Design Direction', directionBody));
 

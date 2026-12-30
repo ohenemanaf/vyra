@@ -12,10 +12,10 @@ VYRA is a **100% local-first** visual software specification workspace and CLI f
 
 | Workspace | What It Includes |
 | --- | --- |
-| **01 · Design Studio** | Explore Gallery (6 full compositions + 96-pattern browser), Design Identity (6 visual personalities + VYRA Electric Violet preset, custom palettes, typography, spacing, radius, shadows, layout), Navigation Studio (16 responsive variants), Component Studio (15 categories, 80 variants), Multi-page Preview (`All` / `Landing` / `Dashboard` / `Auth` / `Settings`, Desktop/Tablet/Mobile, zoom, fullscreen, Layers, Guides, **HCI Lens**). |
-| **02 · Experience** | Live **9 HCI Laws** evaluator (Fitts, Hick, Gestalt, Norman, Miller, Jakob, Ergonomics, Tesler, Peak-End), Motion Lab (8 playable patterns + Apple material treatments), User Journey Mapper, Nielsen's 10 heuristics, 15-state interaction model. |
-| **03 · Systems & Stack** | **17 industry domain blueprints** (SaaS, Fintech, Banking, Healthcare, E-commerce, AI App, etc.), proportionality & security checks, Database Schema Planner with live SQL DDL preview, API Contract Planner. |
-| **04 · Specifications & CLI** | Standalone pure-TS compiler producing **15 focused prompt formats** (13-part Master Spec, Frontend, Backend, Database, API, Testing, Security/Code Review, etc.), Project Context Builder, Snapshot Line Diff viewer, **40-Point Readiness Checklist** (overrides persisted in IndexedDB), phased Task Planner, one-click **`CLAUDE.md` / `.cursorrules` / `IMPLEMENTATION_TASKS.md`** bundles, and the **Initialize & VYRA CLI** handoff workspace. |
+| **01 · Design Studio** | Explore Gallery (6 full compositions + **102-pattern** browser), Design Identity (6 visual personalities + VYRA Electric Violet preset, custom palettes, typography, spacing, radius, shadows, layout), Navigation Studio (16 responsive variants), Component Studio (**16 categories, 86 variants** including animated SVG Charts & GDPR Account Deletion), Multi-page Preview (`All` / `Landing` / `Dashboard` / `Auth` / `Settings`, Desktop/Tablet/Mobile, zoom, fullscreen, Layers, Guides, **HCI Lens**). |
+| **02 · Experience** | Live **9 HCI Laws** evaluator, Motion Lab v2 (custom cubic-bezier **Transition Curve Builder** + **10 live named signature animations** + Apple material treatments), User Journey Mapper, Nielsen's 10 heuristics, 15-state interaction model. |
+| **03 · Systems & Stack** | **17 industry domain blueprints**, Database Schema Planner (live SQL DDL), API Contract Planner, and **Compliance & Hardening** (ADA/WCAG 2.2 AA shield, GDPR/CCPA cascading hard-delete plan, third-party subprocessor manifest, and **18-point production launch gate**). |
+| **04 · Specifications & CLI** | Standalone pure-TS compiler producing **16 focused prompt formats** (13-part Master Spec, `production-hardening`, Frontend, Backend, Database, API, Testing, etc.), Project Context & **Design Taste Brief** (`"Take inspiration, don't copy"`), **3-Stage Sequential AI Playbook** (`01-setup.md`..`03-build.md`), Snapshot Line Diff, **40-Point Readiness Checklist** (IndexedDB overrides), phased Task Planner, one-click `CLAUDE.md` / `.cursorrules` / `IMPLEMENTATION_TASKS.md` bundles, and **Initialize & VYRA CLI**. |
 
 ---
 
@@ -28,7 +28,7 @@ VYRA ships with a zero-dependency Node.js CLI (`cli/vyra.mjs`) that works on Win
 npm run vyra -- --help
 npm run vyra -- --version
 
-# Initialize a starter workspace with vyra.json, tokens.css, docs, and AI bundles
+# Initialize a structured V2 workspace (vyra.json, tokens.css, docs, prompts/01..03, references/TASTE_BRIEF.md)
 npm run vyra -- init --name "Meridian App"
 
 # Initialize from a vyra.json exported from the web studio
@@ -37,7 +37,10 @@ npm run vyra -- init --config ./vyra.json --dir ./my-project
 # Validate WCAG contrast, missing specs, and architecture proportionality
 npm run vyra -- validate --config ./vyra.json
 
-# Export a specific artifact (spec | claude-md | cursorrules | tasks | tokens)
+# Run strict 18-point production security & legal compliance gate (exits 1 until clean)
+npm run vyra -- validate --config ./vyra.json --production
+
+# Export a specific artifact (spec | claude-md | cursorrules | tasks | tokens | taste | playbook-1..3)
 npm run vyra -- export --config ./vyra.json --format claude-md --out ./CLAUDE.md
 
 # Print a concise terminal summary (or launch the local web studio with --studio)

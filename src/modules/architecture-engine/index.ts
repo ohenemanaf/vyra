@@ -1,6 +1,7 @@
 import type {
   ComponentVariantDefinition,
   ProjectRecord,
+  TasteBriefConfig,
   ValidationIssue,
 } from '@/types/schema';
 import {
@@ -86,6 +87,41 @@ export const INTERACTION_STATE_MODEL = [
 export const DEFAULT_EXPERIENCE_CONFIG = BASE_EXPERIENCE_CONFIG;
 export const DEFAULT_ARCHITECTURE_CONFIG = BASE_ARCHITECTURE_CONFIG;
 
+export const DEFAULT_TASTE_BRIEF: TasteBriefConfig = {
+  moodKeywords: ['Structured', 'Calm', 'High-Signal'],
+  originalityRule:
+    'Take inspiration, do not copy — translate structural rhythm, hierarchy, and restraint into original components built strictly on our design tokens.',
+  references: [],
+  antiPatterns: ['Generic AI gradients', 'Cluttered chrome', 'Copy-pasted layouts'],
+};
+
+export function resolveTasteBrief(project: ProjectRecord): TasteBriefConfig {
+  const raw = project.tasteBrief;
+  if (!raw) {
+    return {
+      moodKeywords: [...DEFAULT_TASTE_BRIEF.moodKeywords],
+      originalityRule: DEFAULT_TASTE_BRIEF.originalityRule,
+      references: [],
+      antiPatterns: [...DEFAULT_TASTE_BRIEF.antiPatterns],
+    };
+  }
+  return {
+    moodKeywords: Array.isArray(raw.moodKeywords)
+      ? [...raw.moodKeywords]
+      : [...DEFAULT_TASTE_BRIEF.moodKeywords],
+    originalityRule:
+      typeof raw.originalityRule === 'string' && raw.originalityRule.trim()
+        ? raw.originalityRule
+        : DEFAULT_TASTE_BRIEF.originalityRule,
+    references: Array.isArray(raw.references)
+      ? raw.references.map((r) => ({ ...r }))
+      : [],
+    antiPatterns: Array.isArray(raw.antiPatterns)
+      ? [...raw.antiPatterns]
+      : [...DEFAULT_TASTE_BRIEF.antiPatterns],
+  };
+}
+
 export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
   const partial = project as Partial<ProjectRecord>;
   const existingSelected = partial.selectedComponents ?? ({} as ProjectRecord['selectedComponents']);
@@ -95,6 +131,7 @@ export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
   return {
     ...project,
     complianceConfig: resolveComplianceConfig(project),
+    tasteBrief: resolveTasteBrief(project),
     checklistOverrides: partial.checklistOverrides
       ? { ...partial.checklistOverrides }
       : {},

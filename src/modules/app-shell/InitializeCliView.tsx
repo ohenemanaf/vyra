@@ -14,6 +14,7 @@ import {
   compileAssistantAdapter,
   type AssistantExportTarget,
 } from '@/modules/prompt-compiler/assistants';
+import { buildThreeStagePlaybook } from '@/modules/prompt-compiler/playbook';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
 import {
   copyToClipboard,
@@ -34,6 +35,11 @@ export const InitializeCliView: React.FC = () => {
 
   const compiled = useMemo(
     () => (project ? compileDevelopmentPrompt(project, 'master') : null),
+    [project],
+  );
+
+  const playbookStages = useMemo(
+    () => (project ? buildThreeStagePlaybook(project) : []),
     [project],
   );
 
@@ -190,10 +196,10 @@ export const InitializeCliView: React.FC = () => {
             <div className="text-white/60 pt-1">
               Preparing your development workspace for <span className="text-white font-medium">{project.name}</span>...
             </div>
-            <div className="text-emerald-400">✓ Project structure prepared (./{slug})</div>
+            <div className="text-emerald-400">✓ Project structure prepared (./{slug}/prompts, ./{slug}/references)</div>
             <div className="text-emerald-400">✓ Design specifications generated (SPECIFICATION.md, tokens.css)</div>
-            <div className="text-emerald-400">✓ AI instructions configured (CLAUDE.md, .cursorrules)</div>
-            <div className="text-emerald-400">✓ Documentation generated (IMPLEMENTATION_TASKS.md)</div>
+            <div className="text-emerald-400">✓ 3-stage playbook created (01-setup.md, 02-taste.md, 03-build.md)</div>
+            <div className="text-emerald-400">✓ AI instructions configured (CLAUDE.md, .cursorrules, TASTE_BRIEF.md)</div>
             <div className="pt-2 text-white/75">
               Your workspace is ready. Run{' '}
               <span className="text-[#B7ACFF]">cd {slug}</span> to begin.
@@ -388,6 +394,29 @@ export const InitializeCliView: React.FC = () => {
               );
             })}
           </div>
+
+          {playbookStages.length > 0 && (
+            <div className="pt-3 border-t border-[#E6E8EF] flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11.5px] font-medium text-[#515466]">
+                3-Stage Sequential Prompt Playbook:
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {playbookStages.map((stage) => (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => {
+                      downloadNamedFile(stage.filename, stage.markdown, 'text/markdown');
+                      showToast(`Downloaded ${stage.filename}`);
+                    }}
+                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[7px] bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#6557E8] text-[11px] font-mono font-medium transition-colors"
+                  >
+                    <Download size={10.5} /> {stage.filename}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       </div>
     </div>

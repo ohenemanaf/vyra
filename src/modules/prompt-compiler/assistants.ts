@@ -7,6 +7,7 @@ import {
   normalizeProjectRecord,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  resolveTasteBrief,
   SIGNATURE_ANIMATIONS,
 } from '@/modules/architecture-engine';
 import { resolveDesignContext } from '@/modules/context-resolver';
@@ -316,6 +317,7 @@ export function compileAssistantAdapter(
   const { designIdentity, experienceConfig, architectureConfig, metadata } = project;
   const complianceCfg = resolveComplianceConfig(project);
   const hardeningCount = countEnabledProductionChecks(complianceCfg);
+  const taste = resolveTasteBrief(project);
   const domain = getDomainBlueprint(architectureConfig.domainId);
   const activeHeuristics = NIELSEN_HEURISTICS.filter((h) =>
     experienceConfig.enabledHeuristics.includes(h.id),
@@ -350,6 +352,7 @@ export function compileAssistantAdapter(
       `- **Fonts:** Heading \`${context.headingFontLabel}\`, Body \`${context.bodyFontLabel}\`, Mono \`${context.monoFontLabel}\``,
       `- **Scale:** ${designIdentity.typography.baseSizePx}px base · ${designIdentity.typography.scaleRatio}× ratio · ${designIdentity.spacing.density} density`,
       `- **Elevation & Radii:** ${designIdentity.shadow.style} shadows · ${designIdentity.radius.preset} radius preset`,
+      `- **Taste & Originality:** ${taste.originalityRule} (${taste.references.length} reference(s))`,
       '',
       '```css',
       tokenCss,

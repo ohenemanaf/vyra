@@ -316,6 +316,13 @@ export function createStarterConfig(projectName = 'My VYRA Project') {
     customPromptOverride: null,
     promptEditedAt: null,
     checklistOverrides: {},
+    tasteBrief: {
+      moodKeywords: ['Structured', 'Calm', 'High-Signal'],
+      originalityRule:
+        'Take inspiration, do not copy — translate structural rhythm, hierarchy, and restraint into original components built strictly on our design tokens.',
+      references: [],
+      antiPatterns: ['Generic AI gradients', 'Cluttered chrome', 'Copy-pasted layouts'],
+    },
     complianceConfig: {
       adaStrictCompliance: true,
       requireScreenReaderAndKeyboard: true,
@@ -815,6 +822,101 @@ export function loadVyraConfig(configPath) {
   }
 }
 
+export function buildTasteBriefMd(config) {
+  const taste = config.tasteBrief ?? {};
+  const rule =
+    taste.originalityRule ||
+    'Take inspiration, do not copy — translate structural rhythm and restraint into original components.';
+  const mood = Array.isArray(taste.moodKeywords) ? taste.moodKeywords : ['Structured', 'Calm'];
+  const anti = Array.isArray(taste.antiPatterns) ? taste.antiPatterns : [];
+  const refs = Array.isArray(taste.references) ? taste.references : [];
+
+  const lines = [
+    `# Design Taste & Originality Brief — ${config.name ?? 'VYRA Project'}`,
+    '',
+    `> **Originality Mandate:** ${rule}`,
+    '',
+    `- **Mood Keywords:** ${mood.map((m) => `\`${m}\``).join(', ')}`,
+    anti.length > 0 ? `- **Anti-Patterns:** ${anti.join('; ')}` : null,
+  ];
+
+  if (refs.length > 0) {
+    lines.push(
+      '',
+      '## Visual References',
+      '| Reference | Source Note | Borrow | Avoid |',
+      '| --- | --- | --- | --- |',
+      ...refs.map(
+        (r) =>
+          `| ${r.title} | ${r.sourceHint || '—'} | ${r.borrowNotes || '—'} | ${r.avoidNotes || '—'} |`,
+      ),
+    );
+  }
+  lines.push('');
+  return lines.filter((l) => l !== null).join('\n');
+}
+
+export function buildPlaybookStageMd(config, stageNumber) {
+  const name = config.name ?? 'VYRA Project';
+  const meta = config.metadata ?? {};
+  const id = config.designIdentity ?? {};
+  const arch = config.architectureConfig ?? {};
+  const compGroups = listEnabledComponents(config);
+
+  if (stageNumber === 1) {
+    return [
+      `# Prompt 1 — Workspace & Tooling Setup (${name})`,
+      '',
+      `Stack: ${meta.targetStack ?? 'React, TypeScript, Tailwind CSS'}`,
+      `Frontend: \`${arch.frontendArchitecture ?? 'feature-based'}\` · Backend: \`${arch.backendPattern ?? 'modular-monolith'}\` · DB: \`${arch.databaseEngine ?? 'postgresql'}\``,
+      '',
+      '## Folder Structure',
+      '```text',
+      'prompts/      # 01-setup.md, 02-taste.md, 03-build.md',
+      'references/   # TASTE_BRIEF.md and visual inspiration notes',
+      'tokens.css    # Root CSS custom properties (--vyra-* / --vp-*)',
+      'src/          # Application source (pure engines decoupled from UI)',
+      '```',
+      '',
+      '## Tokens',
+      '```css',
+      buildTokensCss(config).trim(),
+      '```',
+      '',
+    ].join('\n');
+  }
+
+  if (stageNumber === 2) {
+    return [
+      `# Prompt 2 — Taste & Design Calibration (${name})`,
+      '',
+      `Personality: **${id.personalityName ?? 'VYRA Electric Violet'}** (${id.colorMode ?? 'light'} mode)`,
+      '',
+      buildTasteBriefMd(config).trim(),
+      '',
+      '## Selected Navigation & Components',
+      config.selectedNavigation
+        ? `- **Navigation:** \`${config.selectedNavigation.variantId}\``
+        : '- **Navigation:** Not configured yet',
+      ...compGroups.map(
+        (g) => `- **${g.category}:** ${g.items.map((i) => `\`${i.variantId}\``).join(', ')}`,
+      ),
+      '',
+    ].join('\n');
+  }
+
+  return [
+    `# Prompt 3 — Feature Build, Compliance & Hardening (${name})`,
+    '',
+    buildSpecificationMd(config).trim(),
+    '',
+    '## Final Gate',
+    '- Enforce GDPR/CCPA hard-delete cascade (never soft-delete profile hiding).',
+    '- Run `npx vyra validate --config ./vyra.json --production` before shipping.',
+    '',
+  ].join('\n');
+}
+
 export function exportArtifact(config, format) {
   switch (format) {
     case 'spec':
@@ -827,9 +929,17 @@ export function exportArtifact(config, format) {
       return { filename: 'IMPLEMENTATION_TASKS.md', content: buildImplementationTasksMd(config) };
     case 'tokens':
       return { filename: 'tokens.css', content: buildTokensCss(config) };
+    case 'taste':
+      return { filename: 'TASTE_BRIEF.md', content: buildTasteBriefMd(config) };
+    case 'playbook-1':
+      return { filename: '01-setup.md', content: buildPlaybookStageMd(config, 1) };
+    case 'playbook-2':
+      return { filename: '02-taste.md', content: buildPlaybookStageMd(config, 2) };
+    case 'playbook-3':
+      return { filename: '03-build.md', content: buildPlaybookStageMd(config, 3) };
     default:
       throw new Error(
-        `Unknown export format "${format}". Supported: spec, claude-md, cursorrules, tasks, tokens.`,
+        `Unknown export format "${format}". Supported: spec, claude-md, cursorrules, tasks, tokens, taste, playbook-1, playbook-2, playbook-3.`,
       );
   }
 }
@@ -852,6 +962,10 @@ export function runInitWorkspace({ configPath, targetDir, projectName, force = f
     { filename: 'CLAUDE.md', content: buildClaudeMd(finalConfig) },
     { filename: '.cursorrules', content: buildCursorRules(finalConfig) },
     { filename: 'IMPLEMENTATION_TASKS.md', content: buildImplementationTasksMd(finalConfig) },
+    { filename: 'references/TASTE_BRIEF.md', content: buildTasteBriefMd(finalConfig) },
+    { filename: 'prompts/01-setup.md', content: buildPlaybookStageMd(finalConfig, 1) },
+    { filename: 'prompts/02-taste.md', content: buildPlaybookStageMd(finalConfig, 2) },
+    { filename: 'prompts/03-build.md', content: buildPlaybookStageMd(finalConfig, 3) },
   ];
 
   const written = [];
@@ -859,6 +973,7 @@ export function runInitWorkspace({ configPath, targetDir, projectName, force = f
 
   for (const file of files) {
     const dest = path.join(dir, file.filename);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
     if (fs.existsSync(dest) && !force) {
       skipped.push(file.filename);
       continue;

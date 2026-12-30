@@ -77,7 +77,7 @@ function printHelp() {
   console.log(`    --config <path>    Path to vyra.json (defaults to ./vyra.json for validate/export/preview)`);
   console.log(`    --dir <path>       Target directory for init`);
   console.log(`    --name <title>     Project name when creating a starter workspace`);
-  console.log(`    --format <type>    Export format: spec | claude-md | cursorrules | tasks | tokens`);
+  console.log(`    --format <type>    spec | claude-md | cursorrules | tasks | tokens | taste | playbook-1..3`);
   console.log(`    --out <path>       Write exported content to a file instead of stdout`);
   console.log(`    --force            Overwrite existing files during init`);
   console.log(`    --production       Run strict 18-point production & legal compliance gate (with validate)`);
@@ -123,7 +123,7 @@ function main() {
       console.log(`  ${c.green('✓')} Project structure prepared ${c.dim(`(${res.dir})`)}`);
       console.log(`  ${has('SPECIFICATION.md') || has('tokens.css') ? c.green('✓') : c.amber('!')} Design specifications ${has('SPECIFICATION.md') ? 'generated' : 'kept (use --force to overwrite)'}`);
       console.log(`  ${has('CLAUDE.md') || has('.cursorrules') ? c.green('✓') : c.amber('!')} AI instructions ${has('CLAUDE.md') ? 'configured' : 'kept (use --force to overwrite)'}`);
-      console.log(`  ${has('IMPLEMENTATION_TASKS.md') ? c.green('✓') : c.amber('!')} Documentation ${has('IMPLEMENTATION_TASKS.md') ? 'generated' : 'kept (use --force to overwrite)'}`);
+      console.log(`  ${has('IMPLEMENTATION_TASKS.md') ? c.green('✓') : c.amber('!')} Playbook & references ${has('prompts/01-setup.md') ? 'generated (prompts/01..03, references/TASTE_BRIEF.md)' : 'kept (use --force to overwrite)'}`);
       if (res.skipped.length > 0) {
         console.log(`  ${c.dim(`Skipped existing: ${res.skipped.join(', ')}`)}`);
       }

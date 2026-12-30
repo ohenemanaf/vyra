@@ -87,6 +87,21 @@ export interface ComplianceConfig {
   productionHardening: Record<ProductionCheckId, boolean>;
 }
 
+export interface DesignReferenceItem {
+  id: string;
+  title: string;
+  sourceHint: string;
+  borrowNotes: string;
+  avoidNotes: string;
+}
+
+export interface TasteBriefConfig {
+  moodKeywords: string[];
+  originalityRule: string;
+  references: DesignReferenceItem[];
+  antiPatterns: string[];
+}
+
 export type SchemaFieldType =
   | 'uuid'
   | 'string'
@@ -466,6 +481,7 @@ export interface ProjectRecord {
   experienceConfig: ExperienceConfig;
   architectureConfig: ArchitectureConfig;
   complianceConfig?: ComplianceConfig;
+  tasteBrief?: TasteBriefConfig;
   customPromptOverride: string | null;
   promptEditedAt: number | null;
   checklistOverrides?: Record<string, boolean>;

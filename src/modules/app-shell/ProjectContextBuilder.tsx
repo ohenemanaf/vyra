@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Plus, X } from 'lucide-react';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
+import { TasteBriefSection } from './TasteBriefSection';
 
 interface ListEditorProps {
   label: string;
@@ -203,6 +204,8 @@ export const ProjectContextBuilder: React.FC = () => {
           onRemove={(i) => removeItem('nonFunctionalRequirements', i)}
         />
       </div>
+
+      <TasteBriefSection />
     </div>
   );
 };

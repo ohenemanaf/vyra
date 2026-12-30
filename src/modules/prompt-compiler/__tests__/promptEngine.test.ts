@@ -36,6 +36,7 @@ import {
   compileAssistantAdapter,
   generateTaskList,
 } from '@/modules/prompt-compiler/assistants';
+import { buildThreeStagePlaybook } from '@/modules/prompt-compiler/playbook';
 import type { PromptOutputFormat } from '@/types/schema';
 import {
   buildProjectPreviewFromComposition,
@@ -693,5 +694,50 @@ describe('V2 Wave 2 — 10 Named Signature Animations & Animated SVG Charts', ()
     const normalized = normalizeProjectRecord(legacy as ProjectRecord);
     expect(normalized.selectedComponents.charts).toEqual([]);
     expect(normalized.experienceConfig.motionConfig.signatureAnimations?.length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('V2 Wave 3 — Taste Brief & 3-Stage Sequential AI Playbook', () => {
+  it('builds 3 sequential playbook stages with originality rules, DDL, and hardening', () => {
+    const project = makeBaseProject();
+    project.tasteBrief = {
+      moodKeywords: ['Editorial', 'Crisp'],
+      originalityRule: 'Take inspiration, do not copy — keep our own brand voice.',
+      antiPatterns: ['Neon clutter'],
+      references: [
+        {
+          id: 'ref_1',
+          title: 'Linear Workspace',
+          sourceHint: 'linear.app',
+          borrowNotes: 'Keyboard speed and calm spacing',
+          avoidNotes: 'Dark-only chrome',
+        },
+      ],
+    };
+
+    const stages = buildThreeStagePlaybook(project);
+    expect(stages.map((s) => s.filename)).toEqual([
+      '01-setup.md',
+      '02-taste.md',
+      '03-build.md',
+    ]);
+    expect(stages[0].markdown).toContain('--vp-accent:');
+    expect(stages[1].markdown).toContain('Take inspiration, do not copy');
+    expect(stages[1].markdown).toContain('Linear Workspace');
+    expect(stages[2].markdown).toContain('GDPR / CCPA Hard Delete');
+    expect(stages[2].markdown).toContain('18-Point Production Launch Hardening');
+
+    const master = compileDevelopmentPrompt(project, 'master');
+    expect(master.fullMarkdown).toContain('Linear Workspace');
+    expect(master.fullMarkdown).toContain('Take inspiration, do not copy');
+  });
+
+  it('backfills tasteBrief on legacy projects safely', () => {
+    const legacy = makeBaseProject();
+    delete legacy.tasteBrief;
+
+    const normalized = normalizeProjectRecord(legacy);
+    expect(normalized.tasteBrief?.originalityRule).toContain('Take inspiration, do not copy');
+    expect(normalized.tasteBrief?.moodKeywords.length).toBeGreaterThanOrEqual(3);
   });
 });

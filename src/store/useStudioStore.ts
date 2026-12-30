@@ -8,6 +8,7 @@ import type {
   ComponentCategory,
   CustomPaletteRecord,
   DesignIdentity,
+  DesignReferenceItem,
   ExperienceConfig,
   LayoutConfig,
   NonNavCategory,
@@ -23,6 +24,7 @@ import type {
   SpacingConfig,
   StudioSection,
   SubprocessorRecord,
+  TasteBriefConfig,
   TypographyConfig,
   UserJourneyStep,
   ValidationIssue,
@@ -41,6 +43,7 @@ import {
   normalizeProjectRecord,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  resolveTasteBrief,
 } from '@/modules/architecture-engine';
 import {
   getCategoryMeta,
@@ -139,6 +142,9 @@ interface StudioState {
   addSubprocessor: (sub: Omit<SubprocessorRecord, 'id'>) => void;
   toggleSubprocessorDisclosed: (id: string) => void;
   deleteSubprocessor: (id: string) => void;
+  updateTasteBrief: (patch: Partial<TasteBriefConfig>) => void;
+  addDesignReference: (ref: Omit<DesignReferenceItem, 'id'>) => void;
+  deleteDesignReference: (id: string) => void;
   applyDomainBlueprint: (domainId: ApplicationDomainId, includeComponents?: boolean) => void;
   applySecurityBaseline: () => void;
   addSchemaEntity: (name: string, description: string) => void;
@@ -1256,6 +1262,53 @@ export const useStudioStore = create<StudioState>((set, get) => {
           complianceConfig: {
             ...curr,
             subprocessors: curr.subprocessors.filter((s) => s.id !== id),
+          },
+        };
+      });
+    },
+
+    updateTasteBrief: (patch) => {
+      mutateActiveProject((p) => ({
+        ...p,
+        tasteBrief: {
+          ...resolveTasteBrief(p),
+          ...patch,
+        },
+      }));
+    },
+
+    addDesignReference: (ref) => {
+      mutateActiveProject((p) => {
+        const curr = resolveTasteBrief(p);
+        return {
+          ...p,
+          tasteBrief: {
+            ...curr,
+            references: [
+              ...curr.references,
+              {
+                ...ref,
+                id: createId('ref'),
+                title: ref.title.trim(),
+                sourceHint: ref.sourceHint.trim(),
+                borrowNotes: ref.borrowNotes.trim(),
+                avoidNotes: ref.avoidNotes.trim(),
+              },
+            ],
+          },
+        };
+      });
+      get().showToast(`Added reference "${ref.title.trim()}"`);
+    },
+
+    deleteDesignReference: (id) => {
+      mutateActiveProject((p) => {
+        const curr = resolveTasteBrief(p);
+        return {
+          ...p,
+          tasteBrief: {
+            ...curr,
+            references: curr.references.filter((r) => r.id !== id),
           },
         };
       });

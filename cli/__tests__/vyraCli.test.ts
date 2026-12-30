@@ -86,6 +86,24 @@ describe('VYRA CLI Core & Commands', () => {
       expect(fs.existsSync(path.join(wsDir, 'CLAUDE.md'))).toBe(true);
       expect(fs.existsSync(path.join(wsDir, '.cursorrules'))).toBe(true);
       expect(fs.existsSync(path.join(wsDir, 'IMPLEMENTATION_TASKS.md'))).toBe(true);
+      expect(fs.existsSync(path.join(wsDir, 'references', 'TASTE_BRIEF.md'))).toBe(true);
+      expect(fs.existsSync(path.join(wsDir, 'prompts', '01-setup.md'))).toBe(true);
+      expect(fs.existsSync(path.join(wsDir, 'prompts', '02-taste.md'))).toBe(true);
+      expect(fs.existsSync(path.join(wsDir, 'prompts', '03-build.md'))).toBe(true);
+
+      const tasteOut = execFileSync(
+        process.execPath,
+        [CLI_ENTRY, 'export', '--config', configFile, '--format', 'taste'],
+        { encoding: 'utf8' },
+      );
+      expect(tasteOut).toContain('Take inspiration, do not copy');
+
+      const pb2Out = execFileSync(
+        process.execPath,
+        [CLI_ENTRY, 'export', '--config', configFile, '--format', 'playbook-2'],
+        { encoding: 'utf8' },
+      );
+      expect(pb2Out).toContain('Prompt 2 — Taste & Design Calibration');
 
       const validateOut = execFileSync(
         process.execPath,
