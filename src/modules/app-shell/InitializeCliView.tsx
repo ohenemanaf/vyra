@@ -1,0 +1,390 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Check,
+  Copy,
+  Download,
+  FileCode2,
+  FileJson,
+  FileText,
+  Terminal,
+} from 'lucide-react';
+import { VyraLogo } from '@/components/VyraLogo';
+import { compileDevelopmentPrompt } from '@/modules/prompt-compiler';
+import {
+  compileAssistantAdapter,
+  type AssistantExportTarget,
+} from '@/modules/prompt-compiler/assistants';
+import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
+import {
+  copyToClipboard,
+  downloadNamedFile,
+  sanitizeFilename,
+} from '@/modules/export-utils';
+import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
+
+export const InitializeCliView: React.FC = () => {
+  const project = useActiveProject();
+  const showToast = useStudioStore((s) => s.showToast);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const slug = useMemo(
+    () => (project ? sanitizeFilename(project.name) : 'my-project'),
+    [project],
+  );
+
+  const compiled = useMemo(
+    () => (project ? compileDevelopmentPrompt(project, 'master') : null),
+    [project],
+  );
+
+  if (!project || !compiled) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center p-8 text-center">
+        <VyraLogo variant="mark" size={40} className="mb-3" />
+        <h1 className="text-[18px] font-semibold text-[#171923]">
+          Start with an idea. Build its foundation.
+        </h1>
+        <p className="text-[13px] text-[#515466] mt-1 max-w-md">
+          Create or select a project to export <code className="font-mono">vyra.json</code> and initialize it with VYRA CLI.
+        </p>
+      </div>
+    );
+  }
+
+  const copyText = async (key: string, value: string, label: string) => {
+    const ok = await copyToClipboard(value);
+    if (ok) {
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey((curr) => (curr === key ? null : curr)), 1600);
+      showToast(`Copied ${label}`);
+    } else {
+      showToast('Clipboard access failed');
+    }
+  };
+
+  const handleExportVyraJson = () => {
+    downloadNamedFile(
+      'vyra.json',
+      JSON.stringify(project, null, 2),
+      'application/json',
+    );
+    showToast('Downloaded vyra.json');
+  };
+
+  const handleBundle = (target: AssistantExportTarget, action: 'copy' | 'download') => {
+    const bundle = compileAssistantAdapter(project, target);
+    if (action === 'copy') {
+      copyText(target, bundle.content, bundle.filename);
+      return;
+    }
+    downloadNamedFile(bundle.filename, bundle.content, 'text/markdown');
+    showToast(`Downloaded ${bundle.filename}`);
+  };
+
+  const handleTokensCss = (action: 'copy' | 'download') => {
+    const css = `/* VYRA Design Tokens — ${project.name} */\n${buildCssCustomPropertiesBlock(project.designIdentity)}\n`;
+    if (action === 'copy') {
+      copyText('tokens', css, 'tokens.css');
+      return;
+    }
+    downloadNamedFile('tokens.css', css, 'text/css');
+    showToast('Downloaded tokens.css');
+  };
+
+  const handleSpecMd = (action: 'copy' | 'download') => {
+    const md = project.customPromptOverride ?? compiled.fullMarkdown;
+    if (action === 'copy') {
+      copyText('spec', md, 'SPECIFICATION.md');
+      return;
+    }
+    downloadNamedFile('SPECIFICATION.md', md, 'text/markdown');
+    showToast('Downloaded SPECIFICATION.md');
+  };
+
+  const commands = [
+    {
+      id: 'init',
+      label: 'Initialize project workspace',
+      cmd: `npx vyra init --config ./vyra.json --dir ./${slug}`,
+    },
+    {
+      id: 'validate',
+      label: 'Validate contrast, schema & architecture',
+      cmd: 'npx vyra validate --config ./vyra.json',
+    },
+    {
+      id: 'export',
+      label: 'Export Claude Code instructions',
+      cmd: 'npx vyra export --config ./vyra.json --format claude-md --out ./CLAUDE.md',
+    },
+    {
+      id: 'preview',
+      label: 'Inspect project summary in terminal',
+      cmd: 'npx vyra preview --config ./vyra.json',
+    },
+  ];
+
+  const compCount = Object.values(project.selectedComponents).reduce(
+    (sum, list) => sum + list.length,
+    0,
+  );
+
+  return (
+    <div className="h-full overflow-y-auto studio-scrollbar bg-[#F7F8FC]">
+      <div className="max-w-[1060px] mx-auto px-6 py-7 flex flex-col gap-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-white border border-[#E6E8EF] shadow-xs flex items-center justify-center shrink-0">
+              <VyraLogo variant="mark" size={28} />
+            </div>
+            <div>
+              <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-[#171923]">
+                Initialize &amp; VYRA CLI
+              </h1>
+              <p className="text-[13px] text-[#515466] mt-0.5">
+                Prepare your local development workspace and AI handoff files for{' '}
+                <span className="font-medium text-[#171923]">{project.name}</span>.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleExportVyraJson}
+            className="h-9 px-4 inline-flex items-center gap-2 rounded-[9px] bg-[#6557E8] hover:bg-[#5144CB] text-white text-[12.5px] font-medium shadow-xs transition-colors self-start sm:self-auto shrink-0"
+          >
+            <FileJson size={14} />
+            Export vyra.json
+          </button>
+        </div>
+
+        {/* Live Terminal Preview Card */}
+        <div className="rounded-2xl bg-[#171923] border border-[#26293A] p-5 text-white shadow-lg overflow-hidden">
+          <div className="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-white/[0.08]">
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+              </div>
+              <span className="font-mono text-[11px] text-[#B7ACFF]">
+                VYRA CLI · Design. Define. Develop.
+              </span>
+            </div>
+            <span className="font-mono text-[10.5px] text-white/45 vp-tabular">
+              {compCount} components · {compiled.wordCount} words
+            </span>
+          </div>
+
+          <div className="font-mono text-[12.5px] leading-[1.7] space-y-1">
+            <div>
+              <span className="text-[#7667F8] select-none">$ </span>
+              <span className="text-white">npx vyra init --config ./vyra.json --dir ./{slug}</span>
+            </div>
+            <div className="text-white/60 pt-1">
+              Preparing your development workspace for <span className="text-white font-medium">{project.name}</span>...
+            </div>
+            <div className="text-emerald-400">✓ Project structure prepared (./{slug})</div>
+            <div className="text-emerald-400">✓ Design specifications generated (SPECIFICATION.md, tokens.css)</div>
+            <div className="text-emerald-400">✓ AI instructions configured (CLAUDE.md, .cursorrules)</div>
+            <div className="text-emerald-400">✓ Documentation generated (IMPLEMENTATION_TASKS.md)</div>
+            <div className="pt-2 text-white/75">
+              Your workspace is ready. Run{' '}
+              <span className="text-[#B7ACFF]">cd {slug}</span> to begin.
+            </div>
+          </div>
+        </div>
+
+        {/* 3-Step Handoff Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {/* Step 1 */}
+          <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
+                1
+              </span>
+              <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                Export Project Config
+              </h2>
+            </div>
+            <p className="text-[12px] text-[#515466] leading-relaxed">
+              Save your complete design identity, components, HCI policies, schema, and API contracts as a portable{' '}
+              <code className="font-mono text-[#171923]">vyra.json</code> file.
+            </p>
+            <div className="mt-auto pt-2 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={handleExportVyraJson}
+                className="w-full h-9 inline-flex items-center justify-center gap-2 rounded-[9px] bg-[#171923] hover:bg-[#26293A] text-white text-[12px] font-medium transition-colors"
+              >
+                <Download size={13} />
+                Download vyra.json
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  copyText('vyra-json', JSON.stringify(project, null, 2), 'vyra.json')
+                }
+                className="w-full h-8 inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[#E6E8EF] hover:bg-[#F7F8FC] text-[#171923] text-[11.5px] font-medium transition-colors"
+              >
+                {copiedKey === 'vyra-json' ? <Check size={12} className="text-[#17865B]" /> : <Copy size={12} />}
+                Copy JSON
+              </button>
+            </div>
+          </section>
+
+          {/* Step 2 */}
+          <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3 lg:col-span-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
+                  2
+                </span>
+                <h2 className="text-[13.5px] font-semibold text-[#171923]">
+                  Run VYRA CLI Commands
+                </h2>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-mono text-[#818597]">
+                <Terminal size={11} /> Local repo: npm run vyra -- &lt;cmd&gt;
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              {commands.map((item) => (
+                <div
+                  key={item.id}
+                  className="p-3 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF] flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-medium text-[#515466]">
+                      {item.label}
+                    </div>
+                    <code className="block font-mono text-[11.5px] text-[#171923] truncate mt-0.5">
+                      {item.cmd}
+                    </code>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => copyText(item.id, item.cmd, item.label)}
+                    aria-label={`Copy ${item.label} command`}
+                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[11px] font-medium text-[#171923] shrink-0 transition-colors"
+                  >
+                    {copiedKey === item.id ? (
+                      <>
+                        <Check size={11} className="text-[#17865B]" /> Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={11} /> Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Step 3: Direct Downloads (No Terminal Required) */}
+        <section className="rounded-xl bg-white border border-[#E6E8EF] p-5 flex flex-col gap-3.5">
+          <div className="flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[11px] font-semibold flex items-center justify-center">
+              3
+            </span>
+            <h2 className="text-[13.5px] font-semibold text-[#171923]">
+              Direct Workspace Downloads
+            </h2>
+            <span className="text-[11px] text-[#818597]">
+              No terminal required
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            {[
+              {
+                key: 'claude-md',
+                file: 'CLAUDE.md',
+                desc: 'AI project guide',
+                icon: FileCode2,
+                onCopy: () => handleBundle('claude-md', 'copy'),
+                onDownload: () => handleBundle('claude-md', 'download'),
+              },
+              {
+                key: 'cursorrules',
+                file: '.cursorrules',
+                desc: 'Editor ruleset',
+                icon: FileCode2,
+                onCopy: () => handleBundle('cursorrules', 'copy'),
+                onDownload: () => handleBundle('cursorrules', 'download'),
+              },
+              {
+                key: 'tasks',
+                file: 'TASKS.md',
+                desc: 'Phased ticket plan',
+                icon: FileText,
+                onCopy: () => handleBundle('tasks', 'copy'),
+                onDownload: () => handleBundle('tasks', 'download'),
+              },
+              {
+                key: 'spec',
+                file: 'SPEC.md',
+                desc: '13-part master spec',
+                icon: FileText,
+                onCopy: () => handleSpecMd('copy'),
+                onDownload: () => handleSpecMd('download'),
+              },
+              {
+                key: 'tokens',
+                file: 'tokens.css',
+                desc: 'CSS custom props',
+                icon: FileCode2,
+                onCopy: () => handleTokensCss('copy'),
+                onDownload: () => handleTokensCss('download'),
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.key}
+                  className="p-3 rounded-lg bg-[#F7F8FC] border border-[#E6E8EF] flex flex-col gap-2.5"
+                >
+                  <div className="flex items-start gap-2">
+                    <Icon size={14} className="text-[#6557E8] shrink-0 mt-0.5" />
+                    <div className="min-w-0">
+                      <div className="font-mono text-[11.5px] font-semibold text-[#171923] truncate">
+                        {item.file}
+                      </div>
+                      <div className="text-[10.5px] text-[#818597]">{item.desc}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 mt-auto">
+                    <button
+                      type="button"
+                      onClick={item.onDownload}
+                      className="flex-1 h-7 inline-flex items-center justify-center gap-1 rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[10.5px] font-medium text-[#171923] transition-colors"
+                    >
+                      <Download size={10.5} /> Save
+                    </button>
+                    <button
+                      type="button"
+                      onClick={item.onCopy}
+                      aria-label={`Copy ${item.file}`}
+                      className="w-7 h-7 inline-flex items-center justify-center rounded-[7px] bg-white border border-[#E6E8EF] hover:border-[#6557E8] text-[#515466] transition-colors"
+                    >
+                      {copiedKey === item.key ? (
+                        <Check size={11} className="text-[#17865B]" />
+                      ) : (
+                        <Copy size={11} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+};
