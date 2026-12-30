@@ -135,6 +135,15 @@ export const PreviewStudioView: React.FC = () => {
       },
     },
     {
+      key: 'charts',
+      label: 'Charts & Data Viz',
+      count: (project.selectedComponents.charts ?? []).length,
+      onEdit: () => {
+        setActiveComponentCategory('charts');
+        setActiveSection('components');
+      },
+    },
+    {
       key: 'auth',
       label: 'Auth & Onboarding',
       count: (project.selectedComponents.auth ?? []).length,

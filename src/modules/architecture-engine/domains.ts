@@ -9,8 +9,101 @@ import type {
   SchemaEntitySpec,
   SchemaFieldSpec,
   SchemaFieldType,
+  SignatureAnimationId,
   UserJourneyStep,
 } from '@/types/schema';
+
+export interface SignatureAnimationSpec {
+  id: SignatureAnimationId;
+  number: number;
+  name: string;
+  tagline: string;
+  promptDirective: string;
+  reducedMotionFallback: string;
+}
+
+export const SIGNATURE_ANIMATIONS: SignatureAnimationSpec[] = [
+  {
+    id: 'magnetic-button',
+    number: 1,
+    name: 'Magnetic Button',
+    tagline: 'Cursor proximity pull with crisp spring snap-back.',
+    promptDirective: 'Translate the primary CTA smoothly toward pointer coordinates within a subtle radius (~6–10px max offset) and snap back using a damped spring on mouse leave.',
+    reducedMotionFallback: 'Disable magnetic translation; retain crisp color/shadow hover feedback.',
+  },
+  {
+    id: 'cursor-spotlight',
+    number: 2,
+    name: 'Cursor Spotlight',
+    tagline: 'Soft radial light following the mouse across nearby card borders.',
+    promptDirective: 'Track pointer coordinates on card grids with CSS custom properties (`--mx`, `--my`) to project a restrained radial spotlight glow along nearby card borders.',
+    reducedMotionFallback: 'Replace dynamic spotlight with a subtle static border highlight on hover.',
+  },
+  {
+    id: 'tilt-card',
+    number: 3,
+    name: '3D Tilt Card',
+    tagline: 'Cards lean gently with pointer position rather than only shifting color.',
+    promptDirective: 'Apply subtle pointer-tracked `perspective(600px) rotateX/rotateY` capped at <= 6 degrees with smooth return easing on leave.',
+    reducedMotionFallback: 'Disable 3D rotation; keep flat border emphasis on hover.',
+  },
+  {
+    id: 'scroll-reveal',
+    number: 4,
+    name: 'Scroll Reveal (Once)',
+    tagline: 'Each section fades up smoothly once when entering the viewport.',
+    promptDirective: 'Reveal major sections via IntersectionObserver (`opacity: 0 -> 1`, `translateY(16px -> 0)`), configured with `once: true` so sections never hide again on scroll-up.',
+    reducedMotionFallback: 'Render all sections at full opacity immediately.',
+  },
+  {
+    id: 'sticky-frosted-nav',
+    number: 5,
+    name: 'Sticky Shrinking Frosted Nav',
+    tagline: 'Header stays anchored, shrinks compactly on scroll, and adds subtle blur.',
+    promptDirective: 'Transition the sticky top bar after ~40px scroll from generous height to compact height with subtle backdrop blur and hairline bottom border.',
+    reducedMotionFallback: 'Use instant opaque surface switch without animated height scaling.',
+  },
+  {
+    id: 'hover-feedback',
+    number: 6,
+    name: 'Hover Feedback',
+    tagline: 'Clear border, surface, and micro-lift response on interactive targets.',
+    promptDirective: 'Apply crisp 150ms transitions on border color, tonal fill, or subtle 1px elevation for every clickable card, row, and button.',
+    reducedMotionFallback: 'Keep color/border transition instant with zero transform movement.',
+  },
+  {
+    id: 'animated-dropdown',
+    number: 7,
+    name: 'Animated Dropdown Menus',
+    tagline: 'Origin-anchored scale and fade menus with keyboard navigation.',
+    promptDirective: 'Animate dropdowns/popovers from `transform-origin` with subtle scale (`0.96 -> 1`) and opacity fade, supporting Arrow keys and Escape dismissal.',
+    reducedMotionFallback: 'Open and close menus immediately with intact focus management.',
+  },
+  {
+    id: 'custom-cursor',
+    number: 8,
+    name: 'Custom Cursor',
+    tagline: 'Refined fine-pointer dot/ring accent strictly on desktop devices.',
+    promptDirective: 'Enhance pointer presence with a lightweight CSS-transform cursor indicator enabled ONLY on `(pointer: fine)` devices; never hijack native hit-testing.',
+    reducedMotionFallback: 'Always fall back to the native OS cursor.',
+  },
+  {
+    id: 'smooth-scrolling',
+    number: 9,
+    name: 'Smooth Scrolling',
+    tagline: 'Silky in-page anchor transitions between sections.',
+    promptDirective: 'Enable smooth scrolling (`scroll-behavior: smooth`) for anchor jumps while disabling it automatically under `prefers-reduced-motion: reduce`.',
+    reducedMotionFallback: 'Jump directly to target anchor with `scroll-behavior: auto`.',
+  },
+  {
+    id: 'back-to-top',
+    number: 10,
+    name: 'Back-to-Top Button',
+    tagline: 'Threshold-revealed floating button returning users smoothly to top.',
+    promptDirective: 'Reveal an accessible Back-to-Top button after ~400px scroll with aria-label and subtle bottom-right placement that never obscures critical CTAs.',
+    reducedMotionFallback: 'Scroll instantly to top on activation.',
+  },
+];
 
 export const MOTION_PATTERNS: Array<{
   id: MotionPatternId;
@@ -33,6 +126,13 @@ export const DEFAULT_MOTION_CONFIG: MotionConfig = {
   durationMs: 220,
   easingCurve: 'cubic-bezier(0.22, 1, 0.36, 1)',
   enabledPatterns: ['fade', 'slide', 'scale', 'spring', 'expand', 'shared-element'],
+  signatureAnimations: [
+    'scroll-reveal',
+    'sticky-frosted-nav',
+    'hover-feedback',
+    'animated-dropdown',
+    'smooth-scrolling',
+  ],
 };
 
 export const DEFAULT_MATERIAL_TREATMENT: AppleMaterialTreatment = {

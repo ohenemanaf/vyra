@@ -7,6 +7,7 @@ import {
   normalizeProjectRecord,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  SIGNATURE_ANIMATIONS,
 } from '@/modules/architecture-engine';
 import { resolveDesignContext } from '@/modules/context-resolver';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
@@ -85,6 +86,7 @@ export function generateTaskList(rawProject: ProjectRecord): ImplementationTask[
   ];
   const dataAndApps = [
     ...context.components.apps,
+    ...context.components.charts,
     ...context.components.tables,
     ...context.components.modals,
     ...context.components.notifications,
@@ -362,6 +364,9 @@ export function compileAssistantAdapter(
       '## Non-Negotiable HCI & Accessibility Rules',
       `- Target **WCAG 2.2 ${experienceConfig.wcagTarget}** contrast across every interactive surface.`,
       `- Respect \`prefers-reduced-motion\` (\`${experienceConfig.reducedMotionPolicy}\`) and Doherty feedback <= ${experienceConfig.dohertyFeedbackMs}ms.`,
+      experienceConfig.motionConfig.signatureAnimations?.length
+        ? `- Signature named animations enabled: ${SIGNATURE_ANIMATIONS.filter((a) => experienceConfig.motionConfig.signatureAnimations!.includes(a.id)).map((a) => a.name).join(', ')}.`
+        : null,
       `- Destructive action confirmation policy: \`${experienceConfig.destructiveConfirmation}\`.`,
       `- Active Nielsen Heuristics (${activeHeuristics.length}/10): ${activeHeuristics.map((h) => h.title).join(', ')}.`,
       experienceConfig.enforceFullStateModel
@@ -408,6 +413,9 @@ export function compileAssistantAdapter(
       `- Maintain WCAG 2.2 ${experienceConfig.wcagTarget} contrast on all text and button pairings.`,
       '- Provide visible :focus-visible outlines, semantic HTML, Escape dismissal for modals/drawers, and keyboard operability.',
       `- Respect prefers-reduced-motion (${experienceConfig.reducedMotionPolicy}) and ${experienceConfig.motionConfig.preset} motion (${experienceConfig.motionConfig.durationMs}ms).`,
+      experienceConfig.motionConfig.signatureAnimations?.length
+        ? `- Signature animations: ${SIGNATURE_ANIMATIONS.filter((a) => experienceConfig.motionConfig.signatureAnimations!.includes(a.id)).map((a) => a.name).join(', ')}.`
+        : null,
       `- Confirm destructive actions using policy: ${experienceConfig.destructiveConfirmation}.`,
       '',
       '## Architecture & Security',
@@ -425,7 +433,9 @@ export function compileAssistantAdapter(
       '- Do NOT silently swallow errors or ship unrecoverable empty/error screens.',
       '- Do NOT commit secrets or expose server-only credentials to client bundles.',
       '- Do NOT rely on color alone to convey financial sign, error, or workflow status.',
-    ].join('\n');
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
     return {
       filename: '.cursorrules',

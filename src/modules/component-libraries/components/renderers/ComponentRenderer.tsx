@@ -6,6 +6,7 @@ import { CardPreview, FooterPreview, HeroPreview } from './LayoutSections';
 import { FormPreview, ModalPreview, NotificationPreview, TablePreview } from './DataAndOverlays';
 import { LandingSectionPreview } from './LandingSectionPreviews';
 import { AppInterfacePreview, AuthPreview } from './AppAndAuthPreviews';
+import { ChartPreview } from './ChartPreviews';
 import { ContentPreview, StatePreview } from './ContentAndStatePreviews';
 
 export interface ComponentRendererProps {
@@ -62,6 +63,8 @@ export const ComponentRenderer: React.FC<ComponentRendererProps> = ({
       return <AuthPreview variantId={variantId} props={props} />;
     case 'apps':
       return <AppInterfacePreview variantId={variantId} props={props} viewport={viewport} />;
+    case 'charts':
+      return <ChartPreview variantId={variantId} props={props} viewport={viewport} />;
     case 'content':
       return <ContentPreview variantId={variantId} props={props} />;
     case 'states':

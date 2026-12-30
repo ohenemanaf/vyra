@@ -137,11 +137,24 @@ export type MotionPatternId =
   | 'skeleton-morph'
   | 'shared-element';
 
+export type SignatureAnimationId =
+  | 'magnetic-button'
+  | 'cursor-spotlight'
+  | 'tilt-card'
+  | 'scroll-reveal'
+  | 'sticky-frosted-nav'
+  | 'hover-feedback'
+  | 'animated-dropdown'
+  | 'custom-cursor'
+  | 'smooth-scrolling'
+  | 'back-to-top';
+
 export interface MotionConfig {
   preset: 'snappy' | 'apple-fluid' | 'gentle-editorial' | 'instant';
   durationMs: number;
   easingCurve: string;
   enabledPatterns: MotionPatternId[];
+  signatureAnimations?: SignatureAnimationId[];
 }
 
 export interface UserJourneyStep {
@@ -229,6 +242,7 @@ export type ComponentCategory =
   | 'notifications'
   | 'auth'
   | 'apps'
+  | 'charts'
   | 'content'
   | 'states';
 

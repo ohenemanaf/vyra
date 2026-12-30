@@ -15,7 +15,9 @@ import {
   generateSqlDdlPreview,
   getDomainBlueprint,
   MOTION_PATTERNS,
+  SIGNATURE_ANIMATIONS,
   type DomainBlueprint,
+  type SignatureAnimationSpec,
 } from './domains';
 import {
   buildComplianceMarkdown,
@@ -47,10 +49,12 @@ export {
   MOTION_PATTERNS,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  SIGNATURE_ANIMATIONS,
   SUBPROCESSOR_PRESETS,
   validateComplianceAndHardening,
   type DomainBlueprint,
   type ProductionCheckMeta,
+  type SignatureAnimationSpec,
 };
 
 export interface NielsenHeuristicDef {
@@ -123,6 +127,7 @@ export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
       notifications: existingSelected.notifications ?? [],
       auth: existingSelected.auth ?? [],
       apps: existingSelected.apps ?? [],
+      charts: existingSelected.charts ?? [],
       content: existingSelected.content ?? [],
       states: existingSelected.states ?? [],
     },
@@ -140,8 +145,15 @@ export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
                 enabledPatterns:
                   partial.experienceConfig.motionConfig.enabledPatterns ??
                   DEFAULT_MOTION_CONFIG.enabledPatterns,
+                signatureAnimations:
+                  partial.experienceConfig.motionConfig.signatureAnimations ??
+                  [...(DEFAULT_MOTION_CONFIG.signatureAnimations ?? [])],
               }
-            : { ...DEFAULT_MOTION_CONFIG, enabledPatterns: [...DEFAULT_MOTION_CONFIG.enabledPatterns] },
+            : {
+                ...DEFAULT_MOTION_CONFIG,
+                enabledPatterns: [...DEFAULT_MOTION_CONFIG.enabledPatterns],
+                signatureAnimations: [...(DEFAULT_MOTION_CONFIG.signatureAnimations ?? [])],
+              },
           materialTreatment: partial.experienceConfig.materialTreatment
             ? {
                 ...DEFAULT_MATERIAL_TREATMENT,

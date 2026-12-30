@@ -39,6 +39,7 @@ export function createEmptySelectedComponents(): Record<
     notifications: [],
     auth: [],
     apps: [],
+    charts: [],
     content: [],
     states: [],
   };

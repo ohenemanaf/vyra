@@ -18,6 +18,7 @@ import { MODAL_VARIANTS } from './modals';
 import { NOTIFICATION_VARIANTS } from './notifications';
 import { AUTH_VARIANTS } from './auth';
 import { APP_VARIANTS } from './apps';
+import { CHART_VARIANTS } from './charts';
 import { CONTENT_VARIANTS } from './content';
 import { STATE_VARIANTS } from './states';
 
@@ -114,6 +115,13 @@ export const COMPONENT_CATEGORIES: ComponentCategoryMeta[] = [
     selectionMode: 'multiple',
   },
   {
+    id: 'charts',
+    label: 'Charts & Data Viz',
+    shortLabel: 'Charts',
+    description: 'Animated SVG area lines, grouped bars, donut gauges, heatmaps, and KPI sparkline walls.',
+    selectionMode: 'multiple',
+  },
+  {
     id: 'content',
     label: 'Content & Disclosure',
     shortLabel: 'Content',
@@ -146,6 +154,7 @@ export const VARIANTS_BY_CATEGORY: Record<ComponentCategory, ComponentVariantDef
   notifications: NOTIFICATION_VARIANTS,
   auth: AUTH_VARIANTS,
   apps: APP_VARIANTS,
+  charts: CHART_VARIANTS,
   content: CONTENT_VARIANTS,
   states: STATE_VARIANTS,
 };
@@ -165,6 +174,7 @@ export const ALL_VARIANTS: ComponentVariantDefinition[] = [
   ...NOTIFICATION_VARIANTS,
   ...AUTH_VARIANTS,
   ...APP_VARIANTS,
+  ...CHART_VARIANTS,
   ...CONTENT_VARIANTS,
   ...STATE_VARIANTS,
 ];

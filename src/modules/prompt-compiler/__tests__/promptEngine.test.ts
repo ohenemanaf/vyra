@@ -23,6 +23,7 @@ import {
   normalizeProjectRecord,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  SIGNATURE_ANIMATIONS,
   validateArchitectureProportionality,
   validateComplianceAndHardening,
 } from '@/modules/architecture-engine';
@@ -79,6 +80,11 @@ function makeBaseProject(overrides?: Partial<ProjectRecord>): ProjectRecord {
     experienceConfig: {
       ...DEFAULT_EXPERIENCE_CONFIG,
       enabledHeuristics: [...DEFAULT_EXPERIENCE_CONFIG.enabledHeuristics],
+      motionConfig: {
+        ...DEFAULT_EXPERIENCE_CONFIG.motionConfig,
+        enabledPatterns: [...DEFAULT_EXPERIENCE_CONFIG.motionConfig.enabledPatterns],
+        signatureAnimations: [...(DEFAULT_EXPERIENCE_CONFIG.motionConfig.signatureAnimations ?? [])],
+      },
     },
     architectureConfig: {
       ...DEFAULT_ARCHITECTURE_CONFIG,
@@ -111,15 +117,15 @@ describe('Visual Prompt Studio Libraries', () => {
     }
   });
 
-  it('provides multiple variants for every required component category (15 categories, 97 unique variants)', () => {
-    expect(COMPONENT_CATEGORIES).toHaveLength(15);
+  it('provides multiple variants for every required component category (16 categories, 102 unique variants)', () => {
+    expect(COMPONENT_CATEGORIES).toHaveLength(16);
     for (const cat of COMPONENT_CATEGORIES) {
       const variants = getVariantsByCategory(cat.id);
       expect(variants.length).toBeGreaterThanOrEqual(3);
     }
     const allIds = new Set(ALL_VARIANTS.map((v) => v.id));
     expect(allIds.size).toBe(ALL_VARIANTS.length);
-    expect(ALL_VARIANTS.length).toBeGreaterThanOrEqual(97);
+    expect(ALL_VARIANTS.length).toBeGreaterThanOrEqual(102);
 
     for (const id of [
       'app-analytics-charts',
@@ -127,6 +133,11 @@ describe('Visual Prompt Studio Libraries', () => {
       'app-ecommerce-checkout',
       'form-multi-step-wizard',
       'auth-account-deletion',
+      'chart-animated-area',
+      'chart-grouped-bar',
+      'chart-donut-gauge',
+      'chart-activity-heatmap',
+      'chart-sparkline-wall',
     ]) {
       const found = ALL_VARIANTS.find((v) => v.id === id);
       expect(found).toBeDefined();
@@ -647,5 +658,40 @@ describe('V2 Wave 1 — Legal Shield, GDPR Hard-Delete & 18-Point Production Gat
     expect(compiled.fullMarkdown).toContain('18-Point Production Security Hardening Gate');
     expect(compiled.fullMarkdown).toContain('Remove unused packages');
     expect(compiled.fullMarkdown).toContain('Secure database access');
+  });
+});
+
+describe('V2 Wave 2 — 10 Named Signature Animations & Animated SVG Charts', () => {
+  it('defines all 10 named animations and injects enabled directives into the compiled prompt', () => {
+    expect(SIGNATURE_ANIMATIONS).toHaveLength(10);
+    const project = makeBaseProject();
+    project.experienceConfig.motionConfig.signatureAnimations = [
+      'magnetic-button',
+      'cursor-spotlight',
+      'tilt-card',
+    ];
+
+    const compiled = compileDevelopmentPrompt(project, 'master');
+    expect(compiled.fullMarkdown).toContain('Magnetic Button');
+    expect(compiled.fullMarkdown).toContain('Cursor Spotlight');
+    expect(compiled.fullMarkdown).toContain('3D Tilt Card');
+  });
+
+  it('safely backfills charts array and signatureAnimations on legacy projects', () => {
+    const legacy = makeBaseProject() as Partial<ProjectRecord>;
+    const legacySel = { ...(legacy.selectedComponents as Record<string, unknown>) };
+    delete legacySel.charts;
+    legacy.selectedComponents = legacySel as ProjectRecord['selectedComponents'];
+    if (legacy.experienceConfig?.motionConfig) {
+      legacy.experienceConfig = {
+        ...legacy.experienceConfig,
+        motionConfig: { ...legacy.experienceConfig.motionConfig },
+      };
+      delete legacy.experienceConfig.motionConfig.signatureAnimations;
+    }
+
+    const normalized = normalizeProjectRecord(legacy as ProjectRecord);
+    expect(normalized.selectedComponents.charts).toEqual([]);
+    expect(normalized.experienceConfig.motionConfig.signatureAnimations?.length).toBeGreaterThanOrEqual(5);
   });
 });

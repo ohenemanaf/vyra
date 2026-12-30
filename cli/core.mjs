@@ -187,6 +187,7 @@ export function createStarterConfig(projectName = 'My VYRA Project') {
       ],
       auth: [],
       apps: [],
+      charts: [],
       content: [],
       states: [
         { variantId: 'state-empty-canvas', category: 'states', props: {}, enabled: true, addedAt: now },
@@ -217,6 +218,13 @@ export function createStarterConfig(projectName = 'My VYRA Project') {
         durationMs: 220,
         easingCurve: 'cubic-bezier(0.22, 1, 0.36, 1)',
         enabledPatterns: ['fade', 'slide', 'scale'],
+        signatureAnimations: [
+          'scroll-reveal',
+          'sticky-frosted-nav',
+          'hover-feedback',
+          'animated-dropdown',
+          'smooth-scrolling',
+        ],
       },
       journeySteps: [
         {

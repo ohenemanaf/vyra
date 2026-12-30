@@ -21,6 +21,7 @@ export type PreviewLayerKey =
   | 'actions'
   | 'cards'
   | 'apps'
+  | 'charts'
   | 'auth'
   | 'content'
   | 'states'
@@ -31,7 +32,7 @@ export type PreviewLayerKey =
 
 const ROUTE_LAYER_MAP: Record<Exclude<PreviewRouteMode, 'all' | 'auth'>, Set<PreviewLayerKey>> = {
   landing: new Set(['navigation', 'hero', 'actions', 'cards', 'sections', 'content', 'footer']),
-  dashboard: new Set(['navigation', 'actions', 'cards', 'apps', 'tables', 'states', 'overlays']),
+  dashboard: new Set(['navigation', 'actions', 'cards', 'apps', 'charts', 'tables', 'states', 'overlays']),
   settings: new Set(['navigation', 'forms', 'content', 'overlays', 'footer']),
 };
 
@@ -349,6 +350,7 @@ export const CombinedWebsitePreview: React.FC<CombinedWebsitePreviewProps> = ({
       {/* App Interfaces */}
       {routeMode === 'dashboard' &&
         (project.selectedComponents.apps ?? []).length === 0 &&
+        (project.selectedComponents.charts ?? []).length === 0 &&
         project.selectedComponents.tables.length === 0 && (
           <section
             style={{
@@ -367,9 +369,43 @@ export const CombinedWebsitePreview: React.FC<CombinedWebsitePreviewProps> = ({
                 color: 'var(--vp-text-secondary)',
               }}
             >
-              No App Interfaces or Data Tables selected yet. Add variants from Component Studio → Apps or Tables to populate this dashboard route.
+              No App Interfaces, Charts, or Data Tables selected yet. Add variants from Component Studio → Apps, Charts, or Tables to populate this dashboard route.
             </div>
           </section>
+        )}
+
+      {layerVisible('charts') &&
+        (project.selectedComponents.charts ?? []).length > 0 &&
+        guideWrap(
+          `Charts & Data Viz (${project.selectedComponents.charts.length})`,
+          <section
+            style={{
+              padding: isMobile ? '18px 16px' : '24px 28px',
+              maxWidth: 'var(--vp-container-max)',
+              marginInline: 'auto',
+            }}
+          >
+            <div style={{ fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--vp-text-muted)', marginBottom: 12 }}>
+              Analytics &amp; Data Visualization
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(300px, 1fr))',
+                gap: 'var(--vp-gutter)',
+              }}
+            >
+              {project.selectedComponents.charts.map((ch) => (
+                <ComponentRenderer
+                  key={ch.variantId}
+                  category="charts"
+                  variantId={ch.variantId}
+                  props={ch.props}
+                  viewport={viewport}
+                />
+              ))}
+            </div>
+          </section>,
         )}
 
       {layerVisible('apps') &&

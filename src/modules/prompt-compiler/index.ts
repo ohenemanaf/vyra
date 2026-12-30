@@ -16,6 +16,7 @@ import {
   normalizeProjectRecord,
   PRODUCTION_HARDENING_CHECKS,
   resolveComplianceConfig,
+  SIGNATURE_ANIMATIONS,
 } from '@/modules/architecture-engine';
 import { validateProjectConfiguration } from '@/modules/validation-engine';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
@@ -325,6 +326,19 @@ export function compileDevelopmentPrompt(
   const interactionLines: string[] = [
     `- **Global Motion Tier:** \`${identity.layout.motionIntensity}\` — animate only GPU-composited properties (\`transform\`, \`opacity\`).`,
     `- **Motion Lab Tokens:** preset \`${exp.motionConfig.preset}\` · duration \`${exp.motionConfig.durationMs}ms\` · easing \`${exp.motionConfig.easingCurve}\` · enabled patterns: ${exp.motionConfig.enabledPatterns.map((p) => `\`${p}\``).join(', ') || 'none'}.`,
+    ...(exp.motionConfig.signatureAnimations?.length
+      ? [
+          '',
+          `**Signature Named Animations (${exp.motionConfig.signatureAnimations.length}/10):**`,
+          ...SIGNATURE_ANIMATIONS.filter((a) =>
+            exp.motionConfig.signatureAnimations!.includes(a.id),
+          ).map(
+            (a) =>
+              `- **${a.name}:** ${a.promptDirective} *Reduced motion:* ${a.reducedMotionFallback}`,
+          ),
+          '',
+        ]
+      : []),
     `- **Doherty Threshold Feedback Target:** Respond visually to interactions within \`${exp.dohertyFeedbackMs}ms\`; show visible progress for longer tasks.`,
     `- **Progressive Disclosure:** \`${exp.progressiveDisclosure}\` · **Destructive Confirmation:** \`${exp.destructiveConfirmation}\`.`,
     exp.enforceFullStateModel

@@ -4,6 +4,7 @@ import { Play } from 'lucide-react';
 import { MOTION_PATTERNS } from '@/modules/architecture-engine';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import type { AppleMaterialTreatment, MotionConfig, MotionPatternId } from '@/types/schema';
+import { SignatureAnimationsLab } from './SignatureAnimationsLab';
 
 const MOTION_PRESETS: Array<{
   id: MotionConfig['preset'];
@@ -240,6 +241,9 @@ export const MotionLabPanel: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Signature 10 Named Animations & Transition Curve Builder */}
+      <SignatureAnimationsLab />
 
       {/* Apple Material & Depth Treatment */}
       <div className="rounded-2xl bg-white border border-black/[0.08] p-5 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-5 items-center">
