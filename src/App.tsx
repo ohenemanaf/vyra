@@ -14,6 +14,16 @@ const BlueprintStudioView = lazy(() =>
 const OverviewView = lazy(() =>
   import('@/modules/app-shell/OverviewView').then((m) => ({ default: m.OverviewView })),
 );
+const LiveCompositionView = lazy(() =>
+  import('@/modules/studio-compose/LiveCompositionView').then((m) => ({
+    default: m.LiveCompositionView,
+  })),
+);
+const VisualReferencesView = lazy(() =>
+  import('@/modules/visual-intelligence/VisualReferencesView').then((m) => ({
+    default: m.VisualReferencesView,
+  })),
+);
 const ExploreStudioView = lazy(() =>
   import('@/modules/explore/ExploreStudioView').then((m) => ({ default: m.ExploreStudioView })),
 );
@@ -154,6 +164,8 @@ export const App: React.FC = () => {
           {activeSection === 'overview' && (
             <OverviewView onOpenNewProject={() => setNewProjectOpen(true)} />
           )}
+          {activeSection === 'compose' && <LiveCompositionView />}
+          {activeSection === 'references' && <VisualReferencesView />}
           {activeSection === 'explore' && <ExploreStudioView />}
           {activeSection === 'identity' && <DesignIdentityView />}
           {activeSection === 'navigation' && <NavigationStudioView />}

@@ -147,6 +147,10 @@ interface StudioState {
   deleteSubprocessor: (id: string) => void;
   updateTasteBrief: (patch: Partial<TasteBriefConfig>) => void;
   addDesignReference: (ref: Omit<DesignReferenceItem, 'id'>) => void;
+  updateDesignReference: (
+    id: string,
+    patch: Partial<Omit<DesignReferenceItem, 'id'>>,
+  ) => void;
   deleteDesignReference: (id: string) => void;
   generateBlueprintFromIdea: (idea: string) => BlueprintPlan | null;
   toggleBlueprintModule: (moduleId: string) => void;
@@ -187,6 +191,7 @@ interface StudioState {
   updateNavigationProp: (key: string, value: unknown) => void;
   resetNavigationProps: () => void;
   toggleComponentVariant: (category: NonNavCategory, variantId: string) => void;
+  setPrimaryComponentVariant: (category: NonNavCategory, variantId: string) => void;
   updateComponentProp: (
     category: NonNavCategory,
     variantId: string,
@@ -1104,6 +1109,53 @@ export const useStudioStore = create<StudioState>((set, get) => {
       });
     },
 
+    setPrimaryComponentVariant: (category, variantId) => {
+      const def = getVariantById(variantId);
+      if (!def) return;
+      const meta = getCategoryMeta(category);
+
+      mutateActiveProject((p) => {
+        const current = p.selectedComponents[category] ?? [];
+        const existingIdx = current.findIndex((i) => i.variantId === variantId);
+
+        let nextList: SelectedComponentInstance[];
+        if (meta.selectionMode === 'single') {
+          const existing = existingIdx >= 0 ? current[existingIdx] : null;
+          nextList = [
+            existing ?? {
+              variantId: def.id,
+              category,
+              props: { ...def.defaultProps },
+              enabled: true,
+              addedAt: Date.now(),
+            },
+          ];
+        } else if (existingIdx >= 0) {
+          const chosen = current[existingIdx];
+          nextList = [chosen, ...current.filter((_, idx) => idx !== existingIdx)];
+        } else {
+          nextList = [
+            {
+              variantId: def.id,
+              category,
+              props: { ...def.defaultProps },
+              enabled: true,
+              addedAt: Date.now(),
+            },
+            ...current,
+          ];
+        }
+
+        return {
+          ...p,
+          selectedComponents: {
+            ...p.selectedComponents,
+            [category]: nextList,
+          },
+        };
+      });
+    },
+
     updateComponentProp: (category, variantId, key, value) => {
       mutateActiveProject((p) => {
         const list = p.selectedComponents[category] ?? [];
@@ -1320,12 +1372,42 @@ export const useStudioStore = create<StudioState>((set, get) => {
                 sourceHint: ref.sourceHint.trim(),
                 borrowNotes: ref.borrowNotes.trim(),
                 avoidNotes: ref.avoidNotes.trim(),
+                extractedColors: ref.extractedColors ? [...ref.extractedColors] : undefined,
+                borrowedElements: ref.borrowedElements ? [...ref.borrowedElements] : undefined,
               },
             ],
           },
         };
       });
       get().showToast(`Added reference "${ref.title.trim()}"`);
+    },
+
+    updateDesignReference: (id, patch) => {
+      mutateActiveProject((p) => {
+        const curr = resolveTasteBrief(p);
+        return {
+          ...p,
+          tasteBrief: {
+            ...curr,
+            references: curr.references.map((r) =>
+              r.id === id
+                ? {
+                    ...r,
+                    ...patch,
+                    extractedColors:
+                      patch.extractedColors !== undefined
+                        ? [...patch.extractedColors]
+                        : r.extractedColors,
+                    borrowedElements:
+                      patch.borrowedElements !== undefined
+                        ? [...patch.borrowedElements]
+                        : r.borrowedElements,
+                  }
+                : r,
+            ),
+          },
+        };
+      });
     },
 
     deleteDesignReference: (id) => {

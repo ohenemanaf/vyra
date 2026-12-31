@@ -1,6 +1,8 @@
 export type StudioSection =
   | 'blueprint'
   | 'overview'
+  | 'compose'
+  | 'references'
   | 'explore'
   | 'identity'
   | 'navigation'
@@ -122,12 +124,26 @@ export interface ComplianceConfig {
   productionHardening: Record<ProductionCheckId, boolean>;
 }
 
+export type ReferenceElementTag =
+  | 'navigation'
+  | 'hero'
+  | 'dashboard-layout'
+  | 'cards'
+  | 'typography'
+  | 'color-atmosphere'
+  | 'motion'
+  | 'forms';
+
 export interface DesignReferenceItem {
   id: string;
   title: string;
   sourceHint: string;
   borrowNotes: string;
   avoidNotes: string;
+  imageDataUrl?: string;
+  extractedColors?: string[];
+  borrowedElements?: ReferenceElementTag[];
+  inspirationMode?: 'structural-rhythm' | 'visual-mood' | 'interaction-cue';
 }
 
 export interface TasteBriefConfig {

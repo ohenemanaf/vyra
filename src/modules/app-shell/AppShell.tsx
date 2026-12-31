@@ -13,12 +13,14 @@ import {
   HeartHandshake,
   HelpCircle,
   Home,
+  Image as ImageIcon,
   LayoutGrid,
   Navigation2,
   Palette,
   Plus,
   Redo2,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Terminal,
   Undo2,
@@ -61,6 +63,8 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: '02 · Studio',
     items: [
+      { id: 'compose', label: 'Live Compose', icon: SlidersHorizontal },
+      { id: 'references', label: 'Visual References', icon: ImageIcon },
       { id: 'explore', label: 'Explore Gallery', icon: Compass },
       { id: 'identity', label: 'Design Identity', icon: Palette },
       { id: 'navigation', label: 'Navigation', icon: Navigation2 },
@@ -131,6 +135,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       errors,
       warnings,
       compCount,
+      refCount: activeProject.tasteBrief?.references.length ?? 0,
       hciScore: result.hciReport.overallScore,
       hciGrade: result.hciReport.grade,
       journeyDone: journey.completedCount,
@@ -185,11 +190,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                   const badge =
                     item.id === 'components' && compiledSummary
                       ? compiledSummary.compCount
-                      : item.id === 'navigation'
-                        ? NAVIGATION_VARIANTS.length
-                        : item.id === 'explore'
-                          ? VISUAL_COMPOSITIONS.length
-                          : null;
+                      : item.id === 'references' && (compiledSummary?.refCount ?? 0) > 0
+                        ? compiledSummary?.refCount ?? null
+                        : item.id === 'navigation'
+                          ? NAVIGATION_VARIANTS.length
+                          : item.id === 'explore'
+                            ? VISUAL_COMPOSITIONS.length
+                            : null;
                   const hasErrors = item.id === 'prompt' && (compiledSummary?.errors ?? 0) > 0;
                   const hasWarnings =
                     item.id === 'prompt' &&
@@ -205,7 +212,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                         !activeProject &&
                         item.id !== 'overview' &&
                         item.id !== 'explore' &&
-                        item.id !== 'blueprint'
+                        item.id !== 'blueprint' &&
+                        item.id !== 'references' &&
+                        item.id !== 'compose'
                       }
                       className={`relative w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[10px] text-[12.5px] transition-all border ${
                         isActive

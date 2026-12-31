@@ -11,6 +11,10 @@ import {
 import { resolveDesignContext } from '@/modules/context-resolver';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
 import { COMPONENT_CATEGORIES } from '@/modules/component-libraries/components/registry';
+import {
+  REFERENCE_ELEMENT_OPTIONS,
+  synthesizeVisualDirection,
+} from '@/modules/visual-intelligence';
 
 export interface PlaybookStage {
   number: 1 | 2 | 3;
@@ -35,15 +39,32 @@ export function buildTasteBriefMarkdown(rawProject: ProjectRecord): string {
   ];
 
   if (taste.references.length > 0) {
+    const synthesis = synthesizeVisualDirection(taste.references);
+    const labelByTag = new Map(REFERENCE_ELEMENT_OPTIONS.map((o) => [o.id, o.label]));
+    if (synthesis.summarySentence) {
+      lines.push('', `- **Visual Direction Synthesis:** ${synthesis.summarySentence}`);
+    }
+    if (synthesis.combinedPalette.length > 0) {
+      lines.push(
+        `- **Extracted Reference Swatches:** ${synthesis.combinedPalette.map((h) => `\`${h}\``).join(' ')}`,
+      );
+    }
     lines.push(
       '',
       `**Visual References (${taste.references.length}):**`,
-      '| Reference | Source Note | What to Borrow | What to Avoid |',
-      '| --- | --- | --- | --- |',
-      ...taste.references.map(
-        (r) =>
-          `| ${r.title} | ${r.sourceHint || '—'} | ${r.borrowNotes || '—'} | ${r.avoidNotes || '—'} |`,
-      ),
+      '| Reference | Source Note | Elements Borrowed | Extracted Swatches | What to Borrow | What to Avoid |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...taste.references.map((r) => {
+        const elems =
+          r.borrowedElements && r.borrowedElements.length > 0
+            ? r.borrowedElements.map((t) => labelByTag.get(t) ?? t).join(', ')
+            : '—';
+        const swatches =
+          r.extractedColors && r.extractedColors.length > 0
+            ? r.extractedColors.map((h) => `\`${h}\``).join(' ')
+            : '—';
+        return `| ${r.title} | ${r.sourceHint || '—'} | ${elems} | ${swatches} | ${r.borrowNotes || '—'} | ${r.avoidNotes || '—'} |`;
+      }),
     );
   } else {
     lines.push(

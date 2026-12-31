@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Plus, Sparkles, Trash2, X } from 'lucide-react';
+import { ArrowRight, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import { resolveTasteBrief } from '@/modules/architecture-engine';
+import { REFERENCE_ELEMENT_OPTIONS } from '@/modules/visual-intelligence';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 
 export const TasteBriefSection: React.FC = () => {
@@ -8,6 +9,7 @@ export const TasteBriefSection: React.FC = () => {
   const updateTasteBrief = useStudioStore((s) => s.updateTasteBrief);
   const addDesignReference = useStudioStore((s) => s.addDesignReference);
   const deleteDesignReference = useStudioStore((s) => s.deleteDesignReference);
+  const setActiveSection = useStudioStore((s) => s.setActiveSection);
 
   const [moodDraft, setMoodDraft] = useState('');
   const [antiDraft, setAntiDraft] = useState('');
@@ -63,9 +65,16 @@ export const TasteBriefSection: React.FC = () => {
             </p>
           </div>
         </div>
-        <span className="text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F3FF] text-[#6557E8]">
-          Take inspiration, don&apos;t copy
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveSection('references')}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#6557E8] transition-colors"
+          >
+            Open Visual References Studio
+            <ArrowRight size={11} />
+          </button>
+        </div>
       </div>
 
       {/* Originality Mandate */}
@@ -238,25 +247,62 @@ export const TasteBriefSection: React.FC = () => {
                 key={ref.id}
                 className="p-3 rounded-xl border border-[#EAEAE6] bg-[#F9F9F8] flex items-start justify-between gap-3"
               >
-                <div className="min-w-0 text-[11.5px] space-y-0.5">
-                  <div className="font-semibold text-[#1A1C1E] flex items-center gap-2">
-                    <span className="truncate">{ref.title}</span>
-                    {ref.sourceHint && (
-                      <span className="font-mono text-[10px] text-[#6557E8] truncate">
-                        {ref.sourceHint}
-                      </span>
+                <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                  {ref.imageDataUrl && (
+                    <img
+                      src={ref.imageDataUrl}
+                      alt={ref.title}
+                      className="w-12 h-10 rounded-md object-cover border border-[#EAEAE6] shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0 text-[11.5px] space-y-1 flex-1">
+                    <div className="font-semibold text-[#1A1C1E] flex items-center gap-2">
+                      <span className="truncate">{ref.title}</span>
+                      {ref.sourceHint && (
+                        <span className="font-mono text-[10px] text-[#6557E8] truncate">
+                          {ref.sourceHint}
+                        </span>
+                      )}
+                    </div>
+                    {ref.extractedColors && ref.extractedColors.length > 0 && (
+                      <div className="flex items-center gap-1">
+                        {ref.extractedColors.map((hex) => (
+                          <span
+                            key={hex}
+                            title={hex}
+                            className="w-3 h-3 rounded-full border border-black/10"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                      </div>
+                    )}
+                    {ref.borrowedElements && ref.borrowedElements.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {ref.borrowedElements.map((tag) => {
+                          const label =
+                            REFERENCE_ELEMENT_OPTIONS.find((o) => o.id === tag)?.shortLabel ?? tag;
+                          return (
+                            <span
+                              key={tag}
+                              className="px-1.5 py-0.5 rounded-full bg-[#F5F3FF] text-[#6557E8] text-[9.5px] font-medium"
+                            >
+                              {label}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {ref.borrowNotes && (
+                      <div className="text-[#5A5E63]">
+                        <span className="font-medium text-[#2F7A5D]">Borrow:</span> {ref.borrowNotes}
+                      </div>
+                    )}
+                    {ref.avoidNotes && (
+                      <div className="text-[#5A5E63]">
+                        <span className="font-medium text-[#A96812]">Avoid:</span> {ref.avoidNotes}
+                      </div>
                     )}
                   </div>
-                  {ref.borrowNotes && (
-                    <div className="text-[#5A5E63]">
-                      <span className="font-medium text-[#2F7A5D]">Borrow:</span> {ref.borrowNotes}
-                    </div>
-                  )}
-                  {ref.avoidNotes && (
-                    <div className="text-[#5A5E63]">
-                      <span className="font-medium text-[#A96812]">Avoid:</span> {ref.avoidNotes}
-                    </div>
-                  )}
                 </div>
                 <button
                   type="button"

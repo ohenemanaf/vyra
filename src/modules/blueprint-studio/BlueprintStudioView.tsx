@@ -769,11 +769,18 @@ export const BlueprintStudioView: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveSection('identity')}
+                  onClick={() => setActiveSection('compose')}
                   className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full border border-[#EAEAE6] bg-white hover:border-[#D4D4CE] text-[#1A1C1E] text-[12.5px] font-medium transition-colors"
                 >
                   Continue to 02 · Studio
                   <ArrowRight size={13.5} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSection('references')}
+                  className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-full text-[#5A5E63] hover:text-[#1A1C1E] hover:bg-[#F9F9F8] text-[12px] font-medium transition-colors"
+                >
+                  Add Visual References
                 </button>
               </div>
             </section>

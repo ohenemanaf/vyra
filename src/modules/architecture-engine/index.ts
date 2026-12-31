@@ -114,7 +114,15 @@ export function resolveTasteBrief(project: ProjectRecord): TasteBriefConfig {
         ? raw.originalityRule
         : DEFAULT_TASTE_BRIEF.originalityRule,
     references: Array.isArray(raw.references)
-      ? raw.references.map((r) => ({ ...r }))
+      ? raw.references.map((r) => ({
+          ...r,
+          extractedColors: Array.isArray(r.extractedColors)
+            ? [...r.extractedColors]
+            : undefined,
+          borrowedElements: Array.isArray(r.borrowedElements)
+            ? [...r.borrowedElements]
+            : undefined,
+        }))
       : [],
     antiPatterns: Array.isArray(raw.antiPatterns)
       ? [...raw.antiPatterns]
