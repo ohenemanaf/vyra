@@ -31,6 +31,7 @@ import { VISUAL_PERSONALITY_PRESETS } from '@/modules/design-identity/presets';
 import { VISUAL_COMPOSITIONS } from '@/modules/explore/compositions';
 import { NAVIGATION_VARIANTS } from '@/modules/component-libraries/navigation/definitions';
 import { computeJourneyProgress } from '@/modules/blueprint-engine';
+import { inspectProjectQuality } from '@/modules/validation-engine/inspector';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import { compileDevelopmentPrompt } from '@/modules/prompt-compiler';
 import { copyToClipboard } from '@/modules/export-utils';
@@ -130,6 +131,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       hciScore: result.hciReport.overallScore,
       hasSavedSnapshot,
     });
+    const quality = inspectProjectQuality(activeProject);
     return {
       result,
       errors,
@@ -140,6 +142,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       hciGrade: result.hciReport.grade,
       journeyDone: journey.completedCount,
       journeyTotal: journey.total,
+      readinessScore: quality.readinessScore,
     };
   }, [activeProject, promptHistory]);
 
@@ -246,7 +249,18 @@ export const AppShell: React.FC<AppShellProps> = ({
                             {compiledSummary?.errors}
                           </span>
                         )}
-                        {hasWarnings && (
+                        {!hasErrors && item.id === 'prompt' && compiledSummary && (
+                          <span
+                            className={`text-[10px] font-mono vp-tabular px-1.5 py-0.5 rounded-full font-medium ${
+                              compiledSummary.readinessScore >= 82
+                                ? 'bg-[#2F7A5D]/12 text-[#2F7A5D]'
+                                : 'bg-amber-500/15 text-[#A96812]'
+                            }`}
+                          >
+                            {compiledSummary.readinessScore}%
+                          </span>
+                        )}
+                        {hasWarnings && item.id !== 'prompt' && (
                           <span className="text-[10px] vp-tabular px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 font-medium">
                             {compiledSummary?.warnings}
                           </span>

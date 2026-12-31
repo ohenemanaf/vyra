@@ -16,6 +16,79 @@ import { COMPONENT_CATEGORIES } from '@/modules/component-libraries/components/r
 
 export type AssistantExportTarget = 'claude-md' | 'cursorrules' | 'tasks';
 
+export interface PhasedRoadmapStage {
+  phaseNumber: 1 | 2 | 3 | 4;
+  code: string;
+  title: string;
+  items: string[];
+}
+
+export function buildPhasedRoadmap(rawProject: ProjectRecord): PhasedRoadmapStage[] {
+  const project = normalizeProjectRecord(rawProject);
+  const arch = project.architectureConfig;
+  const complianceCfg = resolveComplianceConfig(project);
+  const hardeningCount = countEnabledProductionChecks(complianceCfg);
+  const navName = project.selectedNavigation ? project.selectedNavigation.variantId : 'Responsive Navigation Shell';
+  const acceptedBp = (project.blueprint?.modules ?? []).filter((m) => m.accepted);
+
+  const byPhase = (num: 1 | 2 | 3 | 4) =>
+    acceptedBp.filter((m) => m.phase === num).map((m) => m.name);
+
+  const phase1Items = Array.from(
+    new Set([
+      'Project setup & modular folders',
+      'Dependencies & local font bundling',
+      `Design tokens (--vp-*, ${project.designIdentity.personalityName})`,
+      ...byPhase(1),
+    ]),
+  );
+
+  const phase2Items = Array.from(
+    new Set([
+      `Primary navigation (${navName})`,
+      'Responsive layout & routing shell',
+      arch.authStrategy !== 'none'
+        ? `Authentication (${arch.authStrategy})`
+        : 'Access boundaries & workspace state',
+      ...byPhase(2),
+    ]),
+  );
+
+  const phase3Items = Array.from(
+    new Set([
+      ...(byPhase(3).length > 0
+        ? byPhase(3)
+        : [
+            `Core ${getDomainBlueprint(arch.domainId).name} views`,
+            'Primary interactive flows & dashboards',
+          ]),
+      arch.schemaEntities.length > 0
+        ? `Database schema (${arch.schemaEntities.length} entities)`
+        : `Persistence (${arch.databaseEngine})`,
+      arch.apiEndpoints.length > 0
+        ? `API contracts (${arch.apiEndpoints.length} endpoints)`
+        : `API layer (${arch.apiStyle})`,
+    ]),
+  );
+
+  const phase4Items = Array.from(
+    new Set([
+      `Accessibility (WCAG 2.2 ${project.experienceConfig.wcagTarget})`,
+      'Error, empty & loading recovery states',
+      `Security & GDPR hardening (${hardeningCount}/${PRODUCTION_HARDENING_CHECKS.length} checks)`,
+      'Automated testing & build verification',
+      ...byPhase(4),
+    ]),
+  );
+
+  return [
+    { phaseNumber: 1, code: 'PHASE 01', title: 'FOUNDATION', items: phase1Items },
+    { phaseNumber: 2, code: 'PHASE 02', title: 'APPLICATION SHELL', items: phase2Items },
+    { phaseNumber: 3, code: 'PHASE 03', title: 'CORE FEATURES', items: phase3Items },
+    { phaseNumber: 4, code: 'PHASE 04', title: 'QUALITY', items: phase4Items },
+  ];
+}
+
 export interface ImplementationTask {
   id: string;
   phase: string;
@@ -305,6 +378,34 @@ export function generateTaskList(rawProject: ProjectRecord): ImplementationTask[
     ],
   });
 
+  if (project.blueprint) {
+    const acceptedMods = project.blueprint.modules.filter((m) => m.accepted);
+    for (const mod of acceptedMods) {
+      const phaseLabel =
+        mod.phase === 1
+          ? p1
+          : mod.phase === 2
+            ? p2
+            : mod.phase === 3
+              ? 'Phase 3 · Data Model & API Contracts'
+              : 'Phase 5 · Verification & Release';
+      tasks.push({
+        id: nextId(),
+        phase: phaseLabel,
+        title: `Blueprint Module: ${mod.name}`,
+        layer: mod.category === 'data' || mod.category === 'ops' ? 'Backend' : 'Frontend',
+        summary: mod.rationale,
+        dependsOn: mod.phase > 1 ? [tTokens] : [],
+        acceptanceCriteria: [
+          `Priority: ${mod.priority.toUpperCase()}.`,
+          ...(mod.linkedEntities && mod.linkedEntities.length > 0
+            ? [`Covers data entities: ${mod.linkedEntities.join(', ')}.`]
+            : ['Integrates cleanly with active design tokens and navigation shell.']),
+        ],
+      });
+    }
+  }
+
   return tasks;
 }
 
@@ -384,6 +485,11 @@ export function compileAssistantAdapter(
       '- Never introduce dead placeholder buttons, hardcoded hex colors bypassing `--vp-*` tokens, or unvalidated API handlers.',
       '- Keep pure compilation/domain modules free of React presentation imports.',
       '- Always run typecheck, unit tests, and production build before concluding work.',
+      '',
+      '## Recommended Execution Order (PHASE 01–04)',
+      ...buildPhasedRoadmap(project).map(
+        (stage) => `- **${stage.code} — ${stage.title}:** ${stage.items.join(' → ')}`,
+      ),
     ]
       .filter((line) => line !== null)
       .join('\n');
@@ -450,10 +556,16 @@ export function compileAssistantAdapter(
   // tasks
   const tasks = generateTaskList(project);
   const phases = Array.from(new Set(tasks.map((t) => t.phase)));
+  const roadmap = buildPhasedRoadmap(project);
   const lines = [
     `# Implementation Tasks — ${project.name}`,
     '',
     `Generated phased ticket plan (${tasks.length} tasks) for **${domain.name}** using \`${metadata.targetStack}\`.`,
+    '',
+    '## Execution Sequence (PHASE 01–04)',
+    ...roadmap.map(
+      (stage) => `- **${stage.code} — ${stage.title}:** ${stage.items.join(' · ')}`,
+    ),
     '',
   ];
 

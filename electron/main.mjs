@@ -68,14 +68,16 @@ function createApplicationMenu() {
 }
 
 function createWindow() {
+  const iconPath = path.resolve(__dirname, '../build/icon.png');
   mainWindow = new BrowserWindow({
     width: 1440,
     height: 920,
     minWidth: 1080,
     minHeight: 700,
     title: 'VYRA — Design. Define. Develop.',
-    backgroundColor: '#F7F8FC',
+    backgroundColor: '#F9F9F8',
     show: false,
+    ...(fs.existsSync(iconPath) ? { icon: iconPath } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

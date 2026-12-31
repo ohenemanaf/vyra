@@ -34,6 +34,8 @@ import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import type { PromptOutputFormat } from '@/types/schema';
 import { ProjectContextBuilder } from './ProjectContextBuilder';
 import { ReadinessChecklistModal } from './ReadinessChecklistModal';
+import { QualityInspectorPanel } from './QualityInspectorPanel';
+import { inspectProjectQuality } from '@/modules/validation-engine/inspector';
 
 const FORMAT_GROUPS: Array<{
   label: string;
@@ -84,7 +86,7 @@ export const PromptOutputView: React.FC = () => {
   const showToast = useStudioStore((s) => s.showToast);
 
   const [format, setFormat] = useState<PromptOutputFormat>('master');
-  const [viewMode, setViewMode] = useState<'structured' | 'markdown' | 'edit' | 'context' | 'playbook' | 'tasks' | 'diff'>('structured');
+  const [viewMode, setViewMode] = useState<'inspector' | 'structured' | 'markdown' | 'edit' | 'context' | 'playbook' | 'tasks' | 'diff'>('structured');
   const [sidebarTab, setSidebarTab] = useState<'sections' | 'hci' | 'validation' | 'deps'>('hci');
   const [diffBaseId, setDiffBaseId] = useState<string>('');
   const [showChecklist, setShowChecklist] = useState(false);
@@ -117,6 +119,11 @@ export const PromptOutputView: React.FC = () => {
   const checklist = useMemo(() => {
     if (!project) return null;
     return evaluateReadinessChecklist(project);
+  }, [project]);
+
+  const qualityReport = useMemo(() => {
+    if (!project) return null;
+    return inspectProjectQuality(project);
   }, [project]);
 
   const tasks = useMemo(() => {
@@ -449,6 +456,28 @@ export const PromptOutputView: React.FC = () => {
             <div className="inline-flex p-0.5 rounded-lg bg-black/[0.05] text-[11.5px]">
               <button
                 type="button"
+                onClick={() => setViewMode('inspector')}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md ${
+                  viewMode === 'inspector'
+                    ? 'bg-white text-[#1A1C1E] font-medium shadow-xs'
+                    : 'text-[#5A5E63]'
+                }`}
+              >
+                Inspector
+                {qualityReport && (
+                  <span
+                    className={`text-[9.5px] font-mono vp-tabular px-1 py-0.2 rounded-full ${
+                      qualityReport.readinessScore >= 82
+                        ? 'bg-[#2F7A5D]/12 text-[#2F7A5D]'
+                        : 'bg-amber-500/15 text-[#A96812]'
+                    }`}
+                  >
+                    {qualityReport.readinessScore}%
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={() => setViewMode('structured')}
                 className={`px-2.5 py-1 rounded-md ${
                   viewMode === 'structured'
@@ -655,6 +684,9 @@ export const PromptOutputView: React.FC = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto studio-scrollbar p-6 bg-[#F9F9F8]">
+          {viewMode === 'inspector' && qualityReport && (
+            <QualityInspectorPanel report={qualityReport} />
+          )}
           {viewMode === 'structured' && (
             <div className="max-w-[840px] mx-auto flex flex-col gap-4">
               {isManuallyEdited && (

@@ -14,8 +14,10 @@ import { VyraLogo } from '@/components/VyraLogo';
 import { compileDevelopmentPrompt } from '@/modules/prompt-compiler';
 import {
   compileAssistantAdapter,
+  buildPhasedRoadmap,
   type AssistantExportTarget,
 } from '@/modules/prompt-compiler/assistants';
+import { inspectProjectQuality } from '@/modules/validation-engine/inspector';
 import { buildThreeStagePlaybook } from '@/modules/prompt-compiler/playbook';
 import { buildCssCustomPropertiesBlock } from '@/modules/design-identity/tokens';
 import {
@@ -36,6 +38,7 @@ export const InitializeCliView: React.FC = () => {
   const [nativeBusy, setNativeBusy] = useState(false);
 
   const desktop = window.vyraDesktop;
+  const setActiveSection = useStudioStore((s) => s.setActiveSection);
 
   const slug = useMemo(
     () => (project ? sanitizeFilename(project.name) : 'my-project'),
@@ -49,6 +52,16 @@ export const InitializeCliView: React.FC = () => {
 
   const playbookStages = useMemo(
     () => (project ? buildThreeStagePlaybook(project) : []),
+    [project],
+  );
+
+  const roadmap = useMemo(
+    () => (project ? buildPhasedRoadmap(project) : []),
+    [project],
+  );
+
+  const qualityReport = useMemo(
+    () => (project ? inspectProjectQuality(project) : null),
     [project],
   );
 
@@ -232,6 +245,71 @@ export const InitializeCliView: React.FC = () => {
             </button>
           </div>
         )}
+
+        {/* Phased AI Execution Order (PHASE 01–04) */}
+        <section className="rounded-2xl bg-white border border-[#EAEAE6] p-5 flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-[14.5px] font-semibold text-[#1A1C1E]">
+                Phased AI Execution Order
+              </h2>
+              <p className="text-[12px] text-[#5A5E63] mt-0.5">
+                Embedded automatically inside <code className="font-mono">CLAUDE.md</code> and <code className="font-mono">IMPLEMENTATION_TASKS.md</code> so coding assistants build in dependency order.
+              </p>
+            </div>
+            {qualityReport && (
+              <div className="flex items-center gap-2">
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold vp-tabular ${
+                    qualityReport.readinessScore >= 82
+                      ? 'bg-[#2F7A5D]/12 text-[#2F7A5D]'
+                      : 'bg-amber-500/12 text-[#A96812]'
+                  }`}
+                >
+                  Readiness {qualityReport.readinessScore}%
+                </span>
+                {qualityReport.readinessScore < 80 && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveSection('prompt')}
+                    className="px-2.5 py-1 rounded-full border border-[#EAEAE6] bg-[#F9F9F8] hover:border-[#6557E8]/40 text-[11px] font-medium text-[#6557E8]"
+                  >
+                    Open Inspector
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {roadmap.map((stage) => (
+              <div
+                key={stage.code}
+                className="rounded-xl bg-[#F9F9F8] border border-[#EAEAE6] p-3.5 flex flex-col gap-2"
+              >
+                <div>
+                  <div className="text-[10px] font-mono font-semibold text-[#6557E8]">
+                    {stage.code}
+                  </div>
+                  <div className="text-[12.5px] font-semibold text-[#1A1C1E]">
+                    {stage.title}
+                  </div>
+                </div>
+                <ul className="flex flex-col gap-1">
+                  {stage.items.map((item) => (
+                    <li
+                      key={item}
+                      className="text-[11px] text-[#5A5E63] flex items-start gap-1.5 leading-snug"
+                    >
+                      <Check size={11} className="text-[#2F7A5D] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {!desktop?.isDesktop && (
           <div className="rounded-xl bg-[#F5F3FF] border border-[#EDE9FE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[#1A1C1E]">

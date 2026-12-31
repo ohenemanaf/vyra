@@ -298,6 +298,86 @@ export function validateProjectConfiguration(
   // 11. Legal, Privacy, GDPR Hard-Delete & 18-Point Production Hardening Checks
   issues.push(...validateComplianceAndHardening(project));
 
+  // 12. Blueprint & Cross-Domain Architectural Conflicts
+  const arch = project.architectureConfig;
+  const bp = project.blueprint;
+
+  if (
+    (bp?.offlineFirst || arch.databaseEngine === 'indexeddb-local') &&
+    (arch.authStrategy === 'jwt-oauth' || arch.authStrategy === 'session-cookie')
+  ) {
+    issues.push({
+      id: 'conflict-offline-cloud-auth',
+      severity: 'warning',
+      category: 'architecture',
+      title: 'Offline-first paired with cloud-only auth',
+      description: `Offline-first or local storage (${arch.databaseEngine}) is combined with ${arch.authStrategy}, which typically assumes continuous server reachability.`,
+      suggestion:
+        'Use local-first unlock, passkeys/WebAuthn, or explicitly define an offline session grace period & token refresh strategy.',
+      targetSection: 'architecture',
+    });
+  }
+
+  if (bp?.realtimeNeeded && arch.backendPattern === 'none-static') {
+    issues.push({
+      id: 'conflict-realtime-static-backend',
+      severity: 'warning',
+      category: 'architecture',
+      title: 'Real-time updates require a live backend',
+      description:
+        'Your Blueprint calls for real-time updates, but Backend Pattern is set to "none-static".',
+      suggestion:
+        'Switch Backend Pattern to BFF routes, modular monolith, or serverless with WebSockets / SSE.',
+      targetSection: 'architecture',
+    });
+  }
+
+  if (
+    bp?.multiTenant &&
+    (arch.authorizationModel === 'none' || arch.authorizationModel === 'owner-scoped')
+  ) {
+    issues.push({
+      id: 'conflict-multitenant-no-rbac',
+      severity: 'warning',
+      category: 'architecture',
+      title: 'Multi-tenant workspaces lack RBAC/ABAC isolation',
+      description: `Multi-tenant workspaces are enabled, but Authorization Model is "${arch.authorizationModel}".`,
+      suggestion:
+        'Switch Authorization Model to RBAC or ABAC and enforce tenant scoping on every query.',
+      targetSection: 'architecture',
+    });
+  }
+
+  if (
+    ['healthcare', 'fintech', 'banking', 'education'].includes(arch.domainId) &&
+    !arch.securityControls.auditLogging
+  ) {
+    issues.push({
+      id: 'conflict-regulated-domain-audit',
+      severity: 'warning',
+      category: 'compliance',
+      title: `Audit logging disabled for ${arch.domainId} domain`,
+      description: `Sensitive ${arch.domainId} applications should record privileged reads, updates, and destructive actions.`,
+      suggestion: 'Enable Audit Logging in Systems & Stack or apply the security baseline.',
+      targetSection: 'architecture',
+    });
+  }
+
+  if ((components.states?.length ?? 0) === 0) {
+    issues.push({
+      id: 'conflict-error-handling-missing',
+      severity: 'info',
+      category: 'missing',
+      title: 'Error, empty, or loading states not specified',
+      description:
+        'No resilience/state UI variants are selected. AI assistants often skip recovery paths unless explicitly specified.',
+      suggestion: 'Add Error Recovery or Empty Canvas states from Component Studio.',
+      targetSection: 'components',
+      targetCategory: 'states',
+      quickFixVariantId: 'state-error-recovery',
+    });
+  }
+
   const order = { error: 0, warning: 1, info: 2 };
   return issues.sort((a, b) => order[a.severity] - order[b.severity]);
 }
