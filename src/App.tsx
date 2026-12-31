@@ -6,6 +6,11 @@ import { StudioCommandPalette } from '@/modules/app-shell/StudioCommandPalette';
 import { ShortcutsModal } from '@/modules/app-shell/ShortcutsModal';
 import { useStudioStore } from '@/store/useStudioStore';
 
+const BlueprintStudioView = lazy(() =>
+  import('@/modules/blueprint-studio/BlueprintStudioView').then((m) => ({
+    default: m.BlueprintStudioView,
+  })),
+);
 const OverviewView = lazy(() =>
   import('@/modules/app-shell/OverviewView').then((m) => ({ default: m.OverviewView })),
 );
@@ -145,6 +150,7 @@ export const App: React.FC = () => {
         onOpenLanding={() => setShowLanding(true)}
       >
         <Suspense fallback={<ViewFallback />}>
+          {activeSection === 'blueprint' && <BlueprintStudioView />}
           {activeSection === 'overview' && (
             <OverviewView onOpenNewProject={() => setNewProjectOpen(true)} />
           )}

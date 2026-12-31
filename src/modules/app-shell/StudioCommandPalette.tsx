@@ -62,6 +62,14 @@ export const StudioCommandPalette: React.FC<StudioCommandPaletteProps> = ({
   const items = useMemo<CommandItem[]>(() => {
     const list: CommandItem[] = [
       {
+        id: 'nav-blueprint',
+        group: 'Navigation',
+        label: 'VYRA Blueprint',
+        sublabel: 'Describe your idea, infer modules & apply smart defaults',
+        icon: <Sparkles size={14} />,
+        run: () => setActiveSection('blueprint'),
+      },
+      {
         id: 'nav-overview',
         group: 'Navigation',
         label: 'Overview Dashboard',

@@ -132,6 +132,18 @@ export function normalizeProjectRecord(project: ProjectRecord): ProjectRecord {
     ...project,
     complianceConfig: resolveComplianceConfig(project),
     tasteBrief: resolveTasteBrief(project),
+    blueprint: partial.blueprint
+      ? {
+          ...partial.blueprint,
+          userRoles: [...(partial.blueprint.userRoles ?? [])],
+          coreWorkflows: [...(partial.blueprint.coreWorkflows ?? [])],
+          modules: (partial.blueprint.modules ?? []).map((m) => ({
+            ...m,
+            linkedVariantIds: m.linkedVariantIds ? [...m.linkedVariantIds] : undefined,
+            linkedEntities: m.linkedEntities ? [...m.linkedEntities] : undefined,
+          })),
+        }
+      : undefined,
     checklistOverrides: partial.checklistOverrides
       ? { ...partial.checklistOverrides }
       : {},

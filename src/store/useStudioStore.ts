@@ -3,6 +3,8 @@ import type {
   ApiEndpointSpec,
   ApplicationDomainId,
   ArchitectureConfig,
+  BlueprintModuleDecision,
+  BlueprintPlan,
   ColorPaletteTokens,
   ComplianceConfig,
   ComponentCategory,
@@ -45,6 +47,7 @@ import {
   resolveComplianceConfig,
   resolveTasteBrief,
 } from '@/modules/architecture-engine';
+import { analyzeProjectIdea } from '@/modules/blueprint-engine';
 import {
   getCategoryMeta,
   getVariantById,
@@ -145,6 +148,30 @@ interface StudioState {
   updateTasteBrief: (patch: Partial<TasteBriefConfig>) => void;
   addDesignReference: (ref: Omit<DesignReferenceItem, 'id'>) => void;
   deleteDesignReference: (id: string) => void;
+  generateBlueprintFromIdea: (idea: string) => BlueprintPlan | null;
+  toggleBlueprintModule: (moduleId: string) => void;
+  addCustomBlueprintModule: (mod: Omit<BlueprintModuleDecision, 'id'>) => void;
+  removeBlueprintModule: (moduleId: string) => void;
+  updateBlueprintPlan: (
+    patch: Partial<
+      Pick<
+        BlueprintPlan,
+        | 'offlineFirst'
+        | 'realtimeNeeded'
+        | 'multiTenant'
+        | 'recommendedPersonalityId'
+        | 'recommendedNavigationId'
+        | 'targetAudience'
+        | 'userRoles'
+        | 'applicationType'
+      >
+    >,
+  ) => void;
+  applyBlueprintToProject: (options?: {
+    applyVisuals?: boolean;
+    applyArchitecture?: boolean;
+    applyComponents?: boolean;
+  }) => void;
   applyDomainBlueprint: (domainId: ApplicationDomainId, includeComponents?: boolean) => void;
   applySecurityBaseline: () => void;
   addSchemaEntity: (name: string, description: string) => void;
@@ -1312,6 +1339,210 @@ export const useStudioStore = create<StudioState>((set, get) => {
           },
         };
       });
+    },
+
+    generateBlueprintFromIdea: (idea) => {
+      const active = get().projects.find((p) => p.id === get().activeProjectId);
+      if (!active) return null;
+      const plan = analyzeProjectIdea(idea, active);
+      mutateActiveProject((p) => ({
+        ...p,
+        blueprint: plan,
+        metadata: {
+          ...p.metadata,
+          problemStatement: p.metadata.problemStatement?.trim()
+            ? p.metadata.problemStatement
+            : plan.ideaStatement,
+        },
+      }));
+      get().showToast(`Blueprint generated (${plan.modules.length} modules suggested)`);
+      return plan;
+    },
+
+    toggleBlueprintModule: (moduleId) => {
+      mutateActiveProject((p) => {
+        if (!p.blueprint) return p;
+        return {
+          ...p,
+          blueprint: {
+            ...p.blueprint,
+            modules: p.blueprint.modules.map((m) =>
+              m.id === moduleId ? { ...m, accepted: !m.accepted } : m,
+            ),
+          },
+        };
+      });
+    },
+
+    addCustomBlueprintModule: (mod) => {
+      mutateActiveProject((p) => {
+        if (!p.blueprint) return p;
+        return {
+          ...p,
+          blueprint: {
+            ...p.blueprint,
+            modules: [
+              ...p.blueprint.modules,
+              {
+                ...mod,
+                id: createId('mod_custom'),
+                name: mod.name.trim(),
+                rationale: mod.rationale.trim() || 'Custom module added by user.',
+              },
+            ],
+          },
+        };
+      });
+      get().showToast(`Added module "${mod.name.trim()}"`);
+    },
+
+    removeBlueprintModule: (moduleId) => {
+      mutateActiveProject((p) => {
+        if (!p.blueprint) return p;
+        return {
+          ...p,
+          blueprint: {
+            ...p.blueprint,
+            modules: p.blueprint.modules.filter((m) => m.id !== moduleId),
+          },
+        };
+      });
+    },
+
+    updateBlueprintPlan: (patch) => {
+      mutateActiveProject((p) => {
+        if (!p.blueprint) return p;
+        return {
+          ...p,
+          blueprint: {
+            ...p.blueprint,
+            ...patch,
+            userRoles: patch.userRoles ? [...patch.userRoles] : p.blueprint.userRoles,
+          },
+        };
+      });
+    },
+
+    applyBlueprintToProject: (options) => {
+      const applyVisuals = options?.applyVisuals !== false;
+      const applyArchitecture = options?.applyArchitecture !== false;
+      const applyComponents = options?.applyComponents !== false;
+
+      mutateActiveProject((p) => {
+        const bp = p.blueprint;
+        if (!bp) return p;
+
+        const domainBp = getDomainBlueprint(bp.inferredDomainId);
+        const acceptedModules = bp.modules.filter((m) => m.accepted);
+        const coreFeatures = acceptedModules
+          .filter((m) => m.priority !== 'optional')
+          .map((m) => m.name);
+        const secondaryFeatures = acceptedModules
+          .filter((m) => m.priority === 'optional')
+          .map((m) => m.name);
+
+        const traitTags: string[] = [];
+        if (bp.offlineFirst) traitTags.push('Offline-first / local-first storage required');
+        if (bp.realtimeNeeded) traitTags.push('Real-time updates & optimistic UI');
+        if (bp.multiTenant) traitTags.push('Multi-tenant workspace & RBAC isolation');
+
+        const existingConstraints = p.metadata.technicalConstraints?.trim() ?? '';
+        const nextConstraintParts = existingConstraints ? [existingConstraints] : [];
+        for (const tag of traitTags) {
+          if (!existingConstraints.toLowerCase().includes(tag.toLowerCase())) {
+            nextConstraintParts.push(tag);
+          }
+        }
+
+        let nextIdentity = p.designIdentity;
+        let nextNav = p.selectedNavigation;
+        if (applyVisuals) {
+          nextIdentity = cloneIdentity(getPersonalityById(bp.recommendedPersonalityId).identity);
+          const navInst = makeInstance(bp.recommendedNavigationId, {
+            brandName: p.name || 'Studio',
+          });
+          if (navInst && navInst.category === 'navigation') {
+            nextNav = navInst;
+          }
+        }
+
+        let nextArch = p.architectureConfig;
+        if (applyArchitecture) {
+          const domainChanged = p.architectureConfig.domainId !== bp.inferredDomainId;
+          const baseArch: ArchitectureConfig = domainChanged
+            ? JSON.parse(JSON.stringify(domainBp.recommendedArchitecture))
+            : {
+                ...p.architectureConfig,
+                securityControls: { ...p.architectureConfig.securityControls },
+                performanceTargets: { ...p.architectureConfig.performanceTargets },
+                testingSuite: { ...p.architectureConfig.testingSuite },
+              };
+
+          if (bp.offlineFirst) {
+            baseArch.databaseEngine = 'indexeddb-local';
+          }
+          if (bp.multiTenant) {
+            baseArch.securityControls.auditLogging = true;
+          }
+          if (domainChanged || baseArch.schemaEntities.length === 0) {
+            baseArch.schemaEntities = buildStarterSchemaForDomain(bp.inferredDomainId);
+          }
+          if (domainChanged || baseArch.apiEndpoints.length === 0) {
+            baseArch.apiEndpoints = buildStarterEndpointsForDomain(bp.inferredDomainId);
+          }
+          baseArch.domainId = bp.inferredDomainId;
+          nextArch = baseArch;
+        }
+
+        const nextSelected = applyComponents
+          ? deepCloneSelected(p.selectedComponents)
+          : p.selectedComponents;
+
+        if (applyComponents) {
+          for (const mod of acceptedModules) {
+            for (const variantId of mod.linkedVariantIds ?? []) {
+              const def = getVariantById(variantId);
+              if (!def || def.category === 'navigation') continue;
+              const cat = def.category as NonNavCategory;
+              const existingList = nextSelected[cat];
+              if (existingList.some((inst) => inst.variantId === variantId)) continue;
+              const inst = makeInstance(variantId);
+              if (!inst) continue;
+              const meta = getCategoryMeta(cat);
+              if (meta.selectionMode === 'single') {
+                nextSelected[cat] = [inst];
+              } else {
+                nextSelected[cat] = [...existingList, inst];
+              }
+            }
+          }
+        }
+
+        return {
+          ...p,
+          designIdentity: nextIdentity,
+          selectedNavigation: nextNav,
+          selectedComponents: nextSelected,
+          architectureConfig: nextArch,
+          metadata: {
+            ...p.metadata,
+            domain: domainBp.name,
+            audience: bp.targetAudience,
+            userRoles: [...bp.userRoles],
+            problemStatement: p.metadata.problemStatement?.trim()
+              ? p.metadata.problemStatement
+              : bp.ideaStatement,
+            coreFeatures,
+            secondaryFeatures,
+            technicalConstraints: nextConstraintParts.join('; '),
+          },
+          blueprint: {
+            ...bp,
+            appliedAt: Date.now(),
+          },
+        };
+      });
+      get().showToast('Blueprint applied to workspace');
     },
 
     savePromptSnapshot: async (title) => {

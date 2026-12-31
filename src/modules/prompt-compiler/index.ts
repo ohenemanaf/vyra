@@ -24,6 +24,7 @@ import { COMPONENT_CATEGORIES } from '@/modules/component-libraries/components/r
 import { countWords, estimateTokens, stripMarkdownToPlainText } from './formatters';
 import { buildArchitectureSummaryMarkdown, buildFocusedPromptSections } from './formats';
 import { buildTasteBriefMarkdown } from './playbook';
+import { buildBlueprintPromptSummary } from '@/modules/blueprint-engine';
 
 function formatConfiguredProps(selection: ResolvedVariantSelection): string[] {
   const mappers = selection.definition.promptSpec.propPromptMappers ?? {};
@@ -113,7 +114,10 @@ export function compileDevelopmentPrompt(
     project.metadata.goals.trim() ? `**Primary Goals:** ${project.metadata.goals.trim()}` : null,
     project.metadata.notes.trim() ? `**Additional Notes:** ${project.metadata.notes.trim()}` : null,
   ].filter(Boolean);
-  sections.push(makeSection(1, 'project-context', 'Project Context', contextLines.join('\n')));
+  const contextBody = project.blueprint
+    ? `${contextLines.join('\n')}\n\n${buildBlueprintPromptSummary(project.blueprint)}`
+    : contextLines.join('\n');
+  sections.push(makeSection(1, 'project-context', 'Project Context', contextBody));
 
   // 2. Design Direction
   const directionBody = [

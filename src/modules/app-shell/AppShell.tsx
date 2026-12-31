@@ -19,6 +19,7 @@ import {
   Plus,
   Redo2,
   Search,
+  Sparkles,
   Terminal,
   Undo2,
 } from 'lucide-react';
@@ -27,6 +28,7 @@ import type { StudioSection } from '@/types/schema';
 import { VISUAL_PERSONALITY_PRESETS } from '@/modules/design-identity/presets';
 import { VISUAL_COMPOSITIONS } from '@/modules/explore/compositions';
 import { NAVIGATION_VARIANTS } from '@/modules/component-libraries/navigation/definitions';
+import { computeJourneyProgress } from '@/modules/blueprint-engine';
 import { useActiveProject, useStudioStore } from '@/store/useStudioStore';
 import { compileDevelopmentPrompt } from '@/modules/prompt-compiler';
 import { copyToClipboard } from '@/modules/export-utils';
@@ -50,11 +52,14 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Studio',
-    items: [{ id: 'overview', label: 'Overview', icon: Home }],
+    title: '01 · Blueprint',
+    items: [
+      { id: 'blueprint', label: 'VYRA Blueprint', icon: Sparkles },
+      { id: 'overview', label: 'Projects & Overview', icon: Home },
+    ],
   },
   {
-    title: '01 · Design Studio',
+    title: '02 · Studio',
     items: [
       { id: 'explore', label: 'Explore Gallery', icon: Compass },
       { id: 'identity', label: 'Design Identity', icon: Palette },
@@ -64,19 +69,19 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    title: '02 · Experience Studio',
-    items: [{ id: 'experience', label: 'HCI & Usability', icon: HeartHandshake }],
-  },
-  {
     title: '03 · Systems',
-    items: [{ id: 'architecture', label: 'Systems & Stack', icon: Cpu }],
+    items: [
+      { id: 'architecture', label: 'Architecture & Stack', icon: Cpu },
+      { id: 'experience', label: 'Experience & HCI', icon: HeartHandshake },
+    ],
   },
   {
-    title: '04 · Specifications & CLI',
-    items: [
-      { id: 'prompt', label: 'Specifications', icon: FileCode2 },
-      { id: 'initialize', label: 'Initialize', icon: Terminal },
-    ],
+    title: '04 · Intelligence',
+    items: [{ id: 'prompt', label: 'Specifications & Audit', icon: FileCode2 }],
+  },
+  {
+    title: '05 · Initialize',
+    items: [{ id: 'initialize', label: 'Initialize & CLI', icon: Terminal }],
   },
 ];
 
@@ -89,6 +94,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 }) => {
   const isDesktop = Boolean(window.vyraDesktop?.isDesktop);
   const projects = useStudioStore((s) => s.projects);
+  const promptHistory = useStudioStore((s) => s.promptHistory);
   const activeProject = useActiveProject();
   const activeSection = useStudioStore((s) => s.activeSection);
   const setActiveSection = useStudioStore((s) => s.setActiveSection);
@@ -114,6 +120,12 @@ export const AppShell: React.FC<AppShellProps> = ({
       (sum, arr) => sum + arr.length,
       0,
     );
+    const hasSavedSnapshot = promptHistory.some((h) => h.projectId === activeProject.id);
+    const journey = computeJourneyProgress(activeProject, {
+      errorCount: errors,
+      hciScore: result.hciReport.overallScore,
+      hasSavedSnapshot,
+    });
     return {
       result,
       errors,
@@ -121,8 +133,10 @@ export const AppShell: React.FC<AppShellProps> = ({
       compCount,
       hciScore: result.hciReport.overallScore,
       hciGrade: result.hciReport.grade,
+      journeyDone: journey.completedCount,
+      journeyTotal: journey.total,
     };
-  }, [activeProject]);
+  }, [activeProject, promptHistory]);
 
   const handleCopyPrompt = async () => {
     if (!activeProject || !compiledSummary) return;
@@ -187,7 +201,12 @@ export const AppShell: React.FC<AppShellProps> = ({
                       key={item.id}
                       type="button"
                       onClick={() => setActiveSection(item.id)}
-                      disabled={!activeProject && item.id !== 'overview' && item.id !== 'explore'}
+                      disabled={
+                        !activeProject &&
+                        item.id !== 'overview' &&
+                        item.id !== 'explore' &&
+                        item.id !== 'blueprint'
+                      }
                       className={`relative w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[10px] text-[12.5px] transition-all border ${
                         isActive
                           ? 'bg-white text-[#1A1C1E] font-medium border-[#EAEAE6] shadow-[0_1px_2px_rgba(26,28,30,0.04)]'
@@ -430,29 +449,40 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </div>
 
                 {compiledSummary && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveSection('prompt')}
-                    title={`HCI Readiness Score: ${compiledSummary.hciScore}/100 (${compiledSummary.hciGrade}) — Click to inspect`}
-                    className={`hidden xl:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium vp-tabular transition-colors ${
-                      compiledSummary.hciScore >= 85
-                        ? 'bg-white border-[#EAEAE6] text-[#1A1C1E] hover:border-[#2F7A5D]/40'
-                        : compiledSummary.hciScore >= 65
-                          ? 'bg-amber-500/[0.08] border-amber-600/25 text-amber-900'
-                          : 'bg-red-500/[0.08] border-red-600/20 text-red-800'
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSection('blueprint')}
+                      title={`Blueprint Journey: ${compiledSummary.journeyDone}/${compiledSummary.journeyTotal} stages complete`}
+                      className="hidden lg:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-[#EAEAE6] bg-white hover:border-[#6557E8]/35 text-[11.5px] font-medium text-[#1A1C1E] vp-tabular transition-colors"
+                    >
+                      <Sparkles size={11.5} className="text-[#6557E8]" />
+                      {compiledSummary.journeyDone}/{compiledSummary.journeyTotal} stages
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSection('prompt')}
+                      title={`HCI Readiness Score: ${compiledSummary.hciScore}/100 (${compiledSummary.hciGrade}) — Click to inspect`}
+                      className={`hidden xl:inline-flex items-center gap-1.5 h-8 px-3 rounded-full border text-[11.5px] font-medium vp-tabular transition-colors ${
                         compiledSummary.hciScore >= 85
-                          ? 'bg-[#2F7A5D]'
+                          ? 'bg-white border-[#EAEAE6] text-[#1A1C1E] hover:border-[#2F7A5D]/40'
                           : compiledSummary.hciScore >= 65
-                            ? 'bg-amber-500'
-                            : 'bg-red-600'
+                            ? 'bg-amber-500/[0.08] border-amber-600/25 text-amber-900'
+                            : 'bg-red-500/[0.08] border-red-600/20 text-red-800'
                       }`}
-                    />
-                    HCI {compiledSummary.hciScore}
-                  </button>
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          compiledSummary.hciScore >= 85
+                            ? 'bg-[#2F7A5D]'
+                            : compiledSummary.hciScore >= 65
+                              ? 'bg-amber-500'
+                              : 'bg-red-600'
+                        }`}
+                      />
+                      HCI {compiledSummary.hciScore}
+                    </button>
+                  </>
                 )}
 
                 <button

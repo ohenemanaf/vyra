@@ -1,4 +1,5 @@
 export type StudioSection =
+  | 'blueprint'
   | 'overview'
   | 'explore'
   | 'identity'
@@ -9,6 +10,40 @@ export type StudioSection =
   | 'architecture'
   | 'prompt'
   | 'initialize';
+
+export type BlueprintModulePriority = 'required' | 'recommended' | 'optional';
+
+export type BlueprintModuleCategory = 'core' | 'auth' | 'data' | 'workflow' | 'ops' | 'ux';
+
+export interface BlueprintModuleDecision {
+  id: string;
+  name: string;
+  category: BlueprintModuleCategory;
+  priority: BlueprintModulePriority;
+  rationale: string;
+  accepted: boolean;
+  linkedVariantIds?: string[];
+  linkedEntities?: string[];
+  phase: 1 | 2 | 3 | 4;
+}
+
+export interface BlueprintPlan {
+  ideaStatement: string;
+  inferredDomainId: ApplicationDomainId;
+  applicationType: string;
+  confidenceScore: number;
+  targetAudience: string;
+  userRoles: string[];
+  coreWorkflows: string[];
+  modules: BlueprintModuleDecision[];
+  recommendedPersonalityId: string;
+  recommendedNavigationId: string;
+  offlineFirst: boolean;
+  realtimeNeeded: boolean;
+  multiTenant: boolean;
+  generatedAt: number;
+  appliedAt?: number;
+}
 
 export type ApplicationDomainId =
   | 'saas'
@@ -482,6 +517,7 @@ export interface ProjectRecord {
   architectureConfig: ArchitectureConfig;
   complianceConfig?: ComplianceConfig;
   tasteBrief?: TasteBriefConfig;
+  blueprint?: BlueprintPlan;
   customPromptOverride: string | null;
   promptEditedAt: number | null;
   checklistOverrides?: Record<string, boolean>;

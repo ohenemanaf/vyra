@@ -12,6 +12,7 @@ import {
   FolderOpen,
   HeartHandshake,
   Plus,
+  Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react';
@@ -135,6 +136,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onOpenNewProject }) 
               onChange={handleImportFile}
               className="hidden"
             />
+            <button
+              type="button"
+              onClick={() => setActiveSection('blueprint')}
+              className="h-9 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#6557E8] hover:bg-[#5144CB] text-white text-[12.5px] font-medium transition-colors"
+            >
+              <Sparkles size={13.5} />
+              Open VYRA Blueprint
+            </button>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
