@@ -503,6 +503,38 @@ export function validateVyraConfig(config, options = {}) {
     });
   }
 
+  // Wave C Blueprint & Cross-Domain Architectural Conflicts
+  const bp = config.blueprint;
+  if (
+    (bp?.offlineFirst || arch.databaseEngine === 'indexeddb-local') &&
+    (arch.authStrategy === 'jwt-oauth' || arch.authStrategy === 'session-cookie')
+  ) {
+    warnings.push({
+      code: 'CONFLICT_OFFLINE_CLOUD_AUTH',
+      message: `Offline-first/local storage (${arch.databaseEngine}) conflicts with cloud-only auth (${arch.authStrategy}).`,
+      fix: 'Use local-first unlock, passkeys/WebAuthn, or define an offline session grace period.',
+    });
+  }
+
+  if (bp?.realtimeNeeded && arch.backendPattern === 'none-static') {
+    warnings.push({
+      code: 'CONFLICT_REALTIME_STATIC',
+      message: 'Real-time updates require a live backend (currently none-static).',
+      fix: 'Switch backendPattern to bff-routes, modular-monolith, or serverless with WebSockets/SSE.',
+    });
+  }
+
+  if (
+    bp?.multiTenant &&
+    (arch.authorizationModel === 'none' || arch.authorizationModel === 'owner-scoped')
+  ) {
+    warnings.push({
+      code: 'CONFLICT_MULTITENANT_NO_RBAC',
+      message: `Multi-tenant workspaces lack RBAC/ABAC isolation (currently ${arch.authorizationModel}).`,
+      fix: 'Switch authorizationModel to rbac or abac with strict tenant query scoping.',
+    });
+  }
+
   let productionPassed = 0;
   if (production) {
     const comp = config.complianceConfig ?? {};
@@ -551,18 +583,188 @@ export function validateVyraConfig(config, options = {}) {
     }
   }
 
+  const entityCount = Array.isArray(arch.schemaEntities) ? arch.schemaEntities.length : 0;
+  const endpointCount = Array.isArray(arch.apiEndpoints) ? arch.apiEndpoints.length : 0;
+  const conflictCount = warnings.filter((w) => w.code.startsWith('CONFLICT_')).length;
+  const hasStates = hasCat('states');
+  const compCfg = config.complianceConfig ?? {};
+  const hardeningMap = compCfg.productionHardening ?? {};
+  const hardeningChecked = PRODUCTION_CHECK_KEYS.filter((k) => hardeningMap[k.id] === true).length;
+
+  let readiness = 20;
+  if (primaryRatio >= 4.5) readiness += 16;
+  if (accentRatio >= 3.0) readiness += 8;
+  if (config.selectedNavigation) readiness += 10;
+  if (componentCount >= 3) readiness += 10;
+  if (entityCount > 0 || arch.databaseEngine === 'none') readiness += 8;
+  if (endpointCount > 0 || arch.backendPattern === 'none-static') readiness += 8;
+  if (hasStates) readiness += 8;
+  readiness += Math.round((hardeningChecked / PRODUCTION_CHECK_KEYS.length) * 12);
+  readiness -= errors.length * 10 + conflictCount * 8;
+  const readinessScore = Math.max(0, Math.min(100, readiness));
+
   return {
     errors,
     warnings,
     contrast: { primaryRatio, accentRatio },
     summary: {
       componentCount,
-      entityCount: Array.isArray(arch.schemaEntities) ? arch.schemaEntities.length : 0,
-      endpointCount: Array.isArray(arch.apiEndpoints) ? arch.apiEndpoints.length : 0,
+      entityCount,
+      endpointCount,
       productionPassed,
       productionTotal: PRODUCTION_CHECK_KEYS.length,
+      readinessScore,
     },
   };
+}
+
+const REFERENCE_ELEMENT_LABELS = {
+  navigation: 'Navigation',
+  hero: 'Hero Section',
+  'dashboard-layout': 'Dashboard Layout',
+  cards: 'Cards & Surfaces',
+  typography: 'Typography',
+  'color-atmosphere': 'Color Atmosphere',
+  motion: 'Motion & Rhythm',
+  forms: 'Forms & Inputs',
+};
+
+export function buildCliVisualSynthesis(config) {
+  const refs = Array.isArray(config?.tasteBrief?.references)
+    ? config.tasteBrief.references
+    : [];
+  const elementMap = new Map();
+  const paletteSet = new Set();
+
+  for (const ref of refs) {
+    const label = String(ref?.title || ref?.sourceHint || 'Reference').trim();
+    const elems = Array.isArray(ref?.borrowedElements) ? ref.borrowedElements : [];
+    for (const el of elems) {
+      if (!elementMap.has(el)) elementMap.set(el, []);
+      const arr = elementMap.get(el);
+      if (!arr.includes(label)) arr.push(label);
+    }
+    const colors = Array.isArray(ref?.extractedColors) ? ref.extractedColors : [];
+    for (const hex of colors) {
+      const upper = String(hex || '').trim().toUpperCase();
+      if (/^#[0-9A-F]{6}$/.test(upper) && paletteSet.size < 12) {
+        paletteSet.add(upper);
+      }
+    }
+  }
+
+  const orderedEntries = [];
+  for (const [id, label] of Object.entries(REFERENCE_ELEMENT_LABELS)) {
+    if (elementMap.has(id)) {
+      orderedEntries.push({ id, label, sources: elementMap.get(id) });
+    }
+  }
+
+  let summarySentence = '';
+  if (orderedEntries.length > 0) {
+    const clauses = orderedEntries.map((e) => `${e.label} from ${e.sources.join(' & ')}`);
+    const joined =
+      clauses.length === 1
+        ? clauses[0]
+        : `${clauses.slice(0, -1).join(', ')}, and ${clauses[clauses.length - 1]}`;
+    summarySentence = `Borrowing ${joined} — synthesized into an original system governed by your VYRA design tokens.`;
+  } else if (refs.length > 0) {
+    summarySentence = `Synthesizing visual rhythm and restraint across ${refs.length} saved ${refs.length === 1 ? 'reference' : 'references'}.`;
+  }
+
+  return {
+    entries: orderedEntries,
+    combinedPalette: Array.from(paletteSet),
+    summarySentence,
+  };
+}
+
+export function buildCliPhasedRoadmap(config) {
+  const id = config?.designIdentity ?? {};
+  const arch = config?.architectureConfig ?? {};
+  const exp = config?.experienceConfig ?? {};
+  const bpModules = Array.isArray(config?.blueprint?.modules)
+    ? config.blueprint.modules.filter((m) => m && m.accepted !== false)
+    : [];
+  const byPhase = (num) => bpModules.filter((m) => m.phase === num).map((m) => m.name);
+  const compCfg = config?.complianceConfig ?? {};
+  const hardeningMap = compCfg.productionHardening ?? {};
+  const hardeningCount = PRODUCTION_CHECK_KEYS.filter((k) => hardeningMap[k.id] === true).length;
+
+  const entities = Array.isArray(arch.schemaEntities) ? arch.schemaEntities : [];
+  const endpoints = Array.isArray(arch.apiEndpoints) ? arch.apiEndpoints : [];
+
+  const dedup = (arr) => Array.from(new Set(arr.filter(Boolean)));
+
+  return [
+    {
+      phaseNumber: 1,
+      code: 'PHASE 01',
+      title: 'FOUNDATION',
+      items: dedup([
+        'Project setup & modular folders',
+        'Dependencies & local font bundling',
+        `Design tokens (tokens.css, ${id.personalityName ?? 'VYRA Electric Violet'})`,
+        ...byPhase(1),
+      ]),
+    },
+    {
+      phaseNumber: 2,
+      code: 'PHASE 02',
+      title: 'APPLICATION SHELL',
+      items: dedup([
+        `Primary navigation (${config?.selectedNavigation?.variantId ?? 'navigation'})`,
+        'Responsive layout & routing shell',
+        arch.authStrategy && arch.authStrategy !== 'none'
+          ? `Authentication (${arch.authStrategy})`
+          : 'Workspace state & access boundaries',
+        ...byPhase(2),
+      ]),
+    },
+    {
+      phaseNumber: 3,
+      code: 'PHASE 03',
+      title: 'CORE FEATURES',
+      items: dedup([
+        ...(byPhase(3).length > 0
+          ? byPhase(3)
+          : [`Core ${arch.domainId ?? 'saas'} workflows & views`]),
+        entities.length > 0
+          ? `Database schema (${entities.length} entities)`
+          : `Persistence (${arch.databaseEngine ?? 'postgresql'})`,
+        endpoints.length > 0
+          ? `API contracts (${endpoints.length} endpoints)`
+          : `API layer (${arch.apiStyle ?? 'rest'})`,
+      ]),
+    },
+    {
+      phaseNumber: 4,
+      code: 'PHASE 04',
+      title: 'QUALITY',
+      items: dedup([
+        `Accessibility (WCAG 2.2 ${exp.wcagTarget ?? 'AA'})`,
+        'Error, empty & loading recovery states',
+        `Security & GDPR hardening (${hardeningCount}/${PRODUCTION_CHECK_KEYS.length} checks)`,
+        'Automated testing & build verification',
+        ...byPhase(4),
+      ]),
+    },
+  ];
+}
+
+export function decodeDataUrlImage(dataUrl) {
+  if (typeof dataUrl !== 'string') return null;
+  const match = /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]+)$/i.exec(dataUrl.trim());
+  if (!match) return null;
+  const rawExt = match[1].toLowerCase();
+  const ext = rawExt === 'jpeg' ? 'jpg' : rawExt;
+  try {
+    const buffer = Buffer.from(match[2], 'base64');
+    if (buffer.length === 0) return null;
+    return { ext, buffer };
+  } catch {
+    return null;
+  }
 }
 
 export function buildTokensCss(config) {
@@ -652,6 +854,39 @@ export function buildSpecificationMd(config) {
     meta.goals ? `- **Goals:** ${meta.goals}` : null,
     meta.problemStatement ? `- **Problem Statement:** ${meta.problemStatement}` : null,
     meta.technicalConstraints ? `- **Constraints:** ${meta.technicalConstraints}` : null,
+  ];
+
+  const bp = config.blueprint;
+  if (bp && typeof bp === 'object') {
+    const mods = Array.isArray(bp.modules) ? bp.modules : [];
+    const accepted = mods.filter((m) => m && m.accepted !== false);
+    const rejected = mods.filter((m) => m && m.accepted === false);
+    const traits = [];
+    if (bp.offlineFirst) traits.push('Offline-First');
+    if (bp.realtimeNeeded) traits.push('Real-Time');
+    if (bp.multiTenant) traits.push('Multi-Tenant');
+
+    lines.push(
+      '',
+      `### VYRA Blueprint Plan (${bp.applicationType ?? 'Application'})`,
+      `- **Original Idea:** ${bp.ideaStatement ?? '—'}`,
+      `- **Architectural Traits:** ${traits.length > 0 ? traits.join(' · ') : 'Standard single-app web architecture'}`,
+      '- **Accepted Modules:**',
+      ...accepted.map(
+        (m) => `  - [PHASE 0${m.phase ?? 3} · ${String(m.priority ?? 'recommended').toUpperCase()}] **${m.name}:** ${m.rationale ?? ''}`,
+      ),
+    );
+    if (rejected.length > 0) {
+      lines.push(
+        '',
+        '#### Out of Scope / Rejected Modules (Do Not Implement)',
+        ...rejected.map((m) => `- **${m.name}** — explicitly excluded during Blueprint review.`),
+      );
+    }
+  }
+
+  const vis = buildCliVisualSynthesis(config);
+  lines.push(
     '',
     '## 2. Design Identity & Tokens',
     `- **Personality:** ${id.personalityName ?? 'VYRA Electric Violet'} (${id.colorMode ?? 'light'} mode)`,
@@ -660,6 +895,10 @@ export function buildSpecificationMd(config) {
     `- **Typography:** Base \`${id.typography?.baseSizePx ?? 14}px\`, Scale \`${id.typography?.scaleRatio ?? 1.25}x\``,
     `- **Spacing:** Base unit \`${id.spacing?.baseUnitPx ?? 4}px\`, Density \`${id.spacing?.density ?? 'comfortable'}\`, Section gap \`${id.spacing?.sectionGapPx ?? 64}px\``,
     `- **Shape & Elevation:** Radius \`${id.radius?.preset ?? 'rounded'}\`, Shadow \`${id.shadow?.style ?? 'subtle'}\``,
+    vis.summarySentence ? `- **Visual Direction Synthesis:** ${vis.summarySentence}` : null,
+    vis.combinedPalette.length > 0
+      ? `- **Extracted Reference Swatches:** ${vis.combinedPalette.map((h) => `\`${h}\``).join(' ')}`
+      : null,
     '',
     '## 3. Navigation & Components',
     config.selectedNavigation
@@ -674,7 +913,7 @@ export function buildSpecificationMd(config) {
     `- **Backend / API:** \`${arch.backendPattern ?? 'modular-monolith'}\` · Style: \`${arch.apiStyle ?? 'rest'}\``,
     `- **Database / Caching:** \`${arch.databaseEngine ?? 'postgresql'}\` · Cache: \`${arch.cachingLayer ?? 'browser-http'}\``,
     `- **Auth / AuthZ:** \`${arch.authStrategy ?? 'session-cookie'}\` · Model: \`${arch.authorizationModel ?? 'rbac'}\``,
-  ];
+  );
 
   if (Array.isArray(arch.schemaEntities) && arch.schemaEntities.length > 0) {
     lines.push('', '### Schema Entities');
@@ -711,6 +950,11 @@ export function buildClaudeMd(config) {
   const security = Object.entries(arch.securityControls ?? {})
     .filter(([, v]) => v)
     .map(([k]) => `\`${k}\``);
+  const roadmap = buildCliPhasedRoadmap(config);
+  const vis = buildCliVisualSynthesis(config);
+  const rejected = Array.isArray(config.blueprint?.modules)
+    ? config.blueprint.modules.filter((m) => m && m.accepted === false)
+    : [];
 
   return [
     `# CLAUDE.md — ${config.name ?? 'VYRA Project'}`,
@@ -728,6 +972,17 @@ export function buildClaudeMd(config) {
     `- Follow the **${id.personalityName ?? 'VYRA Electric Violet'}** (${id.colorMode ?? 'light'} mode) identity.`,
     '- Consume CSS custom properties from `tokens.css` (`--vyra-*` / `--vp-*`) instead of hardcoded hex values.',
     '- Use Inter for interface copy, JetBrains Mono for code/CLI/tabular metadata, and Lucide for icons.',
+    vis.summarySentence ? `- **Visual Direction:** ${vis.summarySentence}` : null,
+    '',
+    '## Recommended Execution Order (PHASE 01–04)',
+    ...roadmap.map((s) => `- **${s.code} — ${s.title}:** ${s.items.join(' → ')}`),
+    ...(rejected.length > 0
+      ? [
+          '',
+          '## Out of Scope / Rejected Modules (Do Not Implement)',
+          ...rejected.map((m) => `- **${m.name}**`),
+        ]
+      : []),
     '',
     '## HCI, Accessibility & Quality',
     `- Target **WCAG 2.2 ${exp.wcagTarget ?? 'AA'}** contrast across all surfaces.`,
@@ -736,7 +991,63 @@ export function buildClaudeMd(config) {
     '- Never ship dead placeholder buttons or swallow errors silently.',
     '- Run typecheck, tests, and build before finishing changes.',
     '',
-  ].join('\n');
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
+}
+
+export function buildAgentsMd(config) {
+  const meta = config.metadata ?? {};
+  const id = config.designIdentity ?? {};
+  const arch = config.architectureConfig ?? {};
+  const roadmap = buildCliPhasedRoadmap(config);
+  const vis = buildCliVisualSynthesis(config);
+  const rejected = Array.isArray(config.blueprint?.modules)
+    ? config.blueprint.modules.filter((m) => m && m.accepted === false)
+    : [];
+
+  return [
+    `# AGENTS.md — ${config.name ?? 'VYRA Project'}`,
+    '',
+    '> Structured AI coding handoff generated locally by **VYRA** (Design. Define. Develop.).',
+    '> Read this file first before modifying code.',
+    '',
+    '## Project Overview',
+    config.description || 'Software project prepared locally by VYRA.',
+    `- **Stack:** ${meta.targetStack ?? 'React, TypeScript, Tailwind CSS'}`,
+    `- **Domain:** \`${arch.domainId ?? 'saas'}\` · Personality: **${id.personalityName ?? 'VYRA Electric Violet'}** (${id.colorMode ?? 'light'} mode)`,
+    vis.summarySentence ? `- **Visual Direction:** ${vis.summarySentence}` : null,
+    '',
+    '## Workspace Guide',
+    '| File | Purpose |',
+    '| --- | --- |',
+    '| `tokens.css` | Authoritative `--vyra-*` and `--vp-*` design tokens |',
+    '| `SPECIFICATION.md` | Complete architecture, data model, and component specification |',
+    '| `IMPLEMENTATION_TASKS.md` | Ordered checklist of build tasks |',
+    '| `references/TASTE_BRIEF.md` | Originality mandate, element borrowing, and local screenshots |',
+    '| `prompts/01-setup.md` | Stage 1 setup & token calibration prompt |',
+    '| `prompts/02-taste.md` | Stage 2 visual direction & component prompt |',
+    '| `prompts/03-build.md` | Stage 3 feature build, compliance & hardening prompt |',
+    '',
+    '## Execution Sequence (PHASE 01–04)',
+    ...roadmap.map((s) => `- **${s.code} — ${s.title}:** ${s.items.join(' · ')}`),
+    ...(rejected.length > 0
+      ? [
+          '',
+          '## Out of Scope (Do Not Implement)',
+          ...rejected.map((m) => `- **${m.name}** — explicitly rejected during Blueprint planning.`),
+        ]
+      : []),
+    '',
+    '## Verification & Guardrails',
+    '- Consume CSS tokens from `tokens.css` instead of scattering hardcoded hex colors.',
+    '- Implement loading, empty, and error recovery states for interactive workflows.',
+    '- Run typecheck, unit tests, and production build before concluding work.',
+    '- Run `npx vyra validate --config ./vyra.json --production` before public release.',
+    '',
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
 }
 
 export function buildCursorRules(config) {
@@ -781,30 +1092,48 @@ export function buildImplementationTasksMd(config) {
   const compCount = compGroups.reduce((s, g) => s + g.items.length, 0);
   const entities = Array.isArray(arch.schemaEntities) ? arch.schemaEntities : [];
   const endpoints = Array.isArray(arch.apiEndpoints) ? arch.apiEndpoints : [];
+  const roadmap = buildCliPhasedRoadmap(config);
+  const bpAccepted = Array.isArray(config.blueprint?.modules)
+    ? config.blueprint.modules.filter((m) => m && m.accepted !== false)
+    : [];
+  const bpTaskLines = (phaseNum) =>
+    bpAccepted
+      .filter((m) => m.phase === phaseNum)
+      .map(
+        (m, idx) =>
+          `- [ ] **BP-${phaseNum}${idx + 1} · ${m.name}** _(${String(m.priority ?? 'recommended').toUpperCase()})_\n  - ${m.rationale ?? ''}`,
+      );
 
   return [
     `# Implementation Tasks — ${config.name ?? 'VYRA Project'}`,
     '',
     'Phased build plan generated locally by **VYRA CLI**.',
     '',
+    '## Execution Sequence (PHASE 01–04)',
+    ...roadmap.map((s) => `- **${s.code} — ${s.title}:** ${s.items.join(' · ')}`),
+    '',
     '## Phase 1 · Foundations & Design Tokens',
     '- [ ] **T-01 · Import `tokens.css` & configure fonts** _(Design)_',
     '  - Apply `--vyra-*` CSS variables and verify bundled fonts load locally.',
     `- [ ] **T-02 · Build navigation shell (${config.selectedNavigation?.variantId ?? 'navigation'})** _(Frontend)_`,
     '  - Ensure responsive desktop, tablet, and mobile layouts with clear active states.',
+    ...bpTaskLines(1),
     '',
     '## Phase 2 · Core Components & Views',
     `- [ ] **T-03 · Implement selected UI & section variants (${compCount} total)** _(Frontend)_`,
     ...compGroups.map((g) => `  - ${g.category}: ${g.items.map((i) => `\`${i.variantId}\``).join(', ')}`),
+    ...bpTaskLines(2),
     '',
     '## Phase 3 · Data, APIs & Security',
     `- [ ] **T-04 · Configure \`${arch.databaseEngine ?? 'postgresql'}\` persistence (${entities.length} entities)** _(Backend)_`,
     `- [ ] **T-05 · Implement \`${arch.apiStyle ?? 'rest'}\` API contracts (${endpoints.length} endpoints)** _(Backend)_`,
     `- [ ] **T-06 · Enforce \`${arch.authStrategy ?? 'session-cookie'}\` auth & \`${arch.authorizationModel ?? 'rbac'}\` guards** _(Backend)_`,
+    ...bpTaskLines(3),
     '',
     '## Phase 4 · Experience & Quality Verification',
     `- [ ] **T-07 · Verify WCAG 2.2 ${exp.wcagTarget ?? 'AA'} contrast, keyboard focus & reduced motion** _(QA)_`,
     '- [ ] **T-08 · Run typecheck, automated test suite, and production build** _(QA)_',
+    ...bpTaskLines(4),
     '',
   ].join('\n');
 }
@@ -822,7 +1151,7 @@ export function loadVyraConfig(configPath) {
   }
 }
 
-export function buildTasteBriefMd(config) {
+export function buildTasteBriefMd(config, assetMap = new Map()) {
   const taste = config.tasteBrief ?? {};
   const rule =
     taste.originalityRule ||
@@ -830,6 +1159,7 @@ export function buildTasteBriefMd(config) {
   const mood = Array.isArray(taste.moodKeywords) ? taste.moodKeywords : ['Structured', 'Calm'];
   const anti = Array.isArray(taste.antiPatterns) ? taste.antiPatterns : [];
   const refs = Array.isArray(taste.references) ? taste.references : [];
+  const vis = buildCliVisualSynthesis(config);
 
   const lines = [
     `# Design Taste & Originality Brief — ${config.name ?? 'VYRA Project'}`,
@@ -838,18 +1168,31 @@ export function buildTasteBriefMd(config) {
     '',
     `- **Mood Keywords:** ${mood.map((m) => `\`${m}\``).join(', ')}`,
     anti.length > 0 ? `- **Anti-Patterns:** ${anti.join('; ')}` : null,
+    vis.summarySentence ? `- **Visual Direction Synthesis:** ${vis.summarySentence}` : null,
+    vis.combinedPalette.length > 0
+      ? `- **Extracted Reference Swatches:** ${vis.combinedPalette.map((h) => `\`${h}\``).join(' ')}`
+      : null,
   ];
 
   if (refs.length > 0) {
     lines.push(
       '',
       '## Visual References',
-      '| Reference | Source Note | Borrow | Avoid |',
-      '| --- | --- | --- | --- |',
-      ...refs.map(
-        (r) =>
-          `| ${r.title} | ${r.sourceHint || '—'} | ${r.borrowNotes || '—'} | ${r.avoidNotes || '—'} |`,
-      ),
+      '| Reference | Source Note | Elements Borrowed | Swatches | Screenshot | Borrow | Avoid |',
+      '| --- | --- | --- | --- | --- | --- | --- |',
+      ...refs.map((r, idx) => {
+        const elems =
+          Array.isArray(r.borrowedElements) && r.borrowedElements.length > 0
+            ? r.borrowedElements.map((t) => REFERENCE_ELEMENT_LABELS[t] ?? t).join(', ')
+            : '—';
+        const swatches =
+          Array.isArray(r.extractedColors) && r.extractedColors.length > 0
+            ? r.extractedColors.map((h) => `\`${h}\``).join(' ')
+            : '—';
+        const relImg = assetMap.get(r.id || idx);
+        const shot = relImg ? `\`${relImg}\`` : '—';
+        return `| ${r.title} | ${r.sourceHint || '—'} | ${elems} | ${swatches} | ${shot} | ${r.borrowNotes || '—'} | ${r.avoidNotes || '—'} |`;
+      }),
     );
   }
   lines.push('');
@@ -923,6 +1266,8 @@ export function exportArtifact(config, format) {
       return { filename: 'SPECIFICATION.md', content: buildSpecificationMd(config) };
     case 'claude-md':
       return { filename: 'CLAUDE.md', content: buildClaudeMd(config) };
+    case 'agents-md':
+      return { filename: 'AGENTS.md', content: buildAgentsMd(config) };
     case 'cursorrules':
       return { filename: '.cursorrules', content: buildCursorRules(config) };
     case 'tasks':
@@ -939,7 +1284,7 @@ export function exportArtifact(config, format) {
       return { filename: '03-build.md', content: buildPlaybookStageMd(config, 3) };
     default:
       throw new Error(
-        `Unknown export format "${format}". Supported: spec, claude-md, cursorrules, tasks, tokens, taste, playbook-1, playbook-2, playbook-3.`,
+        `Unknown export format "${format}". Supported: spec, claude-md, agents-md, cursorrules, tasks, tokens, taste, playbook-1, playbook-2, playbook-3.`,
       );
   }
 }
@@ -955,21 +1300,44 @@ export function runInitWorkspace({ configPath, targetDir, projectName, force = f
 
   fs.mkdirSync(dir, { recursive: true });
 
+  const written = [];
+  const skipped = [];
+
+  // Decode and write local reference screenshots to references/assets/
+  const assetMap = new Map();
+  const refs = Array.isArray(finalConfig.tasteBrief?.references)
+    ? finalConfig.tasteBrief.references
+    : [];
+  for (let i = 0; i < refs.length; i += 1) {
+    const ref = refs[i];
+    const decoded = decodeDataUrlImage(ref?.imageDataUrl);
+    if (!decoded) continue;
+    const filename = `${slugifyName(ref.title || `reference-${i + 1}`)}-${i + 1}.${decoded.ext}`;
+    const relPath = `references/assets/${filename}`;
+    assetMap.set(ref.id || i, `./assets/${filename}`);
+    const dest = path.join(dir, relPath);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    if (fs.existsSync(dest) && !force) {
+      skipped.push(relPath);
+    } else {
+      fs.writeFileSync(dest, decoded.buffer);
+      written.push(relPath);
+    }
+  }
+
   const files = [
     { filename: 'vyra.json', content: `${JSON.stringify(finalConfig, null, 2)}\n` },
     { filename: 'tokens.css', content: buildTokensCss(finalConfig) },
     { filename: 'SPECIFICATION.md', content: buildSpecificationMd(finalConfig) },
     { filename: 'CLAUDE.md', content: buildClaudeMd(finalConfig) },
+    { filename: 'AGENTS.md', content: buildAgentsMd(finalConfig) },
     { filename: '.cursorrules', content: buildCursorRules(finalConfig) },
     { filename: 'IMPLEMENTATION_TASKS.md', content: buildImplementationTasksMd(finalConfig) },
-    { filename: 'references/TASTE_BRIEF.md', content: buildTasteBriefMd(finalConfig) },
+    { filename: 'references/TASTE_BRIEF.md', content: buildTasteBriefMd(finalConfig, assetMap) },
     { filename: 'prompts/01-setup.md', content: buildPlaybookStageMd(finalConfig, 1) },
     { filename: 'prompts/02-taste.md', content: buildPlaybookStageMd(finalConfig, 2) },
     { filename: 'prompts/03-build.md', content: buildPlaybookStageMd(finalConfig, 3) },
   ];
-
-  const written = [];
-  const skipped = [];
 
   for (const file of files) {
     const dest = path.join(dir, file.filename);

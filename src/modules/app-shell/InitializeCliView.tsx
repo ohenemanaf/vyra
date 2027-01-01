@@ -356,10 +356,10 @@ export const InitializeCliView: React.FC = () => {
             <div className="text-white/60 pt-1">
               Preparing your development workspace for <span className="text-white font-medium">{project.name}</span>...
             </div>
-            <div className="text-emerald-400">✓ Project structure prepared (./{slug}/prompts, ./{slug}/references)</div>
+            <div className="text-emerald-400">✓ Project structure prepared (./{slug}/prompts, ./{slug}/references/assets)</div>
             <div className="text-emerald-400">✓ Design specifications generated (SPECIFICATION.md, tokens.css)</div>
             <div className="text-emerald-400">✓ 3-stage playbook created (01-setup.md, 02-taste.md, 03-build.md)</div>
-            <div className="text-emerald-400">✓ AI instructions configured (CLAUDE.md, .cursorrules, TASTE_BRIEF.md)</div>
+            <div className="text-emerald-400">✓ AI instructions configured (CLAUDE.md, AGENTS.md, .cursorrules, TASTE_BRIEF.md)</div>
             <div className="pt-2 text-white/75">
               Your workspace is ready. Run{' '}
               <span className="text-[#B7ACFF]">cd {slug}</span> to begin.

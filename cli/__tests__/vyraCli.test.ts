@@ -4,12 +4,14 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 import {
+  buildAgentsMd,
   buildClaudeMd,
   buildCursorRules,
   buildImplementationTasksMd,
   buildTokensCss,
   createStarterConfig,
   PRODUCTION_CHECK_KEYS,
+  runInitWorkspace,
   validateVyraConfig,
   VYRA_VERSION,
 } from '../core.mjs';
@@ -150,6 +152,130 @@ describe('VYRA CLI Core & Commands', () => {
       );
       expect(prodOkOut).toContain('Hardening 18/18');
       expect(prodOkOut).toContain('Configuration is clean');
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('flags Wave C architectural conflicts in validateVyraConfig', () => {
+    const cfg = createStarterConfig('Conflict Audit') as Record<string, unknown> & ReturnType<typeof createStarterConfig>;
+    cfg.blueprint = {
+      offlineFirst: true,
+      realtimeNeeded: true,
+      multiTenant: true,
+      modules: [],
+    };
+    cfg.architectureConfig.databaseEngine = 'indexeddb-local';
+    cfg.architectureConfig.authStrategy = 'jwt-oauth';
+    cfg.architectureConfig.backendPattern = 'none-static';
+    cfg.architectureConfig.authorizationModel = 'owner-scoped';
+
+    const report = validateVyraConfig(cfg);
+    expect(report.warnings.some((w) => w.code === 'CONFLICT_OFFLINE_CLOUD_AUTH')).toBe(true);
+    expect(report.warnings.some((w) => w.code === 'CONFLICT_REALTIME_STATIC')).toBe(true);
+    expect(report.warnings.some((w) => w.code === 'CONFLICT_MULTITENANT_NO_RBAC')).toBe(true);
+    expect(report.summary.readinessScore).toBeGreaterThanOrEqual(0);
+    expect(report.summary.readinessScore).toBeLessThanOrEqual(100);
+  });
+
+  it('syncs Blueprint phases, out-of-scope rules, AGENTS.md, and decoded screenshots on init', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vyra-cli-rich-'));
+    try {
+      const cfg = createStarterConfig('University Hub') as Record<string, unknown> & ReturnType<typeof createStarterConfig>;
+      cfg.blueprint = {
+        ideaStatement: 'Build a university management portal',
+        applicationType: 'University Management System',
+        offlineFirst: false,
+        realtimeNeeded: true,
+        multiTenant: true,
+        modules: [
+          {
+            id: 'm1',
+            name: 'Student Directory',
+            priority: 'required',
+            phase: 3,
+            rationale: 'Track enrolled students and advisors.',
+            accepted: true,
+          },
+          {
+            id: 'm2',
+            name: 'Dormitory Billing',
+            priority: 'optional',
+            phase: 3,
+            rationale: 'Optional housing invoices.',
+            accepted: false,
+          },
+        ],
+      };
+
+      // Valid 1x1 transparent PNG data URL
+      const tinyPngDataUrl =
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+      cfg.tasteBrief = {
+        ...cfg.tasteBrief,
+        references: [
+          {
+            id: 'ref_a',
+            title: 'Site A',
+            sourceHint: 'sitea.example',
+            borrowNotes: 'Clean navigation restraint',
+            avoidNotes: 'Brand copy',
+            borrowedElements: ['navigation'],
+            extractedColors: ['#6557E8'],
+            imageDataUrl: tinyPngDataUrl,
+          },
+        ],
+      };
+
+      const cfgPath = path.join(tmpDir, 'vyra-source.json');
+      fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2), 'utf8');
+
+      const outDir = path.join(tmpDir, 'uni-workspace');
+      const res = runInitWorkspace({ configPath: cfgPath, targetDir: outDir, force: true });
+      expect(res.written).toContain('AGENTS.md');
+      expect(res.written).toContain('references/assets/site-a-1.png');
+
+      const agentsMd = buildAgentsMd(cfg);
+      expect(agentsMd).toContain('PHASE 01 — FOUNDATION');
+      expect(agentsMd).toContain('Dormitory Billing');
+
+      const specMd = fs.readFileSync(path.join(outDir, 'SPECIFICATION.md'), 'utf8');
+      expect(specMd).toContain('VYRA Blueprint Plan');
+      expect(specMd).toContain('Student Directory');
+      expect(specMd).toContain('Dormitory Billing');
+
+      const claudeMd = fs.readFileSync(path.join(outDir, 'CLAUDE.md'), 'utf8');
+      expect(claudeMd).toContain('Out of Scope / Rejected Modules');
+      expect(claudeMd).toContain('Dormitory Billing');
+
+      const tasksMd = fs.readFileSync(path.join(outDir, 'IMPLEMENTATION_TASKS.md'), 'utf8');
+      expect(tasksMd).toContain('Student Directory');
+      expect(tasksMd).toContain('Execution Sequence (PHASE 01–04)');
+
+      const tasteMd = fs.readFileSync(path.join(outDir, 'references', 'TASTE_BRIEF.md'), 'utf8');
+      expect(tasteMd).toContain('Navigation from Site A');
+      expect(tasteMd).toContain('./assets/site-a-1.png');
+
+      const imgBuf = fs.readFileSync(path.join(outDir, 'references', 'assets', 'site-a-1.png'));
+      expect(imgBuf[0]).toBe(0x89);
+      expect(imgBuf[1]).toBe(0x50);
+      expect(imgBuf[2]).toBe(0x4e);
+      expect(imgBuf[3]).toBe(0x47);
+
+      const agentsExport = execFileSync(
+        process.execPath,
+        [CLI_ENTRY, 'export', '--config', cfgPath, '--format', 'agents-md'],
+        { encoding: 'utf8' },
+      );
+      expect(agentsExport).toContain('# AGENTS.md — University Hub');
+
+      const previewOut = execFileSync(
+        process.execPath,
+        [CLI_ENTRY, 'preview', '--config', cfgPath],
+        { encoding: 'utf8' },
+      );
+      expect(previewOut).toContain('Readiness');
+      expect(previewOut).toContain('1/2 modules accepted');
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

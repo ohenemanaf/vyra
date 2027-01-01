@@ -77,7 +77,7 @@ function printHelp() {
   console.log(`    --config <path>    Path to vyra.json (defaults to ./vyra.json for validate/export/preview)`);
   console.log(`    --dir <path>       Target directory for init`);
   console.log(`    --name <title>     Project name when creating a starter workspace`);
-  console.log(`    --format <type>    spec | claude-md | cursorrules | tasks | tokens | taste | playbook-1..3`);
+  console.log(`    --format <type>    spec | claude-md | agents-md | cursorrules | tasks | tokens | taste | playbook-1..3`);
   console.log(`    --out <path>       Write exported content to a file instead of stdout`);
   console.log(`    --force            Overwrite existing files during init`);
   console.log(`    --production       Run strict 18-point production & legal compliance gate (with validate)`);
@@ -122,7 +122,7 @@ function main() {
       const has = (f) => res.written.includes(f);
       console.log(`  ${c.green('✓')} Project structure prepared ${c.dim(`(${res.dir})`)}`);
       console.log(`  ${has('SPECIFICATION.md') || has('tokens.css') ? c.green('✓') : c.amber('!')} Design specifications ${has('SPECIFICATION.md') ? 'generated' : 'kept (use --force to overwrite)'}`);
-      console.log(`  ${has('CLAUDE.md') || has('.cursorrules') ? c.green('✓') : c.amber('!')} AI instructions ${has('CLAUDE.md') ? 'configured' : 'kept (use --force to overwrite)'}`);
+      console.log(`  ${has('CLAUDE.md') || has('.cursorrules') ? c.green('✓') : c.amber('!')} AI instructions ${has('CLAUDE.md') ? 'configured (CLAUDE.md, AGENTS.md, .cursorrules)' : 'kept (use --force to overwrite)'}`);
       console.log(`  ${has('IMPLEMENTATION_TASKS.md') ? c.green('✓') : c.amber('!')} Playbook & references ${has('prompts/01-setup.md') ? 'generated (prompts/01..03, references/TASTE_BRIEF.md)' : 'kept (use --force to overwrite)'}`);
       if (res.skipped.length > 0) {
         console.log(`  ${c.dim(`Skipped existing: ${res.skipped.join(', ')}`)}`);
@@ -216,6 +216,14 @@ function main() {
       console.log(`  ${c.softViolet('Contrast')}      Primary ${report.contrast.primaryRatio}:1 · Accent ${report.contrast.accentRatio}:1`);
       console.log(`  ${c.softViolet('Architecture')}  ${arch.domainId ?? 'saas'} · ${arch.frontendArchitecture ?? 'feature-based'} · ${arch.backendPattern ?? 'modular-monolith'}`);
       console.log(`  ${c.softViolet('Inventory')}     ${report.summary.componentCount} components · ${report.summary.entityCount} entities · ${report.summary.endpointCount} endpoints`);
+      console.log(`  ${c.softViolet('Readiness')}     ${report.summary.readinessScore}%`);
+      if (Array.isArray(config.blueprint?.modules) && config.blueprint.modules.length > 0) {
+        const bpAccepted = config.blueprint.modules.filter((m) => m && m.accepted !== false).length;
+        console.log(`  ${c.softViolet('Blueprint')}     ${bpAccepted}/${config.blueprint.modules.length} modules accepted`);
+      }
+      if (Array.isArray(config.tasteBrief?.references) && config.tasteBrief.references.length > 0) {
+        console.log(`  ${c.softViolet('References')}    ${config.tasteBrief.references.length} saved`);
+      }
       console.log(`  ${c.softViolet('Status')}        ${report.errors.length === 0 ? c.green('Ready') : c.red(`${report.errors.length} error(s)`)}`);
       console.log('');
       console.log(`  ${c.dim('Tip: Run `vyra preview --studio` to open the full interactive web workspace.')}`);
